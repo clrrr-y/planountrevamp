@@ -124,6 +124,89 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .ref-code{color:#177564;font-weight:600;text-decoration:underline;cursor:pointer}
 .holder-name{font-weight:500;margin-bottom:3px;line-height:1.3}
 .holder-info{color:var(--color-text-secondary);font-size:12px;line-height:1.4}
+.checkin-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.checkin-summary-card{min-width:0;padding:14px 16px;background:#fff;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg)}
+.checkin-summary-card-success{background:#F5FBF9;border-color:#C8E8DF}
+.checkin-summary-card-pending{background:#FFFBF2;border-color:#F3DFB0}
+.checkin-summary-label{font-size:12px;font-weight:600;color:var(--color-text-secondary)}
+.checkin-summary-value{font-size:24px;line-height:1.15;font-weight:700;color:var(--color-text-primary);margin-top:5px}
+.checkin-summary-card-success .checkin-summary-value{color:#177564}
+.checkin-summary-card-pending .checkin-summary-value{color:#B54708}
+.checkin-summary-note{font-size:11px;color:var(--color-text-tertiary);margin-top:4px;line-height:1.35}
+.checkin-filter-panel{flex-wrap:wrap;gap:8px;padding:12px;background:#fff;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg)}
+.checkin-filter-panel .filter-field{flex:1 1 130px;min-width:120px}
+.checkin-filter-event{flex:1.5 1 210px!important;min-width:190px!important}
+.checkin-filter-type{flex:1.05 1 145px!important;min-width:130px!important}
+.checkin-filter-day,.checkin-filter-status{flex:.75 1 110px!important;min-width:108px!important}
+.checkin-filter-panel .filter-select{width:100%;min-width:0}
+.checkin-search-wrap{flex:1.25 1 210px;min-width:190px}
+.checkin-clear-btn{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;border:0;background:transparent;color:#F04438;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.checkin-clear-btn:hover{color:#B42318;background:#FEF3F2;border-radius:6px}
+.checkin-table-wrap{overflow-x:auto}
+#page-checkins .checkin-table-wrap table{min-width:980px}
+#page-checkins .checkin-table-wrap tbody td{vertical-align:middle}
+.checkin-ticket-cell{white-space:nowrap}
+.checkin-ticket-link{display:inline-flex;align-items:center;gap:2px}
+button.checkin-ticket-link{border:0;background:transparent;padding:0;font:inherit;font-weight:600;color:#177564;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.checkin-participant-cell{min-width:190px}
+.checkin-status-badge{font-size:11px;padding:3px 9px;white-space:nowrap}
+.checkin-status-badge.not-checked{background:#F3F4F6;color:#667085}
+.checkin-time{font-size:12px;color:var(--color-text-secondary);white-space:nowrap}
+.checkin-actions-cell{width:56px;text-align:right!important;padding-left:4px!important;padding-right:10px!important;vertical-align:middle!important}
+.checkin-row-actions{position:relative;display:flex;align-items:center;justify-content:flex-end}
+.checkin-more-trigger{font-size:17px;line-height:1;padding:5px}
+.checkin-actions-menu{position:absolute;top:calc(100% + 2px);right:0;z-index:30;display:none;min-width:174px;padding:4px;border:0.5px solid var(--color-border-secondary);border-radius:8px;background:#fff;box-shadow:0 10px 22px rgba(15,23,42,.14)}
+.checkin-actions-menu.is-open{display:flex;flex-direction:column}
+.checkin-actions-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--color-text-primary);font:inherit;font-size:12px;text-align:left;cursor:pointer;white-space:nowrap}
+.checkin-actions-menu button:hover,.checkin-actions-menu button:focus-visible{background:#EFFAF7;color:#177564;outline:none}
+.checkin-actions-menu button.is-primary{color:#177564}
+.checkin-actions-menu button:disabled,.checkin-actions-menu button:disabled:hover{background:transparent;color:var(--color-text-tertiary);opacity:.55;cursor:not-allowed}
+.checkin-detail-status{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#F8FAF9;border:0.5px solid var(--color-border-tertiary);border-radius:10px;margin-bottom:16px}
+.checkin-detail-status-copy{font-size:12px;color:var(--color-text-secondary)}
+.checkin-detail-status-copy strong{display:block;font-size:14px;color:var(--color-text-primary);margin-bottom:3px}
+.checkin-detail-action{width:100%;justify-content:center;margin-top:2px}
+.checkin-completed-state{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:8px 12px;color:#177564;font-size:12px;font-weight:600;background:#F0FDF9;border:0.5px solid #A9DDD6;border-radius:8px}
+.checkin-qr-card{text-align:center;padding:24px 16px 18px}
+.checkin-detail-qr{display:block;width:150px;height:150px;margin:0 auto 10px;image-rendering:pixelated}
+.checkin-ticket-code{font-size:14px;font-weight:600;color:var(--color-text-primary);margin-bottom:12px;letter-spacing:.01em}
+.checkin-day-badge{font-size:11px;padding:4px 10px}
+.checkin-qr-action{width:auto;min-width:104px;justify-content:center;margin:0 auto}
+.checkin-qr-action:disabled{opacity:.55;cursor:not-allowed;background:#177564;border-color:#177564}
+.checkin-detail-card{margin-bottom:16px}
+.checkin-detail-card:last-child{margin-bottom:0}
+.checkin-detail-card .section-title{margin-bottom:14px}
+.checkin-log-card{padding-bottom:8px}
+.checkin-log-list{display:flex;flex-direction:column}
+.checkin-log-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.checkin-log-row:first-child{padding-top:0}
+.checkin-log-row:last-child{border-bottom:0;padding-bottom:2px}
+.checkin-log-icon{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;border-radius:50%;font-size:14px}
+.checkin-log-icon.is-complete{background:#DEF2EE;color:#177564}
+.checkin-log-icon.is-pending{background:#F3F4F6;color:#98A2B3}
+.checkin-log-copy{min-width:0;flex:1}
+.checkin-log-day{font-size:13px;font-weight:600;color:var(--color-text-primary);line-height:1.35}
+.checkin-log-time{font-size:11px;color:var(--color-text-secondary);line-height:1.35;margin-top:2px}
+.checkin-log-time.is-empty{color:var(--color-text-tertiary)}
+.checkin-log-action{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:5px 9px;font-size:11px;line-height:1.2}
+.checkin-log-status{align-self:flex-start;flex:0 0 auto;font-size:10px;padding:3px 9px}
+.checkin-log-status.not-checked{background:#F3F4F6;color:#667085}
+.checkin-confirm-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.38)}
+.checkin-confirm-dialog{width:min(400px,calc(100vw - 40px));background:#fff;border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:22px;box-shadow:0 24px 64px rgba(15,23,42,.22)}
+.checkin-confirm-title{font-size:16px;font-weight:700;color:var(--color-text-primary);margin-bottom:6px}
+.checkin-confirm-copy{font-size:13px;color:var(--color-text-secondary);line-height:1.5;margin:0 0 16px}
+.checkin-confirm-meta{padding:12px;background:#F8FAF9;border:0.5px solid var(--color-border-tertiary);border-radius:8px;margin-bottom:20px}
+.checkin-confirm-meta-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:12px;padding:4px 0}
+.checkin-confirm-meta-row span:first-child{color:var(--color-text-secondary)}
+.checkin-confirm-meta-row span:last-child{color:var(--color-text-primary);font-weight:600;text-align:right}
+.checkin-confirm-actions{display:flex;justify-content:flex-end;gap:8px}
+#checkinModal .modal{overflow:hidden}
+#checkinModal .modal-body{overflow-y:auto;min-height:0}
+@media(max-width:820px){
+  .checkin-summary{grid-template-columns:1fr}
+  .checkin-filter-panel{align-items:stretch}
+  .checkin-filter-panel .filter-field,.checkin-search-wrap{flex:1 1 100%!important;max-width:none;min-width:0}
+  .checkin-clear-btn{justify-content:flex-start;width:max-content}
+}
 .purchaser-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:600;line-height:1.2;vertical-align:middle;margin-left:8px}
 .purchaser-tag.planout{background:#DEF2EE;color:#177564}
 .purchaser-tag.guest{background:#F3F4F6;color:#535862}
@@ -140,6 +223,8 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .order-reference-row.order-reference-secondary .order-reference-value{font-weight:400}
 .order-reference-row .table-copy-btn{width:22px;height:22px;margin-left:0}
 .order-reference-row .table-copy-btn .icon-svg{width:13px;height:13px}
+.order-payment-reference-copy{opacity:0;pointer-events:none;transition:opacity .15s ease}
+.order-reference-row.order-payment-reference-row:hover .order-payment-reference-copy,.order-reference-row.order-payment-reference-row:focus-within .order-payment-reference-copy{opacity:1;pointer-events:auto}
 .order-reference-empty{color:var(--color-text-tertiary);font-style:italic}
 .event-table-link{color:var(--color-text-primary);font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
@@ -169,8 +254,6 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .reservation-ticket-name{font-size:13px;font-weight:650;color:var(--color-text-primary)}
 .reservation-ticket-price{font-size:12px;color:var(--color-text-secondary);margin-top:3px}
 .reservation-ticket-available{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
-.reservation-ticket-holds{font-size:11px;color:var(--color-text-tertiary);margin-top:3px}
-.reservation-ticket-holds.has-quantity{color:#177564}
 .reservation-stepper{display:flex;align-items:center;border:0.5px solid var(--color-border-secondary);border-radius:8px;overflow:hidden;flex-shrink:0}
 .reservation-stepper button{width:29px;height:29px;border:none;background:#fff;color:var(--color-text-primary);cursor:pointer;font-size:17px;line-height:1}
 .reservation-stepper button:hover:not(:disabled){background:#F4FAF8;color:#177564}
@@ -178,6 +261,8 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .reservation-stepper-value{min-width:27px;text-align:center;font-size:12px;font-weight:700;color:var(--color-text-primary)}
 .reservation-hold-toggle{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:11.5px;color:var(--color-text-secondary);cursor:pointer}
 .reservation-hold-toggle input{width:15px;height:15px;accent-color:#177564;margin:0}
+.reservation-hold-toggle.is-disabled{color:var(--color-text-tertiary);cursor:not-allowed}
+.reservation-hold-toggle input:disabled{accent-color:#C9D1D9;cursor:not-allowed;opacity:.75}
 .reservation-hold-select{width:100%;margin-top:9px;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:8px;background:#fff;font:inherit;font-size:12px;color:var(--color-text-primary)}
 .reservation-cart-empty{padding:18px;text-align:center;color:var(--color-text-tertiary);font-size:12px;line-height:1.45}
 .reservation-cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:13px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
@@ -192,6 +277,9 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .reservation-builder-summary .pay-summary-total{padding-top:10px}
 .reservation-builder-footer{position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;background:#fff;border-top:0.5px solid var(--color-border-tertiary)}
 .reservation-builder-footer .btn-primary{min-width:176px}
+.reservation-builder-success-footer{justify-content:center;align-items:center;flex-wrap:wrap}
+.reservation-builder-success-footer .btn{flex:0 0 auto}
+.reservation-builder-success-footer .btn-primary{min-width:0}
 .reservation-builder-success{padding:20px 22px 0}
 .reservation-builder-link{display:flex;align-items:center;gap:9px;padding:11px 12px;background:#EFF8FF;border:0.5px solid #B2DDFF;border-radius:9px;color:#1570EF;font-size:12px}
 .reservation-builder-link span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -269,6 +357,19 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 @media(max-width:1100px){.builder-workbench{grid-template-columns:220px minmax(360px,1fr) 260px}.builder-canvas-wrap{padding:18px}}
 .action-btn{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);padding:4px;border-radius:4px}
 .action-btn:hover{color:var(--color-text-primary);background:var(--color-background-secondary)}
+.reservation-cancel-action{color:var(--color-text-secondary);font-size:16px}
+.reservation-cancel-action:hover:not(:disabled){color:var(--color-text-primary);background:var(--color-background-secondary)}
+.reservation-cancel-action:disabled{color:#C9D1D9;cursor:not-allowed;opacity:.72}
+.reservation-actions-cell{width:36px;text-align:center!important;vertical-align:middle!important;padding-left:4px!important;padding-right:8px!important}
+.reservation-row-actions{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.reservation-more-trigger{font-size:16px;line-height:1}
+.reservation-actions-menu{position:absolute;top:calc(100% + 4px);right:0;z-index:30;display:none;min-width:156px;padding:4px;border:0.5px solid var(--color-border-secondary);border-radius:8px;background:#fff;box-shadow:0 10px 22px rgba(15,23,42,.14)}
+.reservation-actions-menu.is-open{display:flex;flex-direction:column}
+.reservation-actions-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--color-text-primary);font:inherit;font-size:12px;text-align:left;cursor:pointer;white-space:nowrap}
+.reservation-actions-menu button:hover,.reservation-actions-menu button:focus-visible{background:#effaf7;color:#177564;outline:none}
+.reservation-actions-menu button.is-danger{color:#B42318}
+.reservation-actions-menu button.is-danger:hover,.reservation-actions-menu button.is-danger:focus-visible{background:#FEF3F2;color:#B42318}
+.reservation-actions-menu button:disabled{color:var(--color-text-tertiary);cursor:not-allowed;opacity:.65}
 .modal-header .action-btn{color:#177564}
 .modal-header .action-btn:hover{background:#BAE3DC}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:100;display:flex;justify-content:flex-end}
@@ -418,7 +519,7 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .ticket-sell-btn{font-size:11px;font-weight:700;color:#177564;border:0.5px solid #9ED1C8;background:#fff;border-radius:6px;padding:5px 8px;cursor:pointer;font-family:var(--font-sans)}
 .ticket-sell-btn:hover{background:#DEF2EE}
 .modal-footer{padding:12px 20px;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;justify-content:flex-end}
-.order-details-modal{width:min(600px,100vw);max-width:100vw;height:100vh;overflow:hidden;border-left:0.5px solid var(--color-border-tertiary)}
+.order-details-modal{width:min(600px,100vw);max-width:100vw;height:100vh;overflow:hidden;border-left:0.5px solid var(--color-border-tertiary);border-radius:0;box-shadow:-8px 0 24px rgba(15,23,42,.08)}
 .order-details-modal .modal-header{background:#fff;border-bottom:0.5px solid var(--color-border-tertiary);padding:18px 24px}
 .order-details-modal .modal-header .action-btn{color:var(--color-text-secondary)}
 .order-details-heading{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -461,7 +562,36 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .order-payment-history-table td{color:var(--color-text-primary)}
 .order-payment-history-table tr:last-child td{border-bottom:none}
 .order-details-footer{position:sticky;bottom:0;margin:20px -24px 0;padding:14px 24px;background:rgba(255,255,255,.98);border-top:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:flex-end;gap:8px;z-index:2}
-@media(max-width:620px){.order-details-modal .modal-header{padding-left:18px;padding-right:18px}.order-details-modal .modal-body{padding-left:18px;padding-right:18px}.order-details-footer{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}.order-summary-card .meta-grid{grid-template-columns:1fr}.order-reference-stack{min-width:164px}}
+.order-summary-section-title{font-size:14px;font-weight:700;color:var(--color-text-primary);margin-bottom:18px}
+.order-summary-info-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 42px}
+.order-summary-info-column{display:flex;flex-direction:column;gap:16px;min-width:0}
+.order-summary-field{min-width:0}
+.order-summary-field .order-details-label{margin-bottom:5px}
+.order-summary-field .order-details-value{font-size:13px;font-weight:500}
+.order-summary-field .order-details-value.order-amount-paid{color:#F04438;font-weight:700}
+.order-summary-field .order-details-value.order-amount-due{color:#B54708;font-weight:700}
+.order-summary-reference-value{display:flex;align-items:center;gap:5px;min-width:0}
+.order-summary-reference-value .order-details-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.order-summary-divider{height:0.5px;background:var(--color-border-tertiary);margin:20px 0 18px}
+.order-items-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.order-items-heading .section-title{margin-bottom:0}
+.order-items-count{font-size:11px;color:var(--color-text-secondary);white-space:nowrap}
+.order-payment-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 42px}
+.order-payment-field{min-width:0}
+.order-payment-field .order-details-label{margin-bottom:5px}
+.order-payment-link-wrap{margin-top:16px}
+.order-payment-link-row{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.order-payment-link-value{display:flex;align-items:center;gap:8px;min-width:0;flex:1;padding:10px 12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;color:var(--color-text-secondary);font-size:12px}
+.order-payment-link-value>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.order-payment-link-value .order-summary-copy{margin-left:auto}
+.order-payment-link-visit{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:var(--color-text-primary);font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;padding:8px 0}
+.order-payment-link-visit:hover{color:#177564}
+.order-payment-link-visit:disabled{color:var(--color-text-tertiary);cursor:not-allowed}
+.order-payment-link-expired{display:inline-flex;align-items:center;padding:2px 6px;border-radius:5px;background:#FEF3F2;color:#B42318;font-size:10px;font-weight:600;flex-shrink:0}
+.order-retry-button{width:100%;margin-top:12px;border:0;border-radius:8px;background:#FEE4E2;color:#B42318;font:inherit;font-size:13px;font-weight:600;padding:11px 14px;cursor:pointer}
+.order-retry-button:hover{background:#FDD8D5}
+.order-purchaser-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 42px}
+@media(max-width:620px){.order-details-modal .modal-header{padding-left:18px;padding-right:18px}.order-details-modal .modal-body{padding-left:18px;padding-right:18px}.order-details-footer{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}.order-summary-card .meta-grid,.order-summary-info-grid,.order-payment-grid,.order-purchaser-grid{grid-template-columns:1fr}.order-reference-stack{min-width:164px}.order-payment-link-visit{padding-top:0}.order-payment-reference-copy{opacity:1;pointer-events:auto}}
 #page-orders .table-wrap table{min-width:980px}
 #page-orders .table-wrap th:nth-child(1){width:220px}
 #page-orders .table-wrap th:nth-child(2){min-width:150px}
@@ -1667,9 +1797,9 @@ textarea.field-input{resize:none;}
 .tooltip-wrap::after{content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);width:max-content;max-width:260px;padding:8px 10px;border-radius:7px;background:#26332f;color:#fff;font-size:12px;font-weight:400;line-height:1.35;box-shadow:0 10px 24px rgba(15,23,42,.16);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,transform .16s ease,visibility .16s ease;z-index:20;text-align:left;}
 .tooltip-wrap::before{content:'';position:absolute;left:50%;bottom:calc(100% + 4px);transform:translate(-50%,4px);border:5px solid transparent;border-top-color:#26332f;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,transform .16s ease,visibility .16s ease;z-index:21;}
 .tooltip-wrap:hover::after,.tooltip-wrap:hover::before,.tooltip-wrap:focus-within::after,.tooltip-wrap:focus-within::before{opacity:1;visibility:visible;transform:translate(-50%,0);}
-.support-widget{position:fixed;right:28px;bottom:140px;z-index:230;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:auto;touch-action:none;transition:left .24s ease,top .24s ease,right .24s ease,bottom .24s ease;}
+.support-widget{position:fixed;right:28px;bottom:140px;z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:auto;touch-action:none;transition:left .24s ease,top .24s ease,right .24s ease,bottom .24s ease;}
 .support-widget.is-dragging{transition:none;}
-.support-chat-window{position:fixed;display:none;width:360px;height:min(480px,calc(100vh - 120px));background:#fff;border:0.5px solid var(--color-border-tertiary);border-radius:16px;box-shadow:0 18px 46px rgba(15,23,42,.18);overflow:hidden;z-index:231;flex-direction:column;transition:left .24s ease,top .24s ease;}
+.support-chat-window{position:fixed;display:none;width:360px;height:min(480px,calc(100vh - 120px));background:#fff;border:0.5px solid var(--color-border-tertiary);border-radius:16px;box-shadow:0 18px 46px rgba(15,23,42,.18);overflow:hidden;z-index:91;flex-direction:column;transition:left .24s ease,top .24s ease;}
 .support-chat-window.open{display:flex;animation:supportChatIn .16s ease-out;}
 .support-chat-header{height:58px;padding:10px 12px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;background:#fff;}
 .support-chat-brand{display:flex;align-items:center;gap:10px;min-width:0;}
@@ -2858,7 +2988,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
           <div class="filter-field"><label class="filter-label" for="reservationStatusFilter">Status</label><select class="filter-select" id="reservationStatusFilter" onchange="filterReservations()"><option value="all">All</option><option>Reserved</option><option>Checkout Sent</option><option>Completed</option><option>Expired</option><option>Cancelled</option></select></div>
           <div class="search-wrap"><i class="ti ti-search" aria-hidden="true"></i><input type="text" placeholder="Search reservation code, buyer, event..." id="reservationSearchInput" oninput="filterReservations()"></div>
         </div>
-        <div class="table-wrap"><table><thead><tr><th>Reservation Code</th><th>Registration Type</th><th>Holder</th><th>Tickets</th><th>Amount</th><th>Status</th><th>Created</th></tr></thead><tbody id="reservationsBody"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Reservation Code</th><th>Registration Type</th><th>Holder</th><th>Tickets</th><th>Amount</th><th>Status</th><th>Created</th><th aria-label="Actions"></th></tr></thead><tbody id="reservationsBody"></tbody></table></div>
         <div class="ev-pagination"><span id="reservationsCount" class="ev-count"></span><div id="reservationsPages" class="ev-pages"></div></div>
       </div>
 
@@ -2886,7 +3016,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
           <button class="btn filter-button" onclick="openTkFilters()"><i class="ti ti-filter" aria-hidden="true"></i> Filters</button>
         </div>
         <div class="table-wrap">
-          <table><thead><tr><th>Code</th><th>Event</th><th>Ticket Type</th><th>Holder</th><th>Purchaser Type</th><th>Amount</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+          <table><thead><tr><th>Code</th><th>Event</th><th>Ticket Type</th><th>Holder</th><th>Amount</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
           <tbody id="ticketsBody"></tbody></table>
         </div>
         <div class="ev-pagination">
@@ -2901,41 +3031,67 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
         <div class="page-header">
           <div>
             <div class="page-title">Check-ins</div>
-            <div class="page-subtitle">View and manage participant check-in records.</div>
+            <div class="page-subtitle">View and manage participant check-ins across your events.</div>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end">
             <button class="btn" onclick="exportCheckinsCSV()"><i class="ti ti-download" aria-hidden="true"></i> Export CSV</button>
           </div>
         </div>
-        <div class="filters-bar" style="flex-wrap:wrap;gap:8px">
-          <div class="filter-field" style="min-width:220px;flex:1;max-width:340px">
-            <label class="filter-label" for="ciEventFilter">Event</label>
-            <select class="filter-select" id="ciEventFilter" style="width:100%" onchange="filterCheckins()">
-              <option value="all">All Events</option>
-              <option value="Battle of the Birdie">Battle of the Birdie</option>
-            </select>
+        <div class="checkin-summary" id="checkinSummary" aria-live="polite">
+          <div class="checkin-summary-card">
+            <div class="checkin-summary-label">Total Participants</div>
+            <div class="checkin-summary-value" id="checkinTotalCount">0</div>
+            <div class="checkin-summary-note">For the selected event and day</div>
           </div>
-          <div class="filter-field" style="min-width:160px;max-width:220px">
-            <label class="filter-label" for="ciTypeFilter">Ticket Type</label>
-            <select class="filter-select" id="ciTypeFilter" style="width:100%" onchange="filterCheckins()">
-              <option value="all">All Types</option>
-              <option value="PPO Spectators Pass">PPO Spectators Pass</option>
-            </select>
+          <div class="checkin-summary-card checkin-summary-card-success">
+            <div class="checkin-summary-label">Checked In</div>
+            <div class="checkin-summary-value" id="checkinCheckedCount">0</div>
+            <div class="checkin-summary-note">Attendance recorded</div>
           </div>
-          <div class="search-wrap" style="flex:1;min-width:220px">
-            <i class="ti ti-search" aria-hidden="true"></i>
-            <input type="text" placeholder="Search participant first name, last name or ticket..." id="ciSearchInput" oninput="filterCheckins()">
+          <div class="checkin-summary-card checkin-summary-card-pending">
+            <div class="checkin-summary-label">Not Checked In</div>
+            <div class="checkin-summary-value" id="checkinNotCheckedCount">0</div>
+            <div class="checkin-summary-note">Still expected</div>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="filters-bar checkin-filter-panel">
+          <div class="filter-field checkin-filter-event">
+            <label class="filter-label" for="ciEventFilter">Event</label>
+            <select class="filter-select" id="ciEventFilter" style="width:100%" onchange="handleCheckinEventChange()"></select>
+          </div>
+          <div class="filter-field checkin-filter-type">
+            <label class="filter-label" for="ciTypeFilter">Ticket Type</label>
+            <select class="filter-select" id="ciTypeFilter" style="width:100%" onchange="filterCheckins()"></select>
+          </div>
+          <div class="filter-field checkin-filter-day">
+            <label class="filter-label" for="ciDayFilter">Day</label>
+            <select class="filter-select" id="ciDayFilter" style="width:100%" onchange="filterCheckins()"></select>
+          </div>
+          <div class="filter-field checkin-filter-status">
+            <label class="filter-label" for="ciStatusFilter">Status</label>
+            <select class="filter-select" id="ciStatusFilter" style="width:100%" onchange="filterCheckins()">
+              <option value="all">All</option>
+              <option value="checked">Checked In</option>
+              <option value="not-checked">Not Checked In</option>
+            </select>
+          </div>
+          <div class="search-wrap checkin-search-wrap">
+            <i class="ti ti-search" aria-hidden="true"></i>
+            <input type="text" placeholder="Search participant name, email, or ticket..." id="ciSearchInput" oninput="filterCheckins()">
+          </div>
+          <button type="button" class="checkin-clear-btn" onclick="clearCheckinFilters()"><i class="ti ti-refresh" aria-hidden="true"></i> Clear</button>
+        </div>
+        <div class="table-wrap checkin-table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Participant</th>
                 <th>Ticket</th>
                 <th>Ticket Type</th>
-                <th>Last Check-in</th>
-                <th></th>
+                <th>Participant</th>
+                <th>Status</th>
+                <th>Day</th>
+                <th>Check-in Time</th>
+                <th aria-label="Actions"></th>
               </tr>
             </thead>
             <tbody id="checkinsBody"></tbody>
@@ -4618,7 +4774,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
   <div class="modal">
     <div class="modal-header">
       <div class="order-details-heading">
-        <span class="modal-title" id="modalTitle">Order Details</span>
+        <span class="modal-title" id="modalTitle">Order Summary</span>
         <span class="order-details-subtitle" id="orderModalSubtitle" style="display:none">View order and payment information.</span>
       </div>
       <button class="action-btn" onclick="closeModal()" aria-label="Close"><i class="ti ti-x" style="font-size:18px"></i></button>
@@ -5022,7 +5178,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
 
 <!-- CHECK-IN DETAIL SIDE SHEET -->
 <div class="overlay" id="checkinModal" style="display:none" onclick="if(event.target===this)closeCheckinModal()">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkinModalTitle">
     <div class="modal-header">
       <span class="modal-title" id="checkinModalTitle">Check-in Details</span>
       <button class="action-btn" onclick="closeCheckinModal()" aria-label="Close"><i class="ti ti-x" style="font-size:18px"></i></button>
@@ -5599,7 +5755,7 @@ function orderPaymentReference(o){
 
 function orderPaymentStatusLabel(o){
   const raw=String(o?.payment_status||o?.payStatus||'').trim().toLowerCase();
-  if(raw==='paid'||raw==='completed')return 'Paid';
+  if(raw==='paid'||raw==='completed')return 'Completed';
   if(raw==='expired')return 'Expired';
   if(raw==='cancelled'||raw==='canceled')return 'Cancelled';
   if(raw==='refunded')return 'Refunded';
@@ -5610,6 +5766,65 @@ function orderPaymentStatusLabel(o){
 
 function orderPaymentIsSettled(o){
   return ['paid','completed'].includes(String(o?.payment_status||o?.payStatus||'').toLowerCase())||['Completed','Paid'].includes(String(o?.status||o?.displayStatus||''));
+}
+
+function orderPurchaserValue(value){
+  const raw=String(value??'').trim();
+  return !raw||raw==='—'||raw==='N/A'||raw==='N/A N/A'||raw==='null'||raw==='undefined'?'N/A':raw;
+}
+
+function orderPaymentLink(o){
+  return String(o?.payment_link_url||o?.paymentLink||'').trim();
+}
+
+function orderPaymentLinkExpired(o){
+  const raw=String(o?.payment_status||o?.payStatus||o?.paymentStatus||'').toLowerCase();
+  return o?.paymentLinkExpired===true||o?.payment_link_expired===true||raw==='expired';
+}
+
+function orderRetryEligible(o){
+  const explicit=o?.retryEligible??o?.allowRetryPayment??o?.canRetryPayment;
+  if(explicit!==undefined)return Boolean(explicit);
+  const expired=orderPaymentLinkExpired(o)||String(o?.status||o?.displayStatus||'').toLowerCase()==='expired';
+  return expired&&Boolean(orderPaymentLink(o)||orderPaymentReference(o));
+}
+
+function openPaymentLink(ref){
+  const o=orders.find(x=>x.ref===ref);
+  const link=orderPaymentLink(o);
+  if(!link||orderPaymentLinkExpired(o))return;
+  window.open(link,'_blank','noopener,noreferrer');
+}
+
+function retryOrderPayment(ref){
+  const o=orders.find(x=>x.ref===ref);
+  if(!o||!orderRetryEligible(o))return;
+  const previousRef=orderPaymentReference(o);
+  const now=new Date();
+  const expiry=new Date(now.getTime()+24*60*60*1000);
+  const newReference=makeId('PREQ');
+  const newLink=checkoutUrl(newReference);
+  if(previousRef){
+    const history=Array.isArray(o.paymentHistory)?o.paymentHistory:(Array.isArray(o.paymentAttempts)?o.paymentAttempts:[]);
+    history.push({reference:previousRef,status:'Expired',date:o.paymentCreatedAt||o.created,amount:Number(o.amount||0)||0});
+    o.paymentHistory=history;
+  }
+  o.payRef=newReference;
+  o.paymentReference=newReference;
+  o.payment_link_url=newLink;
+  o.paymentLink=newLink;
+  o.payment_status='pending';
+  o.payStatus='pending';
+  o.status='Pending';
+  o.displayStatus='Pending';
+  o.paymentLinkExpired=false;
+  o.paymentCreatedAt=now.toISOString();
+  o.paymentExpiresAt=expiry.toISOString();
+  o.expirationDate=formatReadableDateTime(expiry);
+  normalizeOrder(o);
+  filterOrders();
+  renderModalView(o);
+  showToast('New payment link generated.','success',2600,'top');
 }
 
 function copyOrderReference(value,label){
@@ -5670,8 +5885,8 @@ orders.forEach(normalizeOrder);
 // Reservations are held tickets awaiting checkout; completed purchases remain in orders.
 const reservations = [
   {ref:'RSV-MRN-00001',type:'Conversion',buyer:'Jordan Reyes',email:'jordan.reyes@example.com',tickets:'10K',qty:1,amount:512.50,status:'Reserved',created:'Sep 3, 2026 · 10:15 AM',event:'OBT Marathon 2026',originalTicket:'TK-Q8GHRT',originalType:'5K',originalAmount:500,replacementType:'10K',replacementPrice:1000,voucherCode:'CV-CWJVEG',voucherAmount:500,paymentStatus:'Reserved',paymentLink:'https://pay.planout.io/checkout/rsv-mrn-00001',expiryDate:'Sep 15, 2026 · 11:59 PM'},
-  {ref:'RSV-MRN-00002',type:'Group',buyer:'Taylor Cruz',email:'taylor.cruz@example.com',tickets:'10K × 3',qty:3,amount:3075,status:'Reserved',created:'Sep 2, 2026 · 2:20 PM',event:'OBT Marathon 2026',paymentStatus:'Reserved',paymentLink:'https://pay.planout.io/checkout/rsv-mrn-00002',expiryDate:'Sep 16, 2026 · 11:59 PM',items:[{name:'10K',qty:3,price:1000}]},
-  {ref:'RSV-BRD-00003',type:'Group',buyer:'Morgan Lee',email:'morgan.lee@example.com',tickets:'5K × 5',qty:5,amount:2562.50,status:'Reserved',created:'Aug 28, 2026 · 9:40 AM',event:'Battle of the Birdie',paymentStatus:'Reserved',paymentLink:'https://pay.planout.io/checkout/rsv-brd-00003',expiryDate:'Sep 10, 2026 · 11:59 PM',items:[{name:'5K',qty:5,price:500}]},
+  {ref:'RSV-MRN-00002',type:'Group',buyer:'Taylor Cruz',email:'taylor.cruz@example.com',tickets:'10K × 3',qty:3,amount:3075,status:'Reserved',created:'Sep 2, 2026 · 2:20 PM',event:'OBT Marathon 2026',paymentStatus:'Reserved',paymentLink:'https://pay.planout.io/checkout/rsv-mrn-00002',expiryDate:'Nov 8, 2026 · 11:59 PM',items:[{name:'10K',qty:3,price:1000}]},
+  {ref:'RSV-BRD-00003',type:'Group',buyer:'Morgan Lee',email:'morgan.lee@example.com',tickets:'5K × 5',qty:5,amount:2562.50,status:'Reserved',created:'Aug 28, 2026 · 9:40 AM',event:'Battle of the Birdie',paymentStatus:'Reserved',paymentLink:'https://pay.planout.io/checkout/rsv-brd-00003',expiryDate:'Nov 10, 2026 · 11:59 PM',items:[{name:'5K',qty:5,price:500}]},
   {ref:'RSV-MRN-00004',type:'Group',buyer:'Casey Navarro',email:'casey.navarro@example.com',tickets:'21K × 2',qty:2,amount:3075,status:'Expired',created:'Aug 22, 2026 · 4:05 PM',event:'OBT Marathon 2026',paymentStatus:'Expired',paymentLink:'https://pay.planout.io/checkout/rsv-mrn-00004',expiryDate:'Aug 29, 2026 · 11:59 PM',items:[{name:'21K',qty:2,price:1500}]},
   {ref:'RSV-BRD-00005',type:'Group',buyer:'Riley Santos',email:'riley.santos@example.com',tickets:'10K × 1',qty:1,amount:1025,status:'Cancelled',created:'Aug 20, 2026 · 1:30 PM',event:'Battle of the Birdie',paymentStatus:'Cancelled',paymentLink:'',expiryDate:'Aug 27, 2026 · 11:59 PM',items:[{name:'10K',qty:1,price:1000}]}
 ];
@@ -5683,14 +5898,39 @@ function reservationBadgeHTML(status){
   const classes={Reserved:'badge-reserved','Checkout Sent':'badge-checkout',Completed:'badge-completed',Expired:'badge-expired',Cancelled:'badge-expired'};
   return `<span class="badge ${classes[status]||'badge-muted'}">${esc(status)}</span>`;
 }
+function closeReservationActions(){
+  document.querySelectorAll('#reservationsBody .reservation-actions-menu.is-open').forEach(function(menu){menu.classList.remove('is-open');});
+  document.querySelectorAll('#reservationsBody .reservation-more-trigger[aria-expanded="true"]').forEach(function(trigger){trigger.setAttribute('aria-expanded','false');});
+}
+function toggleReservationActions(ref,event){
+  if(event)event.stopPropagation();
+  const menu=document.getElementById('reservation-actions-menu-'+ref);
+  const trigger=event&&event.currentTarget?event.currentTarget:null;
+  if(!menu)return;
+  const willOpen=!menu.classList.contains('is-open');
+  closeReservationActions();
+  if(willOpen){
+    menu.classList.add('is-open');
+    if(trigger)trigger.setAttribute('aria-expanded','true');
+  }
+}
+document.addEventListener('click',function(event){
+  if(!event.target.closest('#reservationsBody .reservation-row-actions'))closeReservationActions();
+});
+function reservationActionsHTML(r,status,canCancel){
+  const ref=jsArg(r.ref);
+  const cancelLabel=canCancel?'Cancel reservation':'Cancellation unavailable';
+  const cancelButton='<button type="button" class="action-btn reservation-cancel-action" onclick="confirmCancelReservation(\''+ref+'\')" aria-label="'+cancelLabel+'" title="'+cancelLabel+'" '+(canCancel?'':'disabled')+'><i class="ti ti-ban" aria-hidden="true"></i></button>';
+  return cancelButton;
+}
 function renderReservations(data,page){
   reservationsFiltered=data; reservationsPage=page||1;
   const body=document.getElementById('reservationsBody');
   if(!body)return;
-  if(!data.length){body.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--color-text-secondary);padding:28px">No reservations found.</td></tr>';document.getElementById('reservationsCount').textContent='';document.getElementById('reservationsPages').innerHTML='';return;}
+  if(!data.length){body.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--color-text-secondary);padding:28px">No reservations found.</td></tr>';document.getElementById('reservationsCount').textContent='';document.getElementById('reservationsPages').innerHTML='';return;}
   const start=(reservationsPage-1)*RESERVATIONS_PER_PAGE;
   const rows=data.slice(start,start+RESERVATIONS_PER_PAGE);
-  body.innerHTML=rows.map(r=>{const ticketsLabel=r.type==='Conversion'?`${r.replacementType||r.tickets} × ${r.qty||1}`:r.tickets;const status=r.type==='Conversion'?'Reserved':r.status;return `<tr><td><span class="ref-code" onclick="openReservation('${esc(r.ref)}')">${esc(r.ref)}</span></td><td>${esc(r.type)}</td><td><div class="holder-name">${esc(r.buyer)}</div><div class="holder-info">${esc(r.email)}</div></td><td>${esc(ticketsLabel)}</td><td>${formatPeso(r.amount)}</td><td>${reservationBadgeHTML(status)}</td><td style="font-size:12px;color:var(--color-text-secondary)">${esc(r.created)}</td></tr>`}).join('');
+  body.innerHTML=rows.map(r=>{const ticketsLabel=r.type==='Conversion'?`${r.replacementType||r.tickets} × ${r.qty||1}`:r.tickets;const status=r.type==='Conversion'?'Reserved':r.status;const canCancel=status==='Reserved'&&r.type!=='Conversion';return `<tr><td><span class="ref-code" onclick="openReservation('${esc(r.ref)}')">${esc(r.ref)}</span></td><td>${esc(r.type)}</td><td><div class="holder-name">${esc(r.buyer)}</div><div class="holder-info">${esc(r.email)}</div></td><td>${esc(ticketsLabel)}</td><td>${formatPeso(r.amount)}</td><td>${reservationBadgeHTML(status)}</td><td style="font-size:12px;color:var(--color-text-secondary)">${esc(r.created)}</td><td class="reservation-actions-cell">${reservationActionsHTML(r,status,canCancel)}</td></tr>`}).join('');
   const end=Math.min(start+RESERVATIONS_PER_PAGE,data.length), total=Math.ceil(data.length/RESERVATIONS_PER_PAGE)||1;
   document.getElementById('reservationsCount').textContent=`Showing ${start+1}–${end} of ${data.length} reservations`;
   document.getElementById('reservationsPages').innerHTML=buildPager(reservationsPage,total,'goReservationsPage');
@@ -5799,11 +6039,10 @@ function renderTable(data,page){
             <span class="order-reference-value ref-code" onclick="openOrder('${jsArg(orderRef)}')">${esc(orderRef)}</span>
             <button type="button" class="table-copy-btn" onclick="event.stopPropagation();copyOrderReference('${jsArg(orderRef)}','Order reference')" title="Copy order reference" aria-label="Copy order reference"><i class="ti ti-copy" aria-hidden="true"></i></button>
           </div>
-          ${paymentRef?`<div class="order-reference-row order-reference-secondary">
+          <div class="order-reference-row order-reference-secondary order-payment-reference-row">
             <span class="order-reference-label">Payment:</span>
-            <span class="order-reference-value">${esc(paymentRef)}</span>
-            <button type="button" class="table-copy-btn" onclick="event.stopPropagation();copyOrderReference('${jsArg(paymentRef)}','Payment reference')" title="Copy payment reference" aria-label="Copy payment reference"><i class="ti ti-copy" aria-hidden="true"></i></button>
-          </div>`:''}
+            ${paymentRef?`<span class="order-reference-value">${esc(paymentRef)}</span><button type="button" class="table-copy-btn order-payment-reference-copy" onclick="event.stopPropagation();copyOrderReference('${jsArg(paymentRef)}','Payment reference')" title="Copy payment reference" aria-label="Copy payment reference"><i class="ti ti-copy" aria-hidden="true"></i></button>`:'<span class="order-reference-value order-reference-empty">N/A</span>'}
+          </div>
         </div>
       </td>
       <td>${esc(o.event)}</td>
@@ -5861,12 +6100,12 @@ function openOrder(ref){
   const orderItems=Array.isArray(o.items)?o.items:[];
   participants=Array.from({length:Number(o.qty)||orderItems.reduce((sum,it)=>sum+(Number(it.qty)||1),0)},(_,i)=>({name:'',email:'',phone:'',category:orderItems[i]?.cat||orderItems[i]?.name||'5K'}));
 
-  document.getElementById('modalTitle').textContent='Order Details';
-  document.getElementById('orderModalSubtitle').textContent='View order and payment information.';
-  document.getElementById('orderModalSubtitle').style.display='block';
+  document.getElementById('modalTitle').textContent='Order Summary';
+  document.getElementById('orderModalSubtitle').style.display='none';
   document.querySelector('#orderModal .modal').classList.add('order-details-modal');
   document.getElementById('orderModal').style.display='flex';
   renderModalView(o);
+  document.getElementById('modalBody').scrollTop=0;
 }
 
 function renderModalView(o){
@@ -5897,10 +6136,15 @@ function renderModalView(o){
   const paymentRef=orderPaymentReference(o);
   const paymentStatus=orderPaymentStatusLabel(o);
   const rawPaymentMethod=String(o.payMethod||o.payment_method||'').toLowerCase();
-  const paymentMethod=rawPaymentMethod==='straight'?'Paid at checkout':(o.paymentMethodLabel||paymentMethodLabel(o.payment_method,o.payMethod));
+  const paymentMethod=rawPaymentMethod==='straight'?'straight':(rawPaymentMethod?paymentMethodLabel(rawPaymentMethod,o.paymentMethodLabel):'N/A');
   const expiration=orderDisplayValue(o.expirationDate||o.expiration_date||o.expiresAt||o.expires_at||o.expiryDate||o.expiry||'');
-  const completedAt=orderDisplayValue(o.completedAt||o.completed_at||o.paidAt||o.paid_at||o.paymentDate||o.payment_date||(orderPaymentIsSettled(o)?o.created:''));
-  const paymentDate=orderDisplayValue(o.paymentDate||o.payment_date||o.paidAt||o.paid_at||o.completedAt||o.completed_at||(orderPaymentIsSettled(o)?o.created:''));
+  const linkedTicketCompletedAt=linkedTickets.find(tk=>tk.created)?.created||'';
+  const completedAt=orderDisplayValue(o.completedAt||o.completed_at||o.paidAt||o.paid_at||o.paymentDate||o.payment_date||(orderPaymentIsSettled(o)?(linkedTicketCompletedAt||o.created):''));
+  const paymentCreatedAt=paymentRef?orderDisplayValue(o.paymentCreatedAt||o.payment_created_at||o.paymentDate||o.payment_date||o.created):'N/A';
+  const paymentCompletedAt=orderPaymentIsSettled(o)?completedAt:'N/A';
+  const paymentExpiration=orderDisplayValue(o.paymentExpiresAt||o.payment_expires_at||o.paymentExpirationDate||o.payment_expiration_date||o.expirationDate||o.expiration_date||o.expiryDate||o.expiry||'');
+  const paymentLink=orderPaymentLink(o);
+  const paymentLinkExpired=paymentLink&&orderPaymentLinkExpired(o);
   const itemRows=items.map(it=>`
     <tr>
       <td style="color:#177564;font-weight:600">${esc(it.name)}</td>
@@ -5910,27 +6154,6 @@ function renderModalView(o){
       <td>${it.discount?`−${orderPeso(it.discount)}`:'—'}</td>
       <td style="font-weight:600">${orderPeso(it.total)}</td>
     </tr>`).join('');
-  const ticketsSection=linkedTickets.length?`
-    <div class="section-card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <div class="section-title" style="margin-bottom:0">Tickets</div>
-        <span style="font-size:11px;color:var(--color-text-secondary)">${linkedTickets.length} ticket${linkedTickets.length>1?'s':''}</span>
-      </div>
-      <div style="border-top:1px solid var(--color-border-tertiary);margin:0 -16px 14px"></div>
-      ${linkedTickets.map(tk=>{
-        const participant=tk.participant||{};
-        const pName=(participant.firstName&&participant.lastName)?participant.firstName+' '+participant.lastName:'—';
-        const tkStatus=tk.voided?'<span class="badge badge-expired">Voided</span>':badgeHTML(tk.status);
-        const singleBadge=allParticipantsComplete(tk)?tkStatus:'<span class="badge-incomplete" style="font-size:10px">Incomplete</span>';
-        return `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
-          <div style="display:flex;flex-direction:column;gap:3px">
-            <span style="font-size:12px;font-weight:500;color:var(--color-text-primary)">${esc(tk.code)}</span>
-            <span style="font-size:11px;color:var(--color-text-secondary)">${esc(tk.type||'Ticket')} · ${esc(pName)}</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px">${singleBadge}<button class="btn" style="font-size:11px;padding:3px 8px" onclick="closeModal();viewTicket('${jsArg(tk.code)}')">View</button></div>
-        </div>`;
-      }).join('')}
-    </div>`:'';
   const paymentHistory=Array.isArray(o.paymentHistory)?o.paymentHistory:(Array.isArray(o.paymentAttempts)?o.paymentAttempts:[]);
   const paymentHistorySection=paymentHistory.length>1?`
     <div class="order-payment-history">
@@ -5947,68 +6170,77 @@ function renderModalView(o){
       </table>
     </div>`:'';
   const canResend=linkedTickets.some(tk=>!tk.voided&&!['Expired','Cancelled','Voided'].includes(String(tk.status||''))&&['Completed','Paid','Active','Issued'].includes(String(tk.status||'')));
+  const paymentLinkSection=paymentLink?`
+    <div class="order-payment-link-wrap">
+      <span class="order-details-label">Payment Link</span>
+      <div class="order-payment-link-row">
+        <div class="order-payment-link-value">
+          <span>${esc(paymentLink)}</span>
+          ${paymentLinkExpired?'<span class="order-payment-link-expired">Expired</span>':''}
+          <button type="button" class="order-summary-copy" onclick="copyPaymentLink('${jsArg(o.ref)}')" title="Copy payment link" aria-label="Copy payment link"><i class="ti ti-copy" aria-hidden="true"></i></button>
+        </div>
+        <button type="button" class="order-payment-link-visit" onclick="openPaymentLink('${jsArg(o.ref)}')" ${paymentLinkExpired?'disabled':''}>Visit Link <i class="ti ti-external-link" aria-hidden="true"></i></button>
+      </div>
+      ${paymentLinkExpired&&orderRetryEligible(o)?`<button type="button" class="order-retry-button" onclick="retryOrderPayment('${jsArg(o.ref)}')">Retry Payment</button>`:''}
+    </div>`:'';
+  const amountLabel=financials.amountDue?'Amount Due':'Amount Paid';
+  const amountClass=financials.amountDue?'order-amount-due':'order-amount-paid';
+  const amountValue=financials.amountDue||financials.amountPaid;
+  const paymentExpirationField=paymentExpiration!=='—'?`<div class="order-payment-field"><span class="order-details-label">Expiration Date</span><div class="order-details-value">${esc(paymentExpiration)}</div></div>`:'';
 
   body.innerHTML=`
     <div class="section-card order-summary-card">
-      <div class="order-summary-heading">
-        <div class="order-summary-reference"><span>Order Reference: ${esc(o.ref)}</span><button type="button" class="order-summary-copy" onclick="copyOrderReference('${jsArg(o.ref)}','Order reference')" title="Copy order reference" aria-label="Copy order reference"><i class="ti ti-copy" aria-hidden="true"></i></button></div>
-        <div class="order-summary-status">${badgeHTML(status)}</div>
+      <div class="order-summary-section-title">Order Details</div>
+      <div class="order-summary-info-grid">
+        <div class="order-summary-info-column">
+          <div class="order-summary-field">
+            <span class="order-details-label">Reference Code</span>
+            <div class="order-summary-reference-value"><span class="order-details-value">${esc(o.ref)}</span><button type="button" class="order-summary-copy" onclick="copyOrderReference('${jsArg(o.ref)}','Order reference')" title="Copy order reference" aria-label="Copy order reference"><i class="ti ti-copy" aria-hidden="true"></i></button></div>
+          </div>
+          <div class="order-summary-field"><span class="order-details-label">Subtotal</span><div class="order-details-value">${orderPeso(financials.subtotal)}</div></div>
+          <div class="order-summary-field"><span class="order-details-label">Platform Fee</span><div class="order-details-value">${orderPeso(financials.platformFee)}</div></div>
+          <div class="order-summary-field"><span class="order-details-label">${amountLabel}</span><div class="order-details-value ${amountClass}">${orderPeso(amountValue)}</div></div>
+        </div>
+        <div class="order-summary-info-column">
+          <div class="order-summary-field"><span class="order-details-label">Order Status</span><div class="order-details-value">${badgeHTML(status)}</div></div>
+          <div class="order-summary-field"><span class="order-details-label">Quantity</span><div class="order-details-value">${totalQuantity} ticket${totalQuantity!==1?'s':''}</div></div>
+          <div class="order-summary-field"><span class="order-details-label">Created Date</span><div class="order-details-value">${esc(orderDisplayValue(o.created))}</div></div>
+          <div class="order-summary-field"><span class="order-details-label">Expiration Date</span><div class="order-details-value">${esc(expiration)}</div></div>
+          ${completedAt!=='—'?`<div class="order-summary-field"><span class="order-details-label">Completed Date</span><div class="order-details-value">${esc(completedAt)}</div></div>`:''}
+        </div>
       </div>
-      <div class="meta-grid">
-        <div><span class="order-details-label">Quantity</span><div class="order-details-value">${totalQuantity} ticket${totalQuantity!==1?'s':''}</div></div>
-        <div><span class="order-details-label">Created</span><div class="order-details-value">${esc(orderDisplayValue(o.created))}</div></div>
-        <div><span class="order-details-label">Expiration</span><div class="order-details-value">${esc(expiration)}</div></div>
-        <div><span class="order-details-label">Completed</span><div class="order-details-value">${esc(completedAt)}</div></div>
-      </div>
-      <div class="order-payment-breakdown">
-        <div class="order-payment-row"><span>Subtotal</span><strong>${orderPeso(financials.subtotal)}</strong></div>
-        <div class="order-payment-row"><span>Platform Fee</span><strong>${orderPeso(financials.platformFee)}</strong></div>
-        <div class="order-payment-row"><span>Processing Fee</span><strong>${orderPeso(financials.processingFee)}</strong></div>
-        <div class="order-payment-row"><span>Voucher Discount</span><strong>${financials.voucherDiscount?'−'+orderPeso(financials.voucherDiscount):orderPeso(0)}</strong></div>
-        <div class="order-payment-row"><span>Other Discounts</span><strong>${financials.otherDiscount?'−'+orderPeso(financials.otherDiscount):orderPeso(0)}</strong></div>
-        <div class="order-payment-row"><span>Total</span><strong>${orderPeso(financials.total)}</strong></div>
-        ${financials.amountDue?`<div class="order-payment-row due"><span>Amount Due</span><strong>${orderPeso(financials.amountDue)}</strong></div>`:`<div class="order-payment-row total paid"><span>Amount Paid</span><strong>${orderPeso(financials.amountPaid)}</strong></div>`}
-      </div>
-    </div>
-
-    <div class="section-card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <div class="section-title" style="margin-bottom:0">Order Items</div>
-        <span style="font-size:11px;color:var(--color-text-secondary)">Items: ${items.length}</span>
+      <div class="order-summary-divider"></div>
+      <div class="order-items-heading">
+        <div class="section-title">Order Items</div>
+        <span class="order-items-count">Items: ${totalQuantity}</span>
       </div>
       <div class="order-items-table-wrap"><table class="items-table">
-        <thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Platform Fee</th><th>Discount</th><th>Item Total</th></tr></thead>
+        <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Platform Fee</th><th>Discount</th><th>Total</th></tr></thead>
         <tbody>${itemRows}</tbody>
       </table></div>
     </div>
 
-    ${ticketsSection}
-
     <div class="section-card">
-      <div class="section-title">Ticket Holder Details</div>
-      <div style="margin-top:12px">
-        <div class="form-row">
-          <div class="meta-item"><span class="order-details-label">Full Name</span><div class="order-details-value">${esc(orderDisplayValue(o.name))}</div></div>
-          <div class="meta-item"><span class="order-details-label">Email Address</span><div class="order-details-value">${esc(orderDisplayValue(o.email))}</div></div>
-        </div>
-        <div class="meta-item" style="margin-top:8px"><span class="order-details-label">Phone Number</span><div class="order-details-value">${esc(orderDisplayValue(o.phone))}</div></div>
+      <div class="section-title">Payment Details</div>
+      <div class="order-payment-grid">
+        <div class="order-payment-field"><span class="order-details-label">Payment Method</span><div class="order-details-value">${esc(paymentMethod)}</div></div>
+        <div class="order-payment-field"><span class="order-details-label">Payment Status</span><div class="order-details-value">${badgeHTML(paymentStatus)}</div></div>
+        <div class="order-payment-field"><span class="order-details-label">Payment Reference Code</span><div class="order-payment-reference">${paymentRef?`<span class="order-details-value">${esc(paymentRef)}</span><button type="button" class="order-summary-copy" onclick="copyOrderReference('${jsArg(paymentRef)}','Payment reference')" title="Copy payment reference" aria-label="Copy payment reference"><i class="ti ti-copy" aria-hidden="true"></i></button>`:'<span class="order-details-value order-reference-empty">N/A</span>'}</div></div>
+        <div class="order-payment-field"><span class="order-details-label">Created Date</span><div class="order-details-value">${esc(paymentCreatedAt)}</div></div>
+        <div class="order-payment-field"><span class="order-details-label">Completed Date</span><div class="order-details-value">${esc(paymentCompletedAt)}</div></div>
+        ${paymentExpirationField}
       </div>
+      ${paymentLinkSection}
+      ${paymentHistorySection}
     </div>
 
     <div class="section-card">
-      <div class="section-title">Payment Details</div>
-      <div class="form-row">
-        <div class="meta-item"><span class="order-details-label">Payment Method</span><div class="order-details-value">${esc(paymentMethod)}</div></div>
-        <div class="meta-item"><span class="order-details-label">Payment Status</span><div class="order-details-value">${badgeHTML(paymentStatus)}</div></div>
+      <div class="section-title">Purchaser Details</div>
+      <div class="order-purchaser-grid">
+        <div class="order-summary-field"><span class="order-details-label">Full Name</span><div class="order-details-value">${esc(orderPurchaserValue(o.name))}</div></div>
+        <div class="order-summary-field"><span class="order-details-label">Email Address</span><div class="order-details-value">${esc(orderPurchaserValue(o.email))}</div></div>
+        <div class="order-summary-field"><span class="order-details-label">Phone Number</span><div class="order-details-value">${esc(orderPurchaserValue(o.phone))}</div></div>
       </div>
-      <div class="meta-grid" style="margin-top:8px">
-        <div class="meta-item"><span class="order-details-label">Payment Reference</span><div class="order-payment-reference">${paymentRef?`<span class="order-details-value">${esc(paymentRef)}</span><button type="button" class="order-summary-copy" onclick="copyOrderReference('${jsArg(paymentRef)}','Payment reference')" title="Copy payment reference" aria-label="Copy payment reference"><i class="ti ti-copy" aria-hidden="true"></i></button>`:'<span class="order-details-value order-reference-empty">No payment yet</span>'}</div></div>
-        <div class="meta-item"><span class="order-details-label">Payment Date</span><div class="order-details-value">${esc(paymentDate)}</div></div>
-        ${expiration!=='—'?`<div class="meta-item"><span class="order-details-label">Payment Expiration Date</span><div class="order-details-value">${esc(expiration)}</div></div>`:''}
-      </div>
-      ${o.payment_link_url?`<div class="meta-item" style="margin-top:14px"><span class="order-details-label">Payment Link</span><div class="td-guid-row"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.payment_link_url)}</span><button class="td-guid-copy" onclick="copyPaymentLink('${jsArg(o.ref)}')" title="Copy payment link" aria-label="Copy payment link"><i class="ti ti-copy" style="font-size:14px"></i></button></div></div>`:''}
-      ${paymentHistorySection}
-      ${o.notes?`<div class="meta-item" style="margin-top:14px"><span class="order-details-label">Notes</span><div class="order-details-value" style="font-size:13px;line-height:1.45">${esc(o.notes)}</div></div>`:''}
     </div>
 
     <div class="order-details-footer">
@@ -6059,8 +6291,8 @@ function saveAll(){
   if(idx>-1){orders[idx].name=name;orders[idx].email=email;orders[idx].phone=phone;}
   filterOrders();
   renderModalView(orders.find(x=>x.ref===o.ref));
-  document.getElementById('modalTitle').textContent='Order Details';
-  document.getElementById('orderModalSubtitle').textContent='View order and payment information.';
+  document.getElementById('modalTitle').textContent='Order Summary';
+  document.getElementById('orderModalSubtitle').style.display='none';
 }
 
 function closeModal(){document.getElementById('orderModal').style.display='none';document.querySelector('#orderModal .modal')?.classList.remove('order-details-modal');document.getElementById('orderModalSubtitle').style.display='none';_cashProofFile=null;}
@@ -6814,20 +7046,13 @@ function syncSampleRunTicketPricing(){
     if(RUN_TICKET_PRICES[t.type]!=null)t.amount=RUN_TICKET_PRICES[t.type];
   });
   orders.forEach(o=>{
-    let total=0;
-    const orderTickets=tickets.filter(t=>t.orderRef===o.ref);
-    if(orderTickets.length){
-      o.items=orderTickets.map(t=>({cat:t.type,qty:1,price:t.amount,total:t.amount}));
-      o.qty=orderTickets.length;
-    }
+    // Keep the order snapshot authoritative. Ticket conversion examples can
+    // update individual ticket records, but must not rewrite the historical
+    // order's item mix or total shown in Orders.
     (o.items||[]).forEach(item=>{
-      if(RUN_TICKET_PRICES[item.cat]!=null)item.price=RUN_TICKET_PRICES[item.cat];
-      const qty=Number(item.qty||1);
-      const lineTotal=Number(item.total||0);
-      total+=lineTotal>0&&lineTotal!==Number(item.price||0)?lineTotal:Number(item.price||0)*qty;
+      if(RUN_TICKET_PRICES[item.cat]!=null&&item.price==null)item.price=RUN_TICKET_PRICES[item.cat];
+      if(item.total==null)item.total=(Number(item.price)||0)*(Number(item.qty)||1);
     });
-    if(orderTickets.length)total=orderTickets.reduce((sum,t)=>sum+Number(t.amount||0),0);
-    if(total>0)o.amount=total;
   });
 }
 syncSampleRunTicketPricing();
@@ -6849,7 +7074,7 @@ function renderTickets(data,page){
   ticketsPage=page||1;
   const tbody=document.getElementById('ticketsBody');
   if(!data.length){
-    tbody.innerHTML='<tr><td colspan="9" style="text-align:center;color:var(--color-text-secondary);padding:28px">No tickets match this view.</td></tr>';
+    tbody.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--color-text-secondary);padding:28px">No tickets match this view.</td></tr>';
     document.getElementById('ticketsCount').textContent='';
     document.getElementById('ticketsPages').innerHTML='';
     return;
@@ -6863,7 +7088,6 @@ function renderTickets(data,page){
       <td>${t.event}</td>
       <td>${t.type}</td>
       <td>${t.holder}</td>
-      <td>${purchaserBadgeHTML(t)}</td>
       <td>₱${t.amount.toLocaleString()}.00</td>
       <td>${t.voided?'<span class="badge badge-expired">Voided</span>':badgeHTML(t.status)}</td>
       <td style="font-size:12px;color:var(--color-text-secondary)">${t.created}</td>
@@ -7410,7 +7634,7 @@ function openConvertRequest(code){
   const nextStep=document.createElement('div');
   nextStep.id='cvNextStep';
   nextStep.className='cvss-next-step';
-  nextStep.innerHTML='<i class="ti ti-info-circle"></i><div><div style="font-weight:600;color:var(--color-text-primary);margin-bottom:3px">What happens next?</div><div>A checkout link will be sent to the purchaser. Once payment is completed, the ticket will automatically upgrade. If the link expires, the original ticket remains valid.</div></div>';
+  nextStep.innerHTML='<i class="ti ti-info-circle"></i><div><div style="font-weight:600;color:var(--color-text-primary);margin-bottom:3px">What happens next?</div><div>The original ticket will be voided and a voucher will be created for the conversion. The replacement ticket will be reserved with the selected ticket type and price breakdown.</div></div>';
   document.getElementById('convertSheetBody').appendChild(nextStep);
   document.getElementById('convertSheetFooter').innerHTML=`
     <button class="btn" onclick="closeConvertSheet()">Cancel</button>
@@ -8272,6 +8496,11 @@ performConversion = function(){
   document.getElementById('convertSheetBody').scrollTop=0;
   return true;
 };
+
+// Restore the original confirmed-conversion behavior: the source ticket is
+// voided, a voucher-backed replacement is created, and the result includes
+// the voucher code beside the conversion price breakdown.
+performConversion = legacyPerformConversion;
 
 // ── VOID FLOW ─────────────────────────────────────────────────
 // ── VOID TICKET — side-sheet multi-step (no modal) ───────────────
@@ -9867,7 +10096,7 @@ function navigate(page){
     document.getElementById('page-checkins').classList.add('active');
     document.getElementById('nav-checkins').classList.add('active');
     if(titleEl)titleEl.textContent='Check-ins';
-    renderCheckins(checkinsFiltered,1);
+    initCheckinsPage();
   } else if(page==='settings'){
     document.getElementById('page-settings').classList.add('active');
     if(titleEl)titleEl.textContent='Settings';
@@ -10009,61 +10238,71 @@ let checkinsPage=1;
 let _currentTicketDetailCode=null;
 
 // ── CHECK-INS DATA ─────────────────────────────────────────────
-const checkins = [
-  // TK-6AHHJRHT — Erica Salboro — all 3 days
-  {id:'CI-001',participant:'Erica Salboro',email:'No Email',ticket:'TK-6AHHJRHT',ticketType:'PPO Spectators Pass',day:'Day 1',checkinTime:'May 01 2026 5:55 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  {id:'CI-001B',participant:'Erica Salboro',email:'No Email',ticket:'TK-6AHHJRHT',ticketType:'PPO Spectators Pass',day:'Day 2',checkinTime:'May 02 2026 6:05 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  {id:'CI-001C',participant:'Erica Salboro',email:'No Email',ticket:'TK-6AHHJRHT',ticketType:'PPO Spectators Pass',day:'Day 3',checkinTime:'May 03 2026 7:19 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  // TK-6K7HK7CJ — Alexia Nicole Albon — Day 2 & 3
-  {id:'CI-002',participant:'Alexia Nicole Albon',email:'No Email',ticket:'TK-6K7HK7CJ',ticketType:'PPO Spectators Pass',day:'Day 2',checkinTime:'May 02 2026 6:40 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  {id:'CI-002B',participant:'Alexia Nicole Albon',email:'No Email',ticket:'TK-6K7HK7CJ',ticketType:'PPO Spectators Pass',day:'Day 3',checkinTime:'May 03 2026 7:19 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  // TK-6XRKAKJ4 — denn roanld yulo — Day 3 only
-  {id:'CI-003',participant:'denn roanld yulo',email:'No Email',ticket:'TK-6XRKAKJ4',ticketType:'PPO Spectators Pass',day:'Day 3',checkinTime:'May 03 2026 5:46 pm',event:'Battle of the Birdie',staff:'—',method:'Manual'},
-  // TK-AHFKNXEJ — Arkenson Jan Duran — Day 1 & Day 3
-  {id:'CI-004',participant:'Arkenson Jan Duran',email:'No Email',ticket:'TK-AHFKNXEJ',ticketType:'PPO Spectators Pass',day:'Day 1',checkinTime:'May 01 2026 5:22 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  {id:'CI-004B',participant:'Arkenson Jan Duran',email:'No Email',ticket:'TK-AHFKNXEJ',ticketType:'PPO Spectators Pass',day:'Day 3',checkinTime:'May 03 2026 5:22 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  // TK-4PY6DUFW — Donn Angelo Merced — Day 2 only
-  {id:'CI-005',participant:'Donn Angelo Merced',email:'No Email',ticket:'TK-4PY6DUFW',ticketType:'PPO Spectators Pass',day:'Day 2',checkinTime:'May 02 2026 5:09 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  // TK-3JWRMMFE — John Reeve Docto — Day 1 & 2
-  {id:'CI-006',participant:'John Reeve Docto',email:'No Email',ticket:'TK-3JWRMMFE',ticketType:'PPO Spectators Pass',day:'Day 1',checkinTime:'May 01 2026 5:01 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  {id:'CI-006B',participant:'John Reeve Docto',email:'No Email',ticket:'TK-3JWRMMFE',ticketType:'PPO Spectators Pass',day:'Day 2',checkinTime:'May 02 2026 5:58 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  // TK-AKXVWNJE — CAL BRYAN TUTAY — Day 3 only
-  {id:'CI-007',participant:'CAL BRYAN TUTAY',email:'No Email',ticket:'TK-AKXVWNJE',ticketType:'PPO Spectators Pass',day:'Day 3',checkinTime:'May 03 2026 4:58 pm',event:'Battle of the Birdie',staff:'—',method:'Manual'},
-  // TK-2MHKQ7RP — Gio Sagun — Day 1 only
-  {id:'CI-008',participant:'Gio Sagun',email:'No Email',ticket:'TK-2MHKQ7RP',ticketType:'PPO Spectators Pass',day:'Day 1',checkinTime:'May 01 2026 4:45 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  // TK-8QXZNWLA — Mark Anthony Reyes — all 3 days
-  {id:'CI-009',participant:'Mark Anthony Reyes',email:'No Email',ticket:'TK-8QXZNWLA',ticketType:'PPO Spectators Pass',day:'Day 1',checkinTime:'May 01 2026 4:30 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  {id:'CI-009B',participant:'Mark Anthony Reyes',email:'No Email',ticket:'TK-8QXZNWLA',ticketType:'PPO Spectators Pass',day:'Day 2',checkinTime:'May 02 2026 5:33 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  {id:'CI-009C',participant:'Mark Anthony Reyes',email:'No Email',ticket:'TK-8QXZNWLA',ticketType:'PPO Spectators Pass',day:'Day 3',checkinTime:'May 03 2026 4:30 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  // TK-9VTPCRMS — Joana Marie Cruz — Day 2 & 3
-  {id:'CI-010',participant:'Joana Marie Cruz',email:'joana@gmail.com',ticket:'TK-9VTPCRMS',ticketType:'PPO Spectators Pass',day:'Day 2',checkinTime:'May 02 2026 5:11 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  {id:'CI-010B',participant:'Joana Marie Cruz',email:'joana@gmail.com',ticket:'TK-9VTPCRMS',ticketType:'PPO Spectators Pass',day:'Day 3',checkinTime:'May 03 2026 4:15 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  // TK-B1RQFHNT — Taylor Cruz — Day 2 only
-  {id:'CI-011',participant:'Taylor Cruz',email:'taylor.cruz@example.com',ticket:'TK-B1RQFHNT',ticketType:'PPO Spectators Pass',day:'Day 2',checkinTime:'May 02 2026 6:55 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  // TK-C4MDZPKW — Ynna Belle — Day 1 & 2
-  {id:'CI-012',participant:'Ynna Belle',email:'ada.lmf2021@gmail.com',ticket:'TK-C4MDZPKW',ticketType:'PPO Spectators Pass',day:'Day 1',checkinTime:'May 01 2026 6:10 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-  {id:'CI-012B',participant:'Ynna Belle',email:'ada.lmf2021@gmail.com',ticket:'TK-C4MDZPKW',ticketType:'PPO Spectators Pass',day:'Day 2',checkinTime:'May 02 2026 6:40 pm',event:'Battle of the Birdie',staff:'—',method:'QR Scan'},
-];
-// Group raw checkin log entries by ticket code → one record per ticket
-function groupCheckinsByTicket(rawData){
-  const map={};
-  rawData.forEach(function(c){
-    if(!map[c.ticket]){
-      map[c.ticket]={
-        ticket:c.ticket,participant:c.participant,email:c.email,
-        ticketType:c.ticketType,event:c.event,entries:[]
-      };
-    }
-    map[c.ticket].entries.push(c);
+// Check-ins are stored as one attendance record per participant and event day.
+// This keeps Day 1 and Day 2 independent and lets the table show people who
+// have not checked in yet without inventing a timestamp.
+const checkinEventCatalog={
+  'PlanOut Pickleball Open 2026':{
+    days:[{label:'Day 1',date:'2026-05-01'},{label:'Day 2',date:'2026-05-02'},{label:'Day 3',date:'2026-05-03'}],
+    ticketTypes:['50+ Doubles Men','50+ Doubles Women','Open Singles','Mixed Doubles']
+  },
+  'Battle of the Birdie':{
+    days:[{label:'Day 1',date:'2026-05-01'},{label:'Day 2',date:'2026-05-02'},{label:'Day 3',date:'2026-05-03'}],
+    ticketTypes:['PPO Spectators Pass']
+  }
+};
+const checkins=[];
+function addCheckinParticipant(config){
+  const eventConfig=checkinEventCatalog[config.event];
+  eventConfig.days.forEach(function(day,index){
+    const attendance=(config.attendance||[])[index]||null;
+    const checkedIn=!!attendance;
+    checkins.push({
+      id:config.id+'-'+(index+1),
+      participantId:config.id,
+      participant:config.participant,
+      email:config.email||'No Email',
+      ticket:config.ticket,
+      ticketType:config.ticketType,
+      day:day.label,
+      eventDate:day.date,
+      event:config.event,
+      checkedIn:checkedIn,
+      checkinTime:checkedIn?attendance.time:null,
+      staff:checkedIn?(attendance.staff||'Jordan Reyes'):null,
+      method:checkedIn?(attendance.method||'QR Scan'):null,
+      manualActionTime:null,
+      checkinHistory:checkedIn?[{
+        eventDay:day.label,
+        method:attendance.method||'QR Scan',
+        checkedInBy:attendance.staff||'Jordan Reyes',
+        actionTimestamp:attendance.time
+      }]:[]
+    });
   });
-  return Object.values(map).map(function(g){
-    g.entries.sort(function(a,b){return new Date(b.checkinTime)-new Date(a.checkinTime);});
-    g.latestTime=g.entries[0].checkinTime;
-    g.days=g.entries.map(function(e){return e.day;});
-    return g;
-  }).sort(function(a,b){return new Date(b.latestTime)-new Date(a.latestTime);});
 }
-checkinsFiltered=groupCheckinsByTicket(checkins);
+
+[
+  {id:'PP-001',participant:'Makoi Jong',email:'No Email',ticket:'TK-3VCAE3XX',ticketType:'50+ Doubles Men',event:'PlanOut Pickleball Open 2026',attendance:[{time:'2026-05-01T11:18:00',method:'QR Scan'},null,{time:'2026-05-03T11:44:00',method:'QR Scan'}]},
+  {id:'PP-002',participant:'Jake Alouquin',email:'No Email',ticket:'TK-KKF363X7',ticketType:'50+ Doubles Men',event:'PlanOut Pickleball Open 2026',attendance:[null,null,{time:'2026-05-03T09:52:00',method:'QR Scan'}]},
+  {id:'PP-003',participant:'Robert Francis Bocanegra',email:'robert.bocanegra@example.com',ticket:'TK-64VXYFMD',ticketType:'50+ Doubles Women',event:'PlanOut Pickleball Open 2026',attendance:[{time:'2026-05-01T13:26:00',method:'QR Scan'},{time:'2026-05-02T15:48:00',method:'QR Scan'},null]},
+  {id:'PP-004',participant:'Peter Credo',email:'No Email',ticket:'TK-64VXYFMD-2',ticketType:'50+ Doubles Women',event:'PlanOut Pickleball Open 2026',attendance:[null,{time:'2026-05-02T15:48:00',method:'QR Scan'},null]},
+  {id:'PP-005',participant:'Ramonito Lagarde',email:'ramonito.lagarde@example.com',ticket:'TK-ENMCHPXB',ticketType:'Open Singles',event:'PlanOut Pickleball Open 2026',attendance:[null,{time:'2026-05-02T15:38:00',method:'Manual',staff:'Jordan Reyes'},null]},
+  {id:'PP-006',participant:'Lyndon Singson',email:'No Email',ticket:'TK-ENMCHPXB-2',ticketType:'Open Singles',event:'PlanOut Pickleball Open 2026',attendance:[null,null,{time:'2026-05-03T13:37:00',method:'QR Scan'}]},
+  {id:'PP-007',participant:'Vergil Eguia',email:'No Email',ticket:'TK-6BAY7X3J',ticketType:'Mixed Doubles',event:'PlanOut Pickleball Open 2026',attendance:[{time:'2026-05-01T14:10:00',method:'QR Scan'},null,null]},
+  {id:'PP-008',participant:'Aaron Sagario',email:'aaron.sagario@example.com',ticket:'TK-6BAY7X3J-2',ticketType:'Mixed Doubles',event:'PlanOut Pickleball Open 2026',attendance:[null,{time:'2026-05-02T15:37:00',method:'QR Scan'},null]},
+  {id:'PP-009',participant:'Taylor Cruz',email:'taylor.cruz@example.com',ticket:'TK-B1RQFHNT',ticketType:'50+ Doubles Women',event:'PlanOut Pickleball Open 2026',attendance:[null,{time:'2026-05-02T18:55:00',method:'QR Scan'},{time:'2026-05-03T11:08:00',method:'QR Scan'}]},
+  {id:'PP-010',participant:'Joana Marie Cruz',email:'joana@gmail.com',ticket:'TK-9VTPCRMS',ticketType:'Open Singles',event:'PlanOut Pickleball Open 2026',attendance:[{time:'2026-05-01T16:45:00',method:'QR Scan'},null,{time:'2026-05-03T16:15:00',method:'QR Scan'}]},
+  {id:'PP-011',participant:'Alonica Coriza',email:'No Email',ticket:'TK-5J0CUR',ticketType:'Mixed Doubles',event:'PlanOut Pickleball Open 2026',attendance:[null,null,null]},
+  {id:'PP-012',participant:'John Santos',email:'john.santos@example.com',ticket:'TK-WE9P3D',ticketType:'50+ Doubles Men',event:'PlanOut Pickleball Open 2026',attendance:[{time:'2026-05-01T17:10:00',method:'QR Scan'},null,null]},
+  {id:'BB-001',participant:'Erica Salboro',email:'No Email',ticket:'TK-6AHHJRHT',ticketType:'PPO Spectators Pass',event:'Battle of the Birdie',attendance:[{time:'2026-05-01T17:55:00',method:'QR Scan'},{time:'2026-05-02T18:05:00',method:'QR Scan'},{time:'2026-05-03T19:19:00',method:'QR Scan'}]},
+  {id:'BB-002',participant:'Alexia Nicole Albon',email:'No Email',ticket:'TK-6K7HK7CJ',ticketType:'PPO Spectators Pass',event:'Battle of the Birdie',attendance:[null,{time:'2026-05-02T18:40:00',method:'QR Scan'},{time:'2026-05-03T19:19:00',method:'QR Scan'}]},
+  {id:'BB-003',participant:'denn roanld yulo',email:'No Email',ticket:'TK-6XRKAKJ4',ticketType:'PPO Spectators Pass',event:'Battle of the Birdie',attendance:[null,null,{time:'2026-05-03T17:46:00',method:'Manual'}]},
+  {id:'BB-004',participant:'Arkenson Jan Duran',email:'No Email',ticket:'TK-AHFKNXEJ',ticketType:'PPO Spectators Pass',event:'Battle of the Birdie',attendance:[{time:'2026-05-01T17:22:00',method:'QR Scan'},null,{time:'2026-05-03T17:22:00',method:'QR Scan'}]},
+  {id:'BB-005',participant:'Donn Angelo Merced',email:'No Email',ticket:'TK-4PY6DUFW',ticketType:'PPO Spectators Pass',event:'Battle of the Birdie',attendance:[null,{time:'2026-05-02T17:09:00',method:'QR Scan'},null]},
+  {id:'BB-006',participant:'John Reeve Docto',email:'No Email',ticket:'TK-3JWRMMFE',ticketType:'PPO Spectators Pass',event:'Battle of the Birdie',attendance:[{time:'2026-05-01T17:01:00',method:'QR Scan'},{time:'2026-05-02T17:58:00',method:'QR Scan'},null]}
+].forEach(addCheckinParticipant);
+checkinsFiltered=checkins.slice();
 
 function formatPeso(amount){
   return '₱'+amount.toLocaleString()+'.00';
@@ -11597,141 +11836,350 @@ function formatRpDate(d){
 }
 
 // ── CHECK-INS RENDER / FILTER ─────────────────────────────────
-function renderCheckins(grouped,page){
+let _activeCheckinId=null;
+function formatCheckinTimestamp(value){
+  if(!value)return '—';
+  const date=value instanceof Date?value:new Date(value);
+  if(Number.isNaN(date.getTime()))return String(value);
+  const datePart=date.toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'});
+  const timePart=date.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  return datePart+' '+timePart;
+}
+function formatCheckinRecordTimestamp(record){
+  if(!record)return '—';
+  const value=record.checkinTime||record.manualActionTime;
+  if(!value)return '—';
+  const formatted=formatCheckinTimestamp(value);
+  return record.manualActionTime&&!record.checkinTime?'Manual · '+formatted:formatted;
+}
+function isPreviousCheckinDay(record){
+  if(!record||!record.eventDate)return false;
+  const dayEnd=new Date(record.eventDate+'T23:59:59');
+  return !Number.isNaN(dayEnd.getTime())&&dayEnd.getTime()<Date.now();
+}
+function checkinSort(a,b){
+  const aValue=new Date(a.checkinTime||a.eventDate).getTime();
+  const bValue=new Date(b.checkinTime||b.eventDate).getTime();
+  if(aValue!==bValue)return bValue-aValue;
+  return a.participant.localeCompare(b.participant);
+}
+function getCheckinRecord(id){return checkins.find(function(record){return record.id===id;});}
+function getCheckinDetailRecord(id){
+  const record=getCheckinRecord(id);
+  if(!record)return null;
+  const selectedDay=document.getElementById('ciDayFilter')?.value||'all';
+  if(selectedDay!=='all'&&record.day!==selectedDay){
+    return checkins.find(function(item){
+      return item.event===record.event&&item.participantId===record.participantId&&item.day===selectedDay;
+    })||record;
+  }
+  return record;
+}
+function getSelectedCheckinRecords(){
+  const eventName=document.getElementById('ciEventFilter')?.value||'all';
+  const ticketType=document.getElementById('ciTypeFilter')?.value||'all';
+  const day=document.getElementById('ciDayFilter')?.value||'all';
+  return checkins.filter(function(record){
+    if(eventName!=='all'&&record.event!==eventName)return false;
+    if(ticketType!=='all'&&record.ticketType!==ticketType)return false;
+    if(day!=='all'&&record.day!==day)return false;
+    return true;
+  });
+}
+function renderCheckinSummary(records){
+  const total=records.length;
+  const checked=records.filter(function(record){return record.checkedIn;}).length;
+  const notChecked=total-checked;
+  const totalEl=document.getElementById('checkinTotalCount');
+  const checkedEl=document.getElementById('checkinCheckedCount');
+  const notCheckedEl=document.getElementById('checkinNotCheckedCount');
+  if(totalEl)totalEl.textContent=total.toLocaleString();
+  if(checkedEl)checkedEl.textContent=checked.toLocaleString();
+  if(notCheckedEl)notCheckedEl.textContent=notChecked.toLocaleString();
+}
+function updateCheckinFilterOptions(eventName,resetDependent){
+  const config=checkinEventCatalog[eventName]||{days:[],ticketTypes:[]};
+  const typeEl=document.getElementById('ciTypeFilter');
+  const dayEl=document.getElementById('ciDayFilter');
+  const previousType=typeEl?.value||'all';
+  const previousDay=dayEl?.value||'all';
+  if(typeEl){
+    typeEl.innerHTML='<option value="all">All Types</option>'+config.ticketTypes.map(function(type){return '<option value="'+esc(type)+'">'+esc(type)+'</option>';}).join('');
+    typeEl.value=!resetDependent&&config.ticketTypes.includes(previousType)?previousType:'all';
+  }
+  if(dayEl){
+    dayEl.innerHTML='<option value="all">All Days</option>'+config.days.map(function(day){return '<option value="'+esc(day.label)+'">'+esc(day.label)+'</option>';}).join('');
+    dayEl.value=!resetDependent&&config.days.some(function(day){return day.label===previousDay;})?previousDay:'all';
+  }
+}
+function initCheckinsPage(){
+  const eventEl=document.getElementById('ciEventFilter');
+  if(!eventEl)return;
+  const eventNames=Object.keys(checkinEventCatalog);
+  const currentEvent=eventEl.value;
+  eventEl.innerHTML=eventNames.map(function(name){return '<option value="'+esc(name)+'">'+esc(name)+'</option>';}).join('');
+  const selectedEvent=eventNames.includes(currentEvent)?currentEvent:'PlanOut Pickleball Open 2026';
+  eventEl.value=eventNames.includes(selectedEvent)?selectedEvent:eventNames[0]||'all';
+  updateCheckinFilterOptions(eventEl.value,!eventNames.includes(currentEvent));
+  filterCheckins();
+}
+function handleCheckinEventChange(){
+  updateCheckinFilterOptions(document.getElementById('ciEventFilter')?.value||'all',true);
+  filterCheckins();
+}
+function clearCheckinFilters(){
+  const typeEl=document.getElementById('ciTypeFilter');
+  const dayEl=document.getElementById('ciDayFilter');
+  const statusEl=document.getElementById('ciStatusFilter');
+  const searchEl=document.getElementById('ciSearchInput');
+  if(typeEl)typeEl.value='all';
+  if(dayEl)dayEl.value='all';
+  if(statusEl)statusEl.value='all';
+  if(searchEl)searchEl.value='';
+  filterCheckins();
+}
+function closeCheckinActions(){
+  document.querySelectorAll('#checkinsBody .checkin-actions-menu.is-open').forEach(function(menu){menu.classList.remove('is-open');});
+  document.querySelectorAll('#checkinsBody .checkin-more-trigger[aria-expanded="true"]').forEach(function(trigger){trigger.setAttribute('aria-expanded','false');});
+}
+function toggleCheckinActions(id,event){
+  if(event)event.stopPropagation();
+  const menu=document.getElementById('checkin-actions-menu-'+id);
+  const trigger=event&&event.currentTarget?event.currentTarget:null;
+  if(!menu)return;
+  const willOpen=!menu.classList.contains('is-open');
+  closeCheckinActions();
+  if(willOpen){
+    menu.classList.add('is-open');
+    if(trigger)trigger.setAttribute('aria-expanded','true');
+  }
+}
+document.addEventListener('click',function(event){
+  if(!event.target.closest('#checkinsBody .checkin-row-actions'))closeCheckinActions();
+});
+function checkinActionsHTML(record){
+  const id=jsArg(record.id);
+  const action='<button type="button" role="menuitem" class="is-primary" '+(record.checkedIn?'disabled aria-disabled="true"':'onclick="closeCheckinActions();showCheckinConfirm(\''+id+'\')"')+'><i class="ti ti-user-check" aria-hidden="true"></i><span>Check In</span></button>';
+  return '<div class="checkin-row-actions">'
+    +'<button type="button" class="action-btn checkin-more-trigger" aria-label="More options for '+esc(record.participant)+'" aria-haspopup="menu" aria-expanded="false" title="More options" onclick="toggleCheckinActions(\''+id+'\',event)"><i class="ti ti-dots-vertical" aria-hidden="true"></i></button>'
+    +'<div class="checkin-actions-menu" id="checkin-actions-menu-'+esc(record.id)+'" role="menu">'
+    +'<button type="button" role="menuitem" onclick="closeCheckinActions();openCheckinDetails(\''+id+'\')"><i class="ti ti-eye" aria-hidden="true"></i><span>View Details</span></button>'
+    +action
+    +'</div></div>';
+}
+function renderCheckins(records,page){
   checkinsPage=page;
   const start=(page-1)*CHECKINS_PER_PAGE;
-  const pageData=grouped.slice(start,start+CHECKINS_PER_PAGE);
+  const pageData=records.slice(start,start+CHECKINS_PER_PAGE);
   const tbody=document.getElementById('checkinsBody');
   if(!tbody)return;
   if(!pageData.length){
-    tbody.innerHTML='<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--color-text-secondary)">No check-in records found.</td></tr>';
+    tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--color-text-secondary)">No participants match your filters.</td></tr>';
   } else {
-    tbody.innerHTML=pageData.map(function(g){
+    tbody.innerHTML=pageData.map(function(record){
+      const id=jsArg(record.id);
+      const ticket=jsArg(record.ticket);
+      const statusLabel=record.checkedIn?'Checked In':'Not Checked In';
       return '<tr>'
-        +'<td><div class="holder-name">'+g.participant+'</div><div class="holder-info">'+g.email+'</div></td>'
-        +'<td><span class="ref-code" onclick="openCheckin(\''+g.ticket+'\')" style="cursor:pointer">'+g.ticket+'</span></td>'
-        +'<td>'+g.ticketType+'</td>'
-        +'<td>'+g.latestTime+'</td>'
-        +'<td><button class="action-btn" title="View" onclick="openCheckin(\''+g.ticket+'\')"><i class="ti ti-eye" style="font-size:16px"></i></button></td>'
+        +'<td class="checkin-ticket-cell"><span class="checkin-ticket-link">'
+          +'<button type="button" class="ref-code checkin-ticket-link" onclick="openCheckinTicket(\''+ticket+'\',\''+id+'\')" aria-label="Open ticket '+esc(record.ticket)+'">'+esc(record.ticket)+'</button>'
+          +'<button type="button" class="table-copy-btn" onclick="event.stopPropagation();copyCheckinTicket(\''+ticket+'\')" title="Copy ticket code" aria-label="Copy ticket code"><i class="ti ti-copy" aria-hidden="true"></i></button>'
+        +'</span></td>'
+        +'<td>'+esc(record.ticketType)+'</td>'
+        +'<td class="checkin-participant-cell"><div class="holder-name">'+esc(record.participant)+'</div><div class="holder-info">'+esc(record.email||'No Email')+'</div></td>'
+        +'<td><span class="badge checkin-status-badge '+(record.checkedIn?'badge-completed':'not-checked')+'">'+statusLabel+'</span></td>'
+        +'<td>'+esc(record.day)+'</td>'
+        +'<td class="checkin-time">'+(record.checkedIn?esc(formatCheckinRecordTimestamp(record)):'—')+'</td>'
+        +'<td class="checkin-actions-cell">'+checkinActionsHTML(record)+'</td>'
         +'</tr>';
     }).join('');
   }
-  const total=Math.ceil(grouped.length/CHECKINS_PER_PAGE)||1;
+  const total=Math.ceil(records.length/CHECKINS_PER_PAGE)||1;
   const countEl=document.getElementById('checkinsCount');
   const pagesEl=document.getElementById('checkinsPages');
-  const end=Math.min(start+CHECKINS_PER_PAGE,grouped.length);
-  if(countEl)countEl.textContent=grouped.length?'Showing '+(start+1)+'–'+end+' of '+grouped.length+' tickets':'No check-ins';
+  const end=Math.min(start+CHECKINS_PER_PAGE,records.length);
+  if(countEl)countEl.textContent=records.length?'Showing '+(start+1)+'–'+end+' of '+records.length+' participant records':'No participant records';
   if(pagesEl)pagesEl.innerHTML=buildPager(page,total,'goCheckinsPage');
 }
 function filterCheckins(){
-  const q=(document.getElementById('ciSearchInput')?.value||'').toLowerCase();
-  const evFilt=document.getElementById('ciEventFilter')?.value||'all';
-  const typFilt=document.getElementById('ciTypeFilter')?.value||'all';
-  let raw=checkins.filter(function(c){
-    if(evFilt!=='all'&&c.event!==evFilt)return false;
-    if(typFilt!=='all'&&c.ticketType!==typFilt)return false;
-    if(q&&!c.participant.toLowerCase().includes(q)&&!c.ticket.toLowerCase().includes(q)&&!c.ticketType.toLowerCase().includes(q))return false;
+  const q=(document.getElementById('ciSearchInput')?.value||'').trim().toLowerCase();
+  const status=document.getElementById('ciStatusFilter')?.value||'all';
+  const selection=getSelectedCheckinRecords();
+  renderCheckinSummary(selection);
+  checkinsFiltered=selection.filter(function(record){
+    if(status==='checked'&&!record.checkedIn)return false;
+    if(status==='not-checked'&&record.checkedIn)return false;
+    if(q){
+      const haystack=[record.participant,record.email||'',record.ticket,record.ticketType].join(' ').toLowerCase();
+      if(!haystack.includes(q))return false;
+    }
     return true;
-  });
-  checkinsFiltered=groupCheckinsByTicket(raw);
+  }).sort(checkinSort);
   renderCheckins(checkinsFiltered,1);
+  const checkinModal=document.getElementById('checkinModal');
+  if(checkinModal&&checkinModal.style.display==='flex'&&_activeCheckinId){
+    const activeRecord=getCheckinDetailRecord(_activeCheckinId);
+    if(activeRecord){
+      _activeCheckinId=activeRecord.id;
+      renderCheckinDetails(activeRecord.id);
+    }
+  }
 }
 function goCheckinsPage(p){
   const max=Math.ceil(checkinsFiltered.length/CHECKINS_PER_PAGE)||1;
   if(p<1||p>max)return;
   renderCheckins(checkinsFiltered,p);
 }
-function openCheckin(ticketCode){
-  const entries=checkins.filter(function(x){return x.ticket===ticketCode;});
-  if(!entries.length)return;
-  entries.sort(function(a,b){return new Date(b.checkinTime)-new Date(a.checkinTime);});
-  const first=entries[0];
-  const allDaysInEvent=['Day 1','Day 2','Day 3'];
-  const checkedDays=entries.map(function(e){return e.day;});
-  const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=140x140&data='+encodeURIComponent(ticketCode)+'&bgcolor=ffffff&color=177564';
-  // Day summary cards
-  const daySummary=allDaysInEvent.map(function(day){
-    const entry=entries.find(function(e){return e.day===day;});
-    if(entry){
-      return '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)">'
-        +'<div style="display:flex;align-items:center;gap:10px">'
-        +'<div style="width:28px;height:28px;border-radius:50%;background:#DEF2EE;color:#177564;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="font-size:13px"></i></div>'
-        +'<div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">'+day+'</div>'
-        +'<div style="font-size:11px;color:var(--color-text-secondary);margin-top:1px">'+entry.checkinTime+'</div></div>'
-        +'</div>'
-        +'<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:#DEF2EE;color:#177564">Checked In</span>'
-        +'</div>';
-    } else {
-      return '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)">'
-        +'<div style="display:flex;align-items:center;gap:10px">'
-        +'<div style="width:28px;height:28px;border-radius:50%;background:#F3F4F6;color:#9AA0AB;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-minus" style="font-size:12px"></i></div>'
-        +'<div style="font-size:13px;font-weight:500;color:var(--color-text-secondary)">'+day+'</div>'
-        +'</div>'
-        +'<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F3F4F6;color:#9AA0AB">Not Checked In</span>'
-        +'</div>';
-    }
-  }).join('');
-  // Check-in log rows (chronological, oldest first)
-  const logEntries=[...entries].sort(function(a,b){return new Date(a.checkinTime)-new Date(b.checkinTime);});
-  const logRows=logEntries.map(function(e){
-    return '<div style="display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)">'
-      +'<div style="width:28px;height:28px;border-radius:50%;background:#DEF2EE;color:#177564;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><i class="ti ti-circle-check" style="font-size:12px"></i></div>'
-      +'<div style="flex:1;min-width:0">'
-        +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
-          +'<div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">'+e.day+'</div>'
-          +'<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:#DEF2EE;color:#177564">Checked In</span>'
-        +'</div>'
-        +'<div style="font-size:11px;color:var(--color-text-secondary);margin-top:3px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
-          +'<span><i class="ti ti-clock" style="font-size:11px;vertical-align:-1px;margin-right:3px"></i>'+e.checkinTime+'</span>'
-          +(e.staff&&e.staff!=='—'?'<span><i class="ti ti-user" style="font-size:11px;vertical-align:-1px;margin-right:3px"></i>'+e.staff+'</span>':'')
-        +'</div>'
-      +'</div>'
+function openCheckinTicket(ticketCode,recordId){
+  if(typeof tickets!=='undefined'&&tickets.some(function(ticket){return ticket.code===ticketCode;})){
+    viewTicket(ticketCode);
+    return;
+  }
+  if(recordId)openCheckinDetails(recordId);
+}
+function copyCheckinTicket(ticketCode){
+  copyText(ticketCode);
+  showToast('Ticket code copied.');
+}
+function openCheckinDetails(recordId){
+  const record=getCheckinDetailRecord(recordId);
+  if(!record)return;
+  _activeCheckinId=record.id;
+  renderCheckinDetails(record.id);
+  document.getElementById('checkinModal').style.display='flex';
+}
+function renderCheckinDetails(recordId){
+  const record=getCheckinDetailRecord(recordId);
+  if(!record)return;
+  _activeCheckinId=record.id;
+  const selectedDay=document.getElementById('ciDayFilter')?.value||'all';
+  const eventConfig=checkinEventCatalog[record.event]||{days:[]};
+  const participantRecords=checkins.filter(function(item){
+    return item.event===record.event&&item.participantId===record.participantId;
+  });
+  const checked=record.checkedIn;
+  const completedDays=participantRecords.filter(function(item){return item.checkedIn;}).length;
+  const totalDays=eventConfig.days.length;
+  const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(record.ticket)+'&bgcolor=ffffff&color=177564';
+  const action=selectedDay==='all'
+    ?'<span class="badge '+(completedDays===totalDays?'badge-completed':'badge-muted')+' checkin-day-badge"><i class="ti ti-calendar-check" aria-hidden="true"></i>&nbsp;'+completedDays+' of '+totalDays+' Days Checked In</span>'
+    :checked
+      ?'<span class="badge badge-completed checkin-day-badge"><i class="ti ti-circle-check" aria-hidden="true"></i>&nbsp;Checked In</span>'
+      :'<button type="button" class="btn btn-primary checkin-qr-action" onclick="showCheckinConfirm(\''+jsArg(record.id)+'\')"><i class="ti ti-user-check" aria-hidden="true"></i> Check In</button>';
+  const logRows=eventConfig.days.map(function(day){
+    const dayRecord=participantRecords.find(function(item){return item.day===day.label;});
+    const dayChecked=!!(dayRecord&&dayRecord.checkedIn);
+    const status=dayChecked
+      ?'<span class="badge badge-completed checkin-log-status">Checked In</span>'
+      :'<span class="badge checkin-log-status not-checked">Not Checked In</span>';
+    const time=dayChecked
+      ?(dayRecord.manualActionTime&&!dayRecord.checkinTime
+        ?'<div class="checkin-log-time"><i class="ti ti-clock" aria-hidden="true"></i> Manual check-in recorded · '+esc(formatCheckinTimestamp(dayRecord.manualActionTime))+'</div>'
+        :'<div class="checkin-log-time"><i class="ti ti-clock" aria-hidden="true"></i> '+esc(formatCheckinTimestamp(dayRecord.checkinTime))+'</div>')
+      :'<div class="checkin-log-time is-empty">No check-in recorded</div><button type="button" class="btn btn-primary checkin-log-action" aria-label="Check in '+esc(record.participant)+' for '+esc(day.label)+'" onclick="showCheckinConfirm(\''+jsArg(dayRecord.id)+'\')"><i class="ti ti-user-check" aria-hidden="true"></i> Check In</button>';
+    return '<div class="checkin-log-row">'
+      +'<div class="checkin-log-icon '+(dayChecked?'is-complete':'is-pending')+'"><i class="ti '+(dayChecked?'ti-circle-check':'ti-circle')+'" aria-hidden="true"></i></div>'
+      +'<div class="checkin-log-copy"><div class="checkin-log-day">'+esc(day.label)+'</div>'+time+'</div>'
+      +status
     +'</div>';
   }).join('');
   document.getElementById('checkinModalTitle').textContent='Check-in Details';
   document.getElementById('checkinModalBody').innerHTML=
-    '<div class="section-card" style="text-align:center;padding:24px 16px 20px">'
-      +'<img src="'+qrUrl+'" alt="QR Code" style="width:140px;height:140px;border-radius:12px;margin-bottom:12px;display:block;margin-left:auto;margin-right:auto">'
-      +'<div style="font-size:16px;font-weight:600;color:var(--color-text-primary);margin-bottom:6px">'+ticketCode+'</div>'
-      +'<div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap">'
-        +'<span class="badge badge-completed" style="font-size:12px">'+checkedDays.length+' of '+allDaysInEvent.length+' Days Checked In</span>'
-      +'</div>'
+    '<div class="section-card checkin-detail-card checkin-qr-card">'
+      +'<img class="checkin-detail-qr" src="'+qrUrl+'" alt="QR code for '+esc(record.ticket)+'">'
+      +'<div class="checkin-ticket-code">'+esc(record.ticket)+'</div>'
+      +action
     +'</div>'
-
-    +'<div class="section-card">'
+    +'<div class="section-card checkin-detail-card">'
       +'<div class="section-title">Participant</div>'
       +'<div class="meta-grid">'
-        +'<div class="meta-item" style="grid-column:1/-1"><label>Name</label><div class="val">'+first.participant+'</div></div>'
-        +'<div class="meta-item" style="grid-column:1/-1"><label>Email</label><div class="val" style="font-size:13px;font-weight:400;color:var(--color-text-secondary)">'+first.email+'</div></div>'
+        +'<div class="meta-item" style="grid-column:1/-1"><label>Name</label><div class="val">'+esc(record.participant)+'</div></div>'
+        +'<div class="meta-item" style="grid-column:1/-1"><label>Email</label><div class="val" style="font-size:13px;font-weight:400;color:var(--color-text-secondary);word-break:break-word">'+esc(record.email||'No Email')+'</div></div>'
       +'</div>'
     +'</div>'
-
-    +'<div class="section-card">'
+    +'<div class="section-card checkin-detail-card">'
       +'<div class="section-title">Ticket Info</div>'
       +'<div class="meta-grid">'
-        +'<div class="meta-item"><label>Ticket Code</label><div class="val">'+ticketCode+'</div></div>'
-        +'<div class="meta-item"><label>Ticket Type</label><div class="val">'+first.ticketType+'</div></div>'
-        +'<div class="meta-item" style="grid-column:1/-1"><label>Event</label><div class="val">'+first.event+'</div></div>'
+        +'<div class="meta-item"><label>Ticket Code</label><div class="val">'+esc(record.ticket)+'</div></div>'
+        +'<div class="meta-item"><label>Ticket Type</label><div class="val">'+esc(record.ticketType)+'</div></div>'
+        +'<div class="meta-item" style="grid-column:1/-1"><label>Event</label><div class="val">'+esc(record.event)+'</div></div>'
       +'</div>'
     +'</div>'
-
-    +'<div class="section-card">'
-      +'<div class="section-title" style="margin-bottom:4px">Check-in Log</div>'
-      +'<div style="margin-top:4px">'+logRows+'</div>'
+    +'<div class="section-card checkin-detail-card checkin-log-card">'
+      +'<div class="section-title">Check-in Log</div>'
+      +'<div class="checkin-log-list">'+logRows+'</div>'
     +'</div>';
-
-  document.getElementById('checkinModal').style.display='flex';
 }
-function closeCheckinModal(){document.getElementById('checkinModal').style.display='none';}
-
-function exportCheckinsCSV(){
-  // Build a flat raw export from the grouped filtered data
-  const rawToExport=checkins.filter(function(c){
-    return checkinsFiltered.some(function(g){return g.ticket===c.ticket;});
+function showCheckinConfirm(recordId){
+  const record=getCheckinRecord(recordId);
+  if(!record||record.checkedIn)return;
+  closeCheckinActions();
+  const existing=document.getElementById('checkin-confirm-dialog');
+  if(existing)existing.remove();
+  const backdrop=document.createElement('div');
+  backdrop.id='checkin-confirm-dialog';
+  backdrop.className='checkin-confirm-overlay';
+  const missedCopy=isPreviousCheckinDay(record)
+    ?'This records a missed check-in for '+record.day+'. The actual manual action time will be recorded separately.'
+    :'This records a manual check-in for '+record.day+'.';
+  const missedMeta=isPreviousCheckinDay(record)
+    ?'<div class="checkin-confirm-meta-row"><span>Action</span><span>Record missed check-in</span></div>'
+    :'';
+  backdrop.innerHTML='<div class="checkin-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="checkinConfirmTitle">'
+    +'<div class="checkin-confirm-title" id="checkinConfirmTitle">Check in this participant?</div>'
+    +'<p class="checkin-confirm-copy">'+missedCopy+'</p>'
+    +'<div class="checkin-confirm-meta">'
+      +'<div class="checkin-confirm-meta-row"><span>Participant</span><span>'+esc(record.participant)+'</span></div>'
+      +'<div class="checkin-confirm-meta-row"><span>Ticket type</span><span>'+esc(record.ticketType)+'</span></div>'
+      +'<div class="checkin-confirm-meta-row"><span>Event day</span><span>'+esc(record.day)+'</span></div>'
+      +missedMeta
+    +'</div>'
+    +'<div class="checkin-confirm-actions"><button type="button" class="btn" id="checkinConfirmCancel">Cancel</button><button type="button" class="btn btn-primary" id="checkinConfirmOk">Confirm Check-in</button></div>'
+  +'</div>';
+  document.body.appendChild(backdrop);
+  document.getElementById('checkinConfirmCancel').onclick=closeCheckinConfirm;
+  document.getElementById('checkinConfirmOk').onclick=function(){confirmManualCheckin(recordId);};
+  backdrop.onclick=function(event){if(event.target===backdrop)closeCheckinConfirm();};
+  document.getElementById('checkinConfirmOk').focus();
+}
+function closeCheckinConfirm(){
+  const dialog=document.getElementById('checkin-confirm-dialog');
+  if(dialog)dialog.remove();
+}
+function confirmManualCheckin(recordId){
+  const record=getCheckinRecord(recordId);
+  if(!record||record.checkedIn){closeCheckinConfirm();return;}
+  record.checkedIn=true;
+  const actionTimestamp=new Date().toISOString();
+  record.manualActionTime=actionTimestamp;
+  record.staff='Jordan Reyes';
+  record.method='Manual';
+  if(!Array.isArray(record.checkinHistory))record.checkinHistory=[];
+  record.checkinHistory.push({
+    eventDay:record.day,
+    method:'Manual',
+    checkedInBy:record.staff,
+    actionTimestamp:actionTimestamp
   });
-  const headers=['Participant','Email','Ticket','Ticket Type','Day','Check-in Time','Staff','Method','Event'];
-  const rows=rawToExport.map(function(c){return[c.participant,c.email,c.ticket,c.ticketType,c.day,c.checkinTime,c.staff||'',c.method||'',c.event].map(function(v){return'"'+(v||'').replace(/"/g,'""')+'"';}).join(',');});
-  const csv=headers.join(',')+'\n'+rows.join('\n');
+  closeCheckinConfirm();
+  filterCheckins();
+  if(document.getElementById('checkinModal').style.display==='flex')renderCheckinDetails(recordId);
+  showToast('Participant checked in successfully.');
+}
+function closeCheckinModal(){
+  closeCheckinConfirm();
+  document.getElementById('checkinModal').style.display='none';
+  _activeCheckinId=null;
+}
+function exportCheckinsCSV(){
+  const headers=['Ticket Code','Ticket Type','Participant','Email','Event Day','Check-in Status','Check-in Time','Checked In By','Check-in Method','Event'];
+  const cell=function(value){return '"'+String(value??'').replace(/"/g,'""')+'"';};
+  const rows=checkinsFiltered.map(function(record){return[
+    record.ticket,record.ticketType,record.participant,record.email||'No Email',record.day,
+    record.checkedIn?'Checked In':'Not Checked In',record.checkedIn?formatCheckinRecordTimestamp(record):'',
+    record.checkedIn?(record.staff||''):'',record.checkedIn?(record.method||''):'',record.event
+  ].map(cell).join(',');});
+  const csv=headers.map(cell).join(',')+'\n'+rows.join('\n');
   const a=document.createElement('a');
   a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
   a.download='checkins.csv';
@@ -23324,6 +23772,16 @@ initSupportWidgetDrag();
 // Reservation mode is intentionally isolated from the existing manual-order
 // form so ordinary Create Order behavior remains unchanged.
 let _reservationBuilderState={eventId:'',lines:{},promoCode:'',error:'',expiryRaw:''};
+const reservationBuilderMockHolds=[
+  {id:'mock-hold-5k',name:'5K Hold',quantity:20,price:500,ticketType:'5K'},
+  {id:'mock-hold-10k',name:'10K Hold',quantity:10,price:1000,ticketType:'10K'},
+  {id:'mock-hold-21k',name:'21K Hold',quantity:0,price:1500,ticketType:'21K'}
+];
+
+function reservationBuilderHoldPool(){
+  const configured=Array.isArray(savedHolds)?savedHolds:[];
+  return configured.length?configured:reservationBuilderMockHolds;
+}
 
 function reservationBuilderEvent(){
   return findEventByTitleOrId(_reservationBuilderState.eventId)||events[0]||null;
@@ -23353,6 +23811,11 @@ function reservationBuilderSeedExpiry(ev){
 function reservationBuilderHoldMatches(hold,typeName,ev){
   const association=hold?.eventId||hold?.event_id||hold?.eventTitle||hold?.event;
   if(association&&association!==ev?.id&&association!==ev?.title)return false;
+  const typeConstraint=hold?.ticketTypes||hold?.ticketType||hold?.ticket_type;
+  if(typeConstraint){
+    const allowedTypes=(Array.isArray(typeConstraint)?typeConstraint:String(typeConstraint).split(/[,|]/)).map(function(value){return String(value).trim().toLowerCase();}).filter(Boolean);
+    if(allowedTypes.length&&!allowedTypes.includes(String(typeName).toLowerCase()))return false;
+  }
   const codes=hold?.codes||[];
   if(!codes.length)return true;
   return codes.some(function(code){
@@ -23377,17 +23840,34 @@ function reservationBuilderHoldCapacity(hold,typeName,ev){
   return Math.max(0,capacity-Number(hold._reservedQty||0));
 }
 function reservationBuilderHolds(typeName){
+  return reservationBuilderHoldInventory(typeName).filter(function(item){return item.available>0;});
+}
+function reservationBuilderHoldInventory(typeName){
   const ev=reservationBuilderEvent();
-  return (Array.isArray(savedHolds)?savedHolds:[]).map(function(hold){
+  return reservationBuilderHoldPool().map(function(hold){
     return {hold,available:reservationBuilderHoldCapacity(hold,typeName,ev)};
-  }).filter(function(item){return item.available>0;});
+  });
+}
+function reservationBuilderHoldAllocation(hold,typeName,ev){
+  if(!reservationBuilderHoldMatches(hold,typeName,ev))return 0;
+  return reservationBuilderHoldCapacity(hold,typeName,ev)+Number(hold._reservedQty||0);
 }
 function reservationBuilderPublicAvailability(type){
-  return type?.slots==null?Infinity:Math.max(0,Number(type.slots||0));
+  if(type?.slots==null)return Infinity;
+  const ev=reservationBuilderEvent();
+  const heldQuantity=reservationBuilderHoldPool().reduce(function(sum,hold){
+    return sum+reservationBuilderHoldAllocation(hold,type.name,ev);
+  },0);
+  return Math.max(0,Number(type.slots||0)-heldQuantity);
 }
 function reservationBuilderLine(typeName){
   if(!_reservationBuilderState.lines[typeName])_reservationBuilderState.lines[typeName]={qty:0,useHold:false,holdId:''};
   return _reservationBuilderState.lines[typeName];
+}
+function reservationBuilderPrice(type,line){
+  const selectedHold=line?.useHold?reservationBuilderHolds(type.name).find(function(item){return item.hold.id===line.holdId;}):null;
+  const holdPrice=selectedHold?.hold?.price??selectedHold?.hold?.ticketPrice;
+  return selectedHold&&holdPrice!==undefined&&holdPrice!==''?Number(holdPrice):Number(type.price||0);
 }
 function reservationBuilderSelectedItems(){
   return reservationBuilderTypes().map(function(type){
@@ -23404,7 +23884,7 @@ function reservationBuilderDiscount(subtotal){
   return access.discountType==='Percentage'?Math.min(subtotal,Math.round(subtotal*(value/100)*100)/100):Math.min(subtotal,value);
 }
 function reservationBuilderSummary(){
-  const subtotal=reservationBuilderSelectedItems().reduce(function(sum,item){return sum+Number(item.type.price||0)*Number(item.line.qty||0);},0);
+  const subtotal=reservationBuilderSelectedItems().reduce(function(sum,item){return sum+reservationBuilderPrice(item.type,item.line)*Number(item.line.qty||0);},0);
   const platformFee=Math.round(subtotal*MANUAL_PLATFORM_FEE_RATE*100)/100;
   const processingFee=Math.round(subtotal*MANUAL_PROCESSING_FEE_RATE*100)/100;
   const discount=reservationBuilderDiscount(subtotal);
@@ -23428,17 +23908,21 @@ function reservationBuilderRender(){
     const line=reservationBuilderLine(type.name);
     const holds=reservationBuilderHolds(type.name);
     const holdQuantity=holds.reduce(function(sum,item){return sum+Number(item.available||0);},0);
-    const selectedHold=holds.find(function(item){return item.hold.id===line.holdId;});
-    const available=line.useHold?(selectedHold?.available||0):reservationBuilderPublicAvailability(type);
-    const maxLabel=available===Infinity?'Available':'Available: '+available;
-    const holdOptions=holds.map(function(item){
-      return '<option value="'+esc(item.hold.id)+'" '+(line.holdId===item.hold.id?'selected':'')+'>'+esc(item.hold.name||'Hold')+' · '+item.available+' available</option>';
-    }).join('');
+    let selectedHold=holds.find(function(item){return item.hold.id===line.holdId;});
+    if(line.useHold&&!selectedHold&&holds.length){line.holdId=holds[0].hold.id;selectedHold=holds[0];}
+    if(line.useHold&&!selectedHold){line.useHold=false;line.holdId='';}
+    const publicAvailable=reservationBuilderPublicAvailability(type);
+    const available=line.useHold?(selectedHold?.available||0):publicAvailable;
+    const publicRemaining=publicAvailable===Infinity?publicAvailable:Math.max(0,publicAvailable-(line.useHold?0:Number(line.qty||0)));
+    const maxLabel=publicRemaining===Infinity?'Available':'Available: '+publicRemaining;
+    const holdRemaining=line.useHold&&selectedHold?Math.max(0,Number(selectedHold.available||0)-Number(line.qty||0)):holdQuantity;
+    const holdLabel=holdQuantity?'Use Holds ('+holdRemaining+' available)':'Use Holds';
+    const holdDisabled=!holds.length;
     return '<div class="reservation-ticket-option">'
-      +'<div class="reservation-ticket-main"><div><div class="reservation-ticket-name">'+esc(type.name)+'</div><div class="reservation-ticket-price">'+_fmtPesoDisplay(type.price)+'</div><div class="reservation-ticket-available">'+maxLabel+'</div><div class="reservation-ticket-holds'+(holdQuantity?' has-quantity':'')+'">'+(holdQuantity?'Holds: '+holdQuantity+' available':'No hold quantity')+'</div></div>'
+      +'<div class="reservation-ticket-main"><div><div class="reservation-ticket-name">'+esc(type.name)+'</div><div class="reservation-ticket-price">'+_fmtPesoDisplay(reservationBuilderPrice(type,line))+'</div><div class="reservation-ticket-available">'+maxLabel+'</div></div>'
       +'<div class="reservation-stepper"><button type="button" aria-label="Decrease '+esc(type.name)+' quantity" onclick="reservationBuilderSetQty(\''+jsArg(type.name)+'\',-1)" '+(line.qty<=0?'disabled':'')+'>−</button><span class="reservation-stepper-value">'+Number(line.qty||0)+'</span><button type="button" aria-label="Increase '+esc(type.name)+' quantity" onclick="reservationBuilderSetQty(\''+jsArg(type.name)+'\',1)" '+(available!==Infinity&&line.qty>=available?'disabled':'')+'>+</button></div></div>'
-      +'<label class="reservation-hold-toggle"><input type="checkbox" '+(line.useHold?'checked':'')+' '+(!holds.length?'disabled':'')+' onchange="reservationBuilderToggleHold(\''+jsArg(type.name)+'\',this.checked)"> Use tickets from holds</label>'
-      +(line.useHold&&holds.length?'<select class="reservation-hold-select" aria-label="Select hold for '+esc(type.name)+'" onchange="reservationBuilderSetHold(\''+jsArg(type.name)+'\',this.value)"><option value="">Select an available hold</option>'+holdOptions+'</select>':'')
+      +'<label class="reservation-hold-toggle'+(holdDisabled?' is-disabled':'')+'"><input type="checkbox" '+(line.useHold?'checked':'')+' '+(holdDisabled?'disabled':'')+' onchange="reservationBuilderToggleHold(\''+jsArg(type.name)+'\',this.checked)"><span>'+holdLabel+'</span></label>'
+      +''
       +'</div>';
   }).join('');
   const totals=reservationBuilderSummary();
@@ -23566,7 +24050,7 @@ function reservationBuilderReleaseInventory(r){
       const type=ev&&ensureEventTicketTypes(ev).find(function(item){return item.name===entry.ticketType;});
       if(type&&type.slots!=null)type.slots=Number(type.slots||0)+Number(entry.qty||0);
     }else{
-      const hold=(Array.isArray(savedHolds)?savedHolds:[]).find(function(item){return item.id===entry.holdId;});
+      const hold=reservationBuilderHoldPool().find(function(item){return item.id===entry.holdId;});
       if(hold)hold._reservedQty=Math.max(0,Number(hold._reservedQty||0)-Number(entry.qty||0));
     }
   });
@@ -23606,12 +24090,13 @@ function generateManualReservation(){
   const items=[];
   selected.forEach(function(item){
     const source=item.line.useHold?'hold':'public';
-    const hold=source==='hold'?(Array.isArray(savedHolds)?savedHolds:[]).find(function(h){return h.id===item.line.holdId;}):null;
+    const hold=source==='hold'?reservationBuilderHoldPool().find(function(h){return h.id===item.line.holdId;}):null;
+    const itemPrice=reservationBuilderPrice(item.type,item.line);
     if(source==='public'&&item.type.slots!=null)item.type.slots=Math.max(0,Number(item.type.slots||0)-Number(item.line.qty||0));
     if(hold)hold._reservedQty=Number(hold._reservedQty||0)+Number(item.line.qty||0);
     inventoryReservations.push({source,holdId:hold?.id||'',holdName:hold?.name||'',ticketType:item.type.name,qty:Number(item.line.qty||0)});
-    items.push({name:item.type.name,cat:item.type.name,qty:Number(item.line.qty||0),price:Number(item.type.price||0),total:Number(item.type.price||0)*Number(item.line.qty||0),inventorySource:source,holdId:hold?.id||'',holdName:hold?.name||''});
-    for(let i=0;i<Number(item.line.qty||0);i++)tickets.unshift({code:makeId('TK'),event:ev.title,eventId:ev.id,type:item.type.name,holder:'Guest checkout',email:'',phone:'',amount:item.type.price,status:'Reserved',created,guid:makeId('guid').toLowerCase()+'-'+Date.now()+'-'+i,voided:false,participant:{firstName:'',lastName:''},reservationRef:ref,orderRef:'',inventorySource:source,holdId:hold?.id||''});
+    items.push({name:item.type.name,cat:item.type.name,qty:Number(item.line.qty||0),price:itemPrice,total:itemPrice*Number(item.line.qty||0),inventorySource:source,holdId:hold?.id||'',holdName:hold?.name||''});
+    for(let i=0;i<Number(item.line.qty||0);i++)tickets.unshift({code:makeId('TK'),event:ev.title,eventId:ev.id,type:item.type.name,holder:'Guest checkout',email:'',phone:'',amount:itemPrice,status:'Reserved',created,guid:makeId('guid').toLowerCase()+'-'+Date.now()+'-'+i,voided:false,participant:{firstName:'',lastName:''},reservationRef:ref,orderRef:'',inventorySource:source,holdId:hold?.id||''});
   });
   const paymentLink=checkoutUrl(ref)+'?reservation='+encodeURIComponent(ref);
   const reservation={ref,type:'Group',buyer:'Guest checkout',email:'',phone:'',tickets:items.map(function(item){return item.name+' × '+item.qty;}).join(', '),qty:totals.qty,amount:totals.total,status:'Reserved',created,event:ev.title,event_id:ev.id,ticketType:items[0]?.name||'',items,cartItems:items.map(function(item){return {...item};}),inventoryReservations,inventoryReleased:false,paymentStatus:'Pending Payment',checkoutStatus:'Pending Payment',paymentLink,payment_link_url:paymentLink,expiryDate:expiryRaw,subtotal:totals.subtotal,platformFee:totals.platformFee,processingFee:totals.processingFee,discount:totals.discount,promoCode:_reservationBuilderState.promoCode,notes:'Organizer-created cart reservation. Checkout link: '+paymentLink};
@@ -23622,7 +24107,7 @@ function generateManualReservation(){
 }
 function renderManualReservationSuccess(r){
   document.getElementById('modalTitle').textContent='Reservation Created';
-  document.getElementById('modalBody').innerHTML='<div class="reservation-builder-scroll reservation-builder-success"><div style="display:flex;align-items:center;gap:10px;margin-bottom:18px"><div style="width:38px;height:38px;border-radius:50%;background:#DEF2EE;color:#177564;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="font-size:19px"></i></div><div><div style="font-size:16px;font-weight:700;color:var(--color-text-primary)">Checkout link ready</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">The selected tickets are reserved in the attendee cart.</div></div></div><div class="reservation-builder-card" style="padding:14px;margin-bottom:14px"><div class="reservation-detail-grid"><div class="reservation-detail-item"><label>Reservation Code</label><strong>'+esc(r.ref)+'</strong></div><div class="reservation-detail-item"><label>Status</label><strong style="color:#B54708">Pending Payment</strong></div><div class="reservation-detail-item"><label>Tickets</label><strong>'+esc(r.tickets)+'</strong></div><div class="reservation-detail-item"><label>Expires</label><strong style="color:#B54708">'+esc(r.expiryDate)+'</strong></div></div></div><div class="reservation-builder-card" style="padding:14px"><div class="reservation-builder-section-title">Checkout Link</div><div class="reservation-builder-link"><span>'+esc(r.paymentLink)+'</span><button onclick="copyReservationLink(\''+jsArg(r.ref)+'\')" aria-label="Copy checkout link" title="Copy checkout link"><i class="ti ti-copy"></i></button></div><div class="reservation-builder-note">Share this link with the attendee. Their cart is pre-populated, but the reservation is not paid until checkout is completed.</div></div></div><div class="reservation-builder-footer"><button class="btn" onclick="closeModal()">Done</button><button class="btn btn-primary" onclick="closeModal();openReservation(\''+jsArg(r.ref)+'\')">View Reservation</button></div>';
+  document.getElementById('modalBody').innerHTML='<div class="reservation-builder-scroll reservation-builder-success"><div style="display:flex;align-items:center;gap:10px;margin-bottom:18px"><div style="width:38px;height:38px;border-radius:50%;background:#DEF2EE;color:#177564;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="font-size:19px"></i></div><div><div style="font-size:16px;font-weight:700;color:var(--color-text-primary)">Checkout link ready</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">The selected tickets are reserved in the attendee cart.</div></div></div><div class="reservation-builder-card" style="padding:14px;margin-bottom:14px"><div class="reservation-detail-grid"><div class="reservation-detail-item"><label>Reservation Code</label><strong>'+esc(r.ref)+'</strong></div><div class="reservation-detail-item"><label>Status</label><strong style="color:#B54708">Pending Payment</strong></div><div class="reservation-detail-item"><label>Tickets</label><strong>'+esc(r.tickets)+'</strong></div><div class="reservation-detail-item"><label>Expires</label><strong style="color:#B54708">'+esc(r.expiryDate)+'</strong></div></div></div><div class="reservation-builder-card" style="padding:14px"><div class="reservation-builder-section-title">Checkout Link</div><div class="reservation-builder-link"><span>'+esc(r.paymentLink)+'</span><button onclick="copyReservationLink(\''+jsArg(r.ref)+'\')" aria-label="Copy checkout link" title="Copy checkout link"><i class="ti ti-copy"></i></button></div><div class="reservation-builder-note">Share this link with the attendee. Their cart is pre-populated, but the reservation is not paid until checkout is completed.</div></div></div><div class="reservation-builder-footer reservation-builder-success-footer"><button class="btn" onclick="closeModal()">Done</button><button class="btn btn-primary" onclick="closeModal();openReservation(\''+jsArg(r.ref)+'\')">View Reservation</button></div>';
 }
 const _reservationLegacyCloseModal=closeModal;
 closeModal=function(){
