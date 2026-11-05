@@ -124,10 +124,23 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .ref-code{color:#177564;font-weight:600;text-decoration:underline;cursor:pointer}
 .holder-name{font-weight:500;margin-bottom:3px;line-height:1.3}
 .holder-info{color:var(--color-text-secondary);font-size:12px;line-height:1.4}
+.purchaser-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:600;line-height:1.2;vertical-align:middle;margin-left:8px}
+.purchaser-tag.planout{background:#DEF2EE;color:#177564}
+.purchaser-tag.guest{background:#F3F4F6;color:#535862}
 .table-holder-stack{display:flex;flex-direction:column;gap:2px;min-width:150px}
 .table-copy-btn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:5px;padding:0;border:0;background:transparent;color:var(--color-text-secondary);cursor:pointer;vertical-align:middle;border-radius:4px}
 .table-copy-btn:hover{background:#E9F4F1;color:#177564}
 .table-copy-btn .icon-svg{width:14px;height:14px}
+.order-reference-stack{display:flex;flex-direction:column;gap:4px;min-width:190px}
+.order-reference-row{display:flex;align-items:center;gap:4px;min-width:0;line-height:1.35}
+.order-reference-label{flex:0 0 auto;font-size:11px;font-weight:400;color:var(--color-text-secondary);letter-spacing:0}
+.order-reference-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:400;color:var(--color-text-primary)}
+.order-reference-value.ref-code{font-size:12px;font-weight:500;color:#177564;text-underline-offset:2px}
+.order-reference-row.order-reference-secondary .order-reference-label,.order-reference-row.order-reference-secondary .order-reference-value{font-size:11px;color:var(--color-text-secondary)}
+.order-reference-row.order-reference-secondary .order-reference-value{font-weight:400}
+.order-reference-row .table-copy-btn{width:22px;height:22px;margin-left:0}
+.order-reference-row .table-copy-btn .icon-svg{width:13px;height:13px}
+.order-reference-empty{color:var(--color-text-tertiary);font-style:italic}
 .event-table-link{color:var(--color-text-primary);font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
 .badge-completed{background:#ECFDF3;color:#027A48}
@@ -135,9 +148,55 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .badge-rejected{background:#FEF3F2;color:#B42318}
 .badge-pending{background:#FEF0C7;color:#B54708}
 .badge-muted{background:#F3F4F6;color:#6B7280}
+.payout-verified-badge{gap:4px;padding:3px 8px;font-weight:600}
+.payout-verified-badge i{font-size:11px;line-height:1}
 .badge-reserved{background:#EFF8FF;color:#1570EF;border:0.5px solid #B2DDFF}
 .badge-checkout{background:#EEF4FF;color:#175CD3;border:0.5px solid #C7D7FE}
 .reservation-sheet{width:500px;max-width:94vw}
+.reservation-builder-overlay{align-items:stretch;justify-content:flex-end;background:rgba(15,23,42,.34);padding:0}
+.reservation-builder-overlay .reservation-builder-panel{width:500px;max-width:100vw;height:100vh;max-height:none;border-radius:0;display:flex;flex-direction:column;overflow:hidden}
+.reservation-builder-overlay .modal-header{flex:0 0 auto;height:64px;padding:0 22px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.reservation-builder-overlay .modal-title{font-size:17px;font-weight:700}
+.reservation-builder-overlay .modal-body{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.reservation-builder-scroll{overflow-y:auto;flex:1;padding:20px 22px 8px;scrollbar-width:thin}
+.reservation-builder-section{margin-bottom:18px}
+.reservation-builder-section-title{font-size:13px;font-weight:700;color:var(--color-text-primary);margin-bottom:9px}
+.reservation-builder-section-subtitle{font-size:11.5px;color:var(--color-text-secondary);line-height:1.45;margin:-3px 0 10px}
+.reservation-builder-card{border:0.5px solid var(--color-border-tertiary);border-radius:12px;background:#fff;overflow:hidden}
+.reservation-ticket-option{padding:13px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.reservation-ticket-option:last-child{border-bottom:none}
+.reservation-ticket-main{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reservation-ticket-name{font-size:13px;font-weight:650;color:var(--color-text-primary)}
+.reservation-ticket-price{font-size:12px;color:var(--color-text-secondary);margin-top:3px}
+.reservation-ticket-available{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
+.reservation-ticket-holds{font-size:11px;color:var(--color-text-tertiary);margin-top:3px}
+.reservation-ticket-holds.has-quantity{color:#177564}
+.reservation-stepper{display:flex;align-items:center;border:0.5px solid var(--color-border-secondary);border-radius:8px;overflow:hidden;flex-shrink:0}
+.reservation-stepper button{width:29px;height:29px;border:none;background:#fff;color:var(--color-text-primary);cursor:pointer;font-size:17px;line-height:1}
+.reservation-stepper button:hover:not(:disabled){background:#F4FAF8;color:#177564}
+.reservation-stepper button:disabled{color:#C9D1D9;cursor:not-allowed}
+.reservation-stepper-value{min-width:27px;text-align:center;font-size:12px;font-weight:700;color:var(--color-text-primary)}
+.reservation-hold-toggle{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:11.5px;color:var(--color-text-secondary);cursor:pointer}
+.reservation-hold-toggle input{width:15px;height:15px;accent-color:#177564;margin:0}
+.reservation-hold-select{width:100%;margin-top:9px;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:8px;background:#fff;font:inherit;font-size:12px;color:var(--color-text-primary)}
+.reservation-cart-empty{padding:18px;text-align:center;color:var(--color-text-tertiary);font-size:12px;line-height:1.45}
+.reservation-cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:13px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.reservation-cart-item:last-child{border-bottom:none}
+.reservation-cart-item-name{font-size:12.5px;font-weight:650;color:var(--color-text-primary)}
+.reservation-cart-item-meta{font-size:11px;color:var(--color-text-secondary);margin-top:3px}
+.reservation-cart-item-subtotal{font-size:12px;font-weight:700;color:var(--color-text-primary);white-space:nowrap;text-align:right}
+.reservation-cart-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin-top:8px}
+.reservation-cart-remove{border:none;background:none;color:#B42318;cursor:pointer;font-size:11px;padding:0}
+.reservation-builder-summary{padding:14px;border:0.5px solid var(--color-border-tertiary);border-radius:12px;background:#fff}
+.reservation-builder-summary .pay-summary-row{padding:5px 0}
+.reservation-builder-summary .pay-summary-total{padding-top:10px}
+.reservation-builder-footer{position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;background:#fff;border-top:0.5px solid var(--color-border-tertiary)}
+.reservation-builder-footer .btn-primary{min-width:176px}
+.reservation-builder-success{padding:20px 22px 0}
+.reservation-builder-link{display:flex;align-items:center;gap:9px;padding:11px 12px;background:#EFF8FF;border:0.5px solid #B2DDFF;border-radius:9px;color:#1570EF;font-size:12px}
+.reservation-builder-link span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reservation-builder-link button{border:none;background:none;color:#1570EF;cursor:pointer;padding:0;font-size:15px}
+.reservation-builder-note{font-size:11.5px;color:var(--color-text-secondary);line-height:1.5;margin-top:9px}
 .reservation-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
 .reservation-detail-item label{display:block;font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
 .reservation-detail-item strong{font-size:13px;color:var(--color-text-primary);font-weight:600}
@@ -241,6 +300,16 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .po-field-label{font-size:12px;font-weight:500;color:var(--color-text-secondary)}
 .po-select{width:100%;padding:9px 32px 9px 12px;border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:13px;font-family:var(--font-sans);color:var(--color-text-primary);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%239AA0AB' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;appearance:none;outline:none;cursor:pointer}
 .po-select:focus{border-color:#177564;box-shadow:0 0 0 2px rgba(23,117,100,.1)}
+.payout-custom-select{position:relative;width:100%;z-index:5}
+.payout-custom-native{display:none!important}
+.payout-custom-trigger{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;background:#fff;background-image:none;font-weight:400;line-height:normal}
+.payout-custom-trigger i{font-size:12px;color:#667085;flex-shrink:0;transition:transform .16s ease}
+.payout-custom-trigger[aria-expanded="true"]{border-color:#177564;box-shadow:0 0 0 2px rgba(23,117,100,.1)}
+.payout-custom-trigger[aria-expanded="true"] i{transform:rotate(180deg)}
+.payout-custom-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;display:none;padding:4px;background:#fff;border:0.5px solid var(--color-border-secondary);border-radius:8px;box-shadow:0 10px 22px rgba(15,23,42,.14);z-index:30}
+.payout-custom-menu.is-open{display:flex;flex-direction:column}
+.payout-custom-menu button{width:100%;border:0;border-radius:6px;background:transparent;color:var(--color-text-primary);font:inherit;font-size:13px;text-align:left;padding:9px 10px;cursor:pointer}
+.payout-custom-menu button:hover,.payout-custom-menu button[aria-selected="true"]{background:#effaf7;color:#177564}
 .po-input{width:100%;padding:9px 12px;border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:13px;font-family:var(--font-sans);color:var(--color-text-primary);background:#fff;outline:none;box-sizing:border-box}
 .po-input:focus{border-color:#177564;box-shadow:0 0 0 2px rgba(23,117,100,.1)}
 .po-input::placeholder{color:var(--color-text-tertiary)}
@@ -249,9 +318,49 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .po-amount-input{flex:1;padding:9px 12px;border:none;font-size:13px;font-family:var(--font-sans);outline:none;background:#fff;color:var(--color-text-primary)}
 .po-amount-wrap:focus-within{border-color:#177564;box-shadow:0 0 0 2px rgba(23,117,100,.1)}
 .po-checkbox-row{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
-.payout-method-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:0.5px solid var(--color-border-tertiary);border-radius:10px;margin-bottom:8px;background:#fff}
+.po-field-help{font-size:11px;color:var(--color-text-secondary);line-height:1.4;margin-top:-2px}
+.po-required{color:#d92d20;margin-left:2px}
+.payout-verification-section{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.payout-section-heading{font-size:13px;font-weight:600;color:var(--color-text-primary);line-height:1.35}
+.payout-section-description{font-size:11px;color:var(--color-text-secondary);line-height:1.4;margin-top:3px}
+.payout-verification-info{display:flex;align-items:flex-start;gap:8px;padding:12px 14px;border-radius:8px;background:#effaf7;color:#177564}
+.payout-verification-info>i{font-size:14px;line-height:1.35;flex-shrink:0}
+.payout-verification-info-title{font-size:11px;font-weight:600;line-height:1.35;color:#176b5b}
+.payout-verification-info-copy{font-size:11px;line-height:1.4;color:#376b61;margin-top:2px}
+.payout-proof-upload.mpm-proof-upload{background:#fcfcfd}
+.payout-proof-upload.mpm-proof-upload:hover,.payout-proof-upload.mpm-proof-upload.is-dragging{background:#effaf7}
+.payout-proof-upload{border:0.5px dashed #9bd9ca;border-radius:10px;background:#f8fdfb;padding:14px 12px;text-align:center;cursor:pointer;transition:border-color .16s,background .16s,box-shadow .16s}
+.payout-proof-upload:hover,.payout-proof-upload.is-dragging{border-color:#177564;background:#effaf7;box-shadow:0 0 0 2px rgba(23,117,100,.08)}
+.payout-proof-upload-icon{width:30px;height:30px;border-radius:8px;background:#DEF2EE;color:#177564;display:flex;align-items:center;justify-content:center;margin:0 auto 7px;font-size:15px}
+.payout-proof-upload-title{font-size:12px;font-weight:600;color:var(--color-text-primary)}
+.payout-proof-upload-meta{font-size:11px;color:var(--color-text-tertiary);margin-top:3px}
+.payout-proof-error{font-size:11px;color:#c2412d;line-height:1.4;margin-top:5px}
+.payout-attachment-row{margin-top:4px;padding:9px 10px}
+.payout-attachment-row .payout-attachment-icon{width:28px;height:28px;font-size:14px}
+.payout-default-row{align-items:flex-start}
+.payout-default-note{display:block;font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.payout-method-item{display:flex;align-items:center;gap:12px;min-height:72px;padding:11px 12px 11px 14px;border:0.5px solid var(--color-border-tertiary);border-radius:10px;margin-bottom:8px;background:#fff;position:relative}
 .payout-method-item:last-child{margin-bottom:0}
-.payout-method-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--color-background-secondary);color:var(--color-text-secondary);margin-right:8px;letter-spacing:.2px}
+.payout-method-item.payout-method-item-highlight{border-color:#177564;background:#f0faf8}
+.payout-method-card-logo{width:48px!important;height:48px!important;border-radius:12px!important;box-sizing:border-box;flex:0 0 48px}
+.payout-method-card-main{flex:1;min-width:0;align-self:center}
+.payout-method-card-title{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;line-height:1.25}
+.payout-method-card-outlet{font-size:13px;font-weight:600;color:var(--color-text-primary);white-space:nowrap}
+.payout-method-card-number{font-size:12px;color:var(--color-text-secondary);margin-top:5px;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.payout-method-card-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:20px;font-size:10px;font-weight:700;line-height:1;color:#177564;background:#DEF2EE;white-space:nowrap}
+.payout-method-card-badge i{font-size:10px;line-height:1}
+.payout-method-card-badge-default{color:#475467;background:#F2F4F7}
+.payout-method-card-badge-failed{color:#B42318;background:#FEF3F2}
+.payout-method-card-actions{position:relative;align-self:center;flex:0 0 auto}
+.payout-method-menu-trigger{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;border-radius:7px;background:transparent;color:#667085;cursor:pointer}
+.payout-method-menu-trigger:hover,.payout-method-menu-trigger:focus-visible{background:#F2F4F7;color:#177564;outline:none}
+.payout-method-menu-trigger i{font-size:17px}
+.payout-method-actions-menu{position:absolute;top:calc(100% + 4px);right:0;z-index:20;display:none;min-width:150px;padding:4px;border:0.5px solid var(--color-border-secondary);border-radius:8px;background:#fff;box-shadow:0 10px 22px rgba(15,23,42,.14)}
+.payout-method-actions-menu.is-open{display:flex;flex-direction:column}
+.payout-method-actions-menu button{width:100%;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--color-text-primary);font:inherit;font-size:12px;text-align:left;cursor:pointer;white-space:nowrap}
+.payout-method-actions-menu button:hover,.payout-method-actions-menu button:focus-visible{background:#effaf7;color:#177564;outline:none}
+.payout-method-actions-menu button.is-danger{color:#B42318}
+.payout-method-actions-menu button.is-danger:hover,.payout-method-actions-menu button.is-danger:focus-visible{background:#FEF3F2;color:#B42318}
 .payout-method-empty{text-align:center;padding:32px 16px;color:var(--color-text-secondary);font-size:13px}
 .form-group input,.form-group select,.form-group textarea{width:100%;padding:7px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans)}
 .form-group textarea{min-height:86px;resize:vertical;line-height:1.5}
@@ -309,6 +418,58 @@ tbody td{padding:12px 12px;color:var(--color-text-primary);vertical-align:top;li
 .ticket-sell-btn{font-size:11px;font-weight:700;color:#177564;border:0.5px solid #9ED1C8;background:#fff;border-radius:6px;padding:5px 8px;cursor:pointer;font-family:var(--font-sans)}
 .ticket-sell-btn:hover{background:#DEF2EE}
 .modal-footer{padding:12px 20px;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;justify-content:flex-end}
+.order-details-modal{width:min(600px,100vw);max-width:100vw;height:100vh;overflow:hidden;border-left:0.5px solid var(--color-border-tertiary)}
+.order-details-modal .modal-header{background:#fff;border-bottom:0.5px solid var(--color-border-tertiary);padding:18px 24px}
+.order-details-modal .modal-header .action-btn{color:var(--color-text-secondary)}
+.order-details-heading{display:flex;flex-direction:column;gap:3px;min-width:0}
+.order-details-heading .modal-title{font-size:16px;color:var(--color-text-primary);font-weight:700}
+.order-details-subtitle{font-size:12px;color:var(--color-text-secondary);line-height:1.4}
+.order-details-modal .modal-body{padding:20px 24px 0;overflow-y:auto;min-height:0;flex:1}
+.order-details-modal .section-card{padding:18px;margin-bottom:16px}
+.order-summary-card{background:#fff}
+.order-summary-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.order-summary-reference{display:flex;align-items:center;gap:5px;min-width:0;font-size:14px;font-weight:700;color:var(--color-text-primary)}
+.order-summary-reference span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.order-summary-copy{width:24px;height:24px;margin:0;padding:0;border:0;background:transparent;color:var(--color-text-secondary);border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.order-summary-copy:hover{background:#E9F4F1;color:#177564}
+.order-summary-copy .icon-svg{width:14px;height:14px}
+.order-summary-status{flex:0 0 auto}
+.order-summary-card .meta-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.order-details-label{font-size:11px;color:var(--color-text-secondary);display:block;margin-bottom:4px}
+.order-details-value{font-size:13px;color:var(--color-text-primary);font-weight:500;line-height:1.4;word-break:break-word}
+.order-payment-breakdown{display:flex;flex-direction:column;gap:9px;margin-top:16px;padding-top:14px;border-top:0.5px solid var(--color-border-tertiary)}
+.order-payment-row{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;color:var(--color-text-secondary)}
+.order-payment-row strong{font-size:13px;color:var(--color-text-primary);font-weight:600;white-space:nowrap}
+.order-payment-row.total{padding-top:10px;border-top:0.5px solid var(--color-border-tertiary);font-weight:700;color:var(--color-text-primary)}
+.order-payment-row.total strong{font-size:14px}
+.order-payment-row.paid strong{color:#177564}
+.order-payment-row.due{padding-top:10px;border-top:0.5px solid var(--color-border-tertiary);font-weight:700}
+.order-payment-row.due strong{color:#B54708;font-size:14px}
+.order-items-table-wrap{overflow-x:auto;margin:0 -2px}
+.order-details-modal .items-table{min-width:470px}
+.order-details-modal .items-table th,.order-details-modal .items-table td{white-space:nowrap}
+.order-details-modal .items-table th:first-child,.order-details-modal .items-table td:first-child{white-space:normal;min-width:120px}
+.order-details-modal .form-row{margin-bottom:14px}
+.order-payment-reference{display:flex;align-items:center;gap:6px;min-width:0}
+.order-payment-reference .order-details-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.order-payment-reference .order-summary-copy{width:22px;height:22px}
+.order-payment-history{margin-top:16px;padding-top:14px;border-top:0.5px solid var(--color-border-tertiary)}
+.order-payment-history-title{font-size:11px;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.order-payment-history-table{width:100%;border-collapse:collapse;font-size:11px}
+.order-payment-history-table th,.order-payment-history-table td{padding:7px 0;text-align:left;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top}
+.order-payment-history-table th{font-weight:600;color:var(--color-text-secondary)}
+.order-payment-history-table td{color:var(--color-text-primary)}
+.order-payment-history-table tr:last-child td{border-bottom:none}
+.order-details-footer{position:sticky;bottom:0;margin:20px -24px 0;padding:14px 24px;background:rgba(255,255,255,.98);border-top:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:flex-end;gap:8px;z-index:2}
+@media(max-width:620px){.order-details-modal .modal-header{padding-left:18px;padding-right:18px}.order-details-modal .modal-body{padding-left:18px;padding-right:18px}.order-details-footer{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}.order-summary-card .meta-grid{grid-template-columns:1fr}.order-reference-stack{min-width:164px}}
+#page-orders .table-wrap table{min-width:980px}
+#page-orders .table-wrap th:nth-child(1){width:220px}
+#page-orders .table-wrap th:nth-child(2){min-width:150px}
+#page-orders .table-wrap th:nth-child(3){min-width:230px}
+#page-orders .table-wrap th:nth-child(4){width:120px}
+#page-orders .table-wrap th:nth-child(5){width:110px}
+#page-orders .table-wrap th:nth-child(6){width:150px}
+#page-orders .table-wrap td:nth-child(2),#page-orders .table-wrap td:nth-child(6){white-space:nowrap}
 .edit-section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .participant-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;margin-bottom:8px;position:relative}
 .participant-card .participant-num{font-size:11px;color:var(--color-text-secondary);margin-bottom:8px;font-weight:500}
@@ -2101,10 +2262,12 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
 .dp-scroll-col::-webkit-scrollbar{display:none;}
 .dp-scroll-item{width:100%;height:28px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#555;cursor:pointer;flex-shrink:0;}
 .dp-scroll-item:hover{background:#f5f5f5;color:#1a1a1a;}
+.dp-scroll-item.disabled{color:#d6d6d6;cursor:default;pointer-events:none;}
 .dp-ampm-col{width:34px;border-left:0.5px solid #e8e8e8;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:4px;}
 .dp-ampm-btn{width:28px;height:28px;border-radius:7px;border:none;background:none;font-size:11px;font-weight:600;cursor:pointer;color:#888;}
 .dp-ampm-btn:hover{background:#f0f0f0;}
 .dp-ampm-btn.active{background:#1a5c4f;color:#fff;}
+.dp-ampm-btn.disabled{color:#d6d6d6;cursor:default;pointer-events:none;}
 /* Footer */
 .dp-footer{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:8px 10px;border-top:0.5px solid #e8e8e8;}
 .dp-cancel{padding:6px 13px;border:0.5px solid #d0d0d0;border-radius:7px;background:#fff;font-size:12px;cursor:pointer;color:#555;font-family:inherit;}
@@ -2673,11 +2836,11 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
               <option value="Free">Free</option>
             </select>
           </div>
-          <div class="search-wrap"><i class="ti ti-search" aria-hidden="true"></i><input type="text" placeholder="Search order ID, purchaser, event, ticket type..." id="searchInput" oninput="filterOrders()"></div>
+          <div class="search-wrap"><i class="ti ti-search" aria-hidden="true"></i><input type="text" placeholder="Search order/payment reference, purchaser, event, ticket type..." id="searchInput" oninput="filterOrders()"></div>
           <button class="btn filter-button" onclick="openFilters()"><i class="ti ti-filter" aria-hidden="true"></i> Filters</button>
         </div>
         <div class="table-wrap">
-          <table><thead><tr><th>Reference Code</th><th>Event Name</th><th>Holder</th><th>Amount</th><th>Status</th><th>Created</th></tr></thead>
+          <table><thead><tr><th>References</th><th>Event Name</th><th>Holder</th><th>Amount</th><th>Status</th><th>Created</th></tr></thead>
           <tbody id="ordersBody"></tbody></table>
         </div>
         <div class="ev-pagination">
@@ -2723,7 +2886,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
           <button class="btn filter-button" onclick="openTkFilters()"><i class="ti ti-filter" aria-hidden="true"></i> Filters</button>
         </div>
         <div class="table-wrap">
-          <table><thead><tr><th>Code</th><th>Event</th><th>Ticket Type</th><th>Holder</th><th>Amount</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+          <table><thead><tr><th>Code</th><th>Event</th><th>Ticket Type</th><th>Holder</th><th>Purchaser Type</th><th>Amount</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
           <tbody id="ticketsBody"></tbody></table>
         </div>
         <div class="ev-pagination">
@@ -3885,7 +4048,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
 
               <!-- Table -->
               <div id="tix-table-wrap" style="display:none;overflow-x:auto;">
-                <table id="tix-table" style="width:100%;border-collapse:collapse;min-width:1220px;">
+                  <table id="tix-table" style="width:100%;border-collapse:collapse;min-width:1370px;">
                   <thead id="tix-thead"></thead>
                   <tbody id="tix-table-body"></tbody>
                 </table>
@@ -4104,7 +4267,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
                 <select class="field-input" id="tix-type">
                   <option>Paid</option>
                   <option>Free</option>
-                  <option>Sponsored</option>
+                  <option>Complimentary</option>
                 </select>
               </div>
               <div><div class="field-label">Price (₱)</div><div class="pw"><span class="pp">₱</span><input class="pi" value="0.00"></div></div>
@@ -4454,7 +4617,10 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
 <div class="overlay" id="orderModal" style="display:none">
   <div class="modal">
     <div class="modal-header">
-      <span class="modal-title" id="modalTitle">Order Details</span>
+      <div class="order-details-heading">
+        <span class="modal-title" id="modalTitle">Order Details</span>
+        <span class="order-details-subtitle" id="orderModalSubtitle" style="display:none">View order and payment information.</span>
+      </div>
       <button class="action-btn" onclick="closeModal()" aria-label="Close"><i class="ti ti-x" style="font-size:18px"></i></button>
     </div>
     <div class="modal-body" id="modalBody"></div>
@@ -4593,13 +4759,12 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
         <div style="font-size:12px;font-weight:600;color:var(--color-text-primary);margin-bottom:4px">New Payout Method</div>
         <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:12px">This account will require admin verification before it can be saved.</div>
         <div class="po-field-group" style="margin-bottom:10px">
-          <label class="po-field-label">Payout Type</label>
+          <label class="po-field-label">Payout Outlet</label>
           <select class="po-select" id="po-new-type">
-            <option value="">Select type</option>
+            <option value="">Select payout outlet</option>
             <option value="GCash">GCash</option>
             <option value="Maya">Maya</option>
-            <option value="BPI">BPI</option>
-            <option value="BDO">BDO</option>
+            <option value="Bank Transfer">Bank Transfer</option>
           </select>
         </div>
         <div class="po-field-group" style="margin-bottom:10px">
@@ -4608,7 +4773,19 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
         </div>
         <div class="po-field-group" style="margin-bottom:12px">
           <label class="po-field-label">Account Number</label>
-          <input type="text" id="po-new-number" placeholder="e.g. 09XXXXXXXXX" class="po-input" style="font-family:monospace;letter-spacing:.3px;">
+          <input type="text" id="po-new-number" placeholder="e.g. 09XXXXXXXXX" class="po-input">
+        </div>
+        <div class="po-field-group" style="margin-bottom:12px">
+          <div class="po-field-label">Proof of Account Ownership</div>
+          <div class="po-field-help">Upload a document showing your name and account details for verification.</div>
+          <div class="payout-proof-upload" id="po-new-proof-dropzone" role="button" tabindex="0" onclick="document.getElementById('po-new-proof-input').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('po-new-proof-input').click();}" ondragover="event.preventDefault();this.classList.add('is-dragging')" ondragleave="this.classList.remove('is-dragging')" ondrop="handlePoNewProofDrop(event)">
+            <input type="file" id="po-new-proof-input" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" style="display:none;" onchange="handlePoNewProofFiles(this.files)">
+            <div class="payout-proof-upload-icon"><i class="ti ti-upload"></i></div>
+            <div class="payout-proof-upload-title">Click to upload or drag and drop</div>
+            <div class="payout-proof-upload-meta">JPG, PNG, PDF · Max 5 MB</div>
+          </div>
+          <div id="po-new-proof-status" aria-live="polite"></div>
+          <div id="po-new-proof-error" class="payout-proof-error" role="alert" style="display:none;"></div>
         </div>
         <div id="po-new-method-error" style="display:none;font-size:12px;color:#e25c3a;margin-bottom:8px"></div>
         <div style="display:flex;gap:8px;justify-content:flex-end">
@@ -4690,26 +4867,77 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
       </div>
       <div class="po-sheet-body">
         <div class="po-field-group">
-          <label class="po-field-label">Payout Type</label>
-          <select class="po-select" id="mpm-type">
-            <option value="">Select type</option>
-            <option value="GCash">GCash</option>
-            <option value="Maya">Maya</option>
+          <label class="po-field-label" for="mpm-type">Payout Outlet</label>
+          <div class="payout-custom-select" id="mpm-type-custom">
+            <select class="po-select payout-custom-native" id="mpm-type" onchange="onMpmOutletChange()" aria-hidden="true" tabindex="-1">
+              <option value="">Select payout outlet</option>
+              <option value="GCash">GCash</option>
+              <option value="Maya">Maya</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+            <button type="button" class="po-select payout-custom-trigger" id="mpm-type-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleMpmOutletMenu(event)">
+              <span id="mpm-type-trigger-label">Select payout outlet</span><i class="ti ti-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="payout-custom-menu" id="mpm-type-menu" role="listbox" aria-label="Payout Outlet">
+              <button type="button" role="option" data-value="" aria-selected="true" onclick="selectMpmOutlet('')">Select payout outlet</button>
+              <button type="button" role="option" data-value="GCash" aria-selected="false" onclick="selectMpmOutlet('GCash')">GCash</button>
+              <button type="button" role="option" data-value="Maya" aria-selected="false" onclick="selectMpmOutlet('Maya')">Maya</button>
+              <button type="button" role="option" data-value="Bank Transfer" aria-selected="false" onclick="selectMpmOutlet('Bank Transfer')">Bank Transfer</button>
+            </div>
+          </div>
+        </div>
+        <div class="po-field-group" id="mpm-bank-fields" style="display:none;">
+          <label class="po-field-label" for="mpm-bank-name">Bank Name <span class="po-required" aria-hidden="true">*</span></label>
+          <select class="po-select" id="mpm-bank-name">
+            <option value="">Select bank</option>
             <option value="BPI">BPI</option>
             <option value="BDO">BDO</option>
+            <option value="Metrobank">Metrobank</option>
+            <option value="UnionBank">UnionBank</option>
+            <option value="Security Bank">Security Bank</option>
+            <option value="RCBC">RCBC</option>
+            <option value="Landbank">Landbank</option>
           </select>
         </div>
         <div class="po-field-group">
-          <label class="po-field-label">Account Name</label>
-          <input type="text" id="mpm-name" placeholder="e.g. Juan dela Cruz" class="po-input">
+          <label class="po-field-label" for="mpm-name">Account Name <span class="po-required" aria-hidden="true">*</span></label>
+          <input type="text" id="mpm-name" placeholder="e.g. Juan dela Cruz" class="po-input" required aria-required="true">
         </div>
-        <div class="po-field-group">
-          <label class="po-field-label">Account Number</label>
-          <input type="text" id="mpm-number" placeholder="**** **** **** **56" class="po-input" style="font-family:monospace;letter-spacing:.3px;">
+        <div class="po-field-group" id="mpm-mobile-fields" style="display:none;">
+          <label class="po-field-label" for="mpm-mobile">Mobile Number <span class="po-required" aria-hidden="true">*</span></label>
+          <input type="tel" id="mpm-mobile" placeholder="e.g. 09XXXXXXXXX" class="po-input" required aria-required="true">
         </div>
-        <label class="po-checkbox-row">
+        <div class="po-field-group" id="mpm-account-number-fields" style="display:none;">
+          <label class="po-field-label" for="mpm-number">Account Number <span class="po-required" aria-hidden="true">*</span></label>
+          <input type="text" id="mpm-number" placeholder="Enter account number" class="po-input" required aria-required="true">
+        </div>
+        <section class="payout-verification-section" aria-labelledby="mpm-verification-heading">
+          <div>
+            <div class="payout-section-heading" id="mpm-verification-heading">Account Verification</div>
+            <div class="payout-section-description">Upload proof that this payout account belongs to you.</div>
+          </div>
+          <div class="payout-verification-info" role="note">
+            <i class="ti ti-info-circle" aria-hidden="true"></i>
+            <div>
+              <div class="payout-verification-info-title">Why is verification required?</div>
+              <div class="payout-verification-info-copy">We verify account ownership to help prevent unauthorized payouts and ensure funds reach the correct recipient. Your payout method will be reviewed before activation.</div>
+            </div>
+          </div>
+          <div class="po-field-group">
+            <div class="po-field-label">Proof of Account Ownership <span class="po-required" aria-hidden="true">*</span></div>
+            <div class="payout-proof-upload mpm-proof-upload" id="mpm-proof-dropzone" role="button" tabindex="0" aria-label="Upload proof of account ownership" onclick="document.getElementById('mpm-proof-input').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('mpm-proof-input').click();}" ondragover="event.preventDefault();this.classList.add('is-dragging')" ondragleave="this.classList.remove('is-dragging')" ondrop="handleMpmProofDrop(event)">
+              <input type="file" id="mpm-proof-input" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" style="display:none;" onchange="handleMpmProofFiles(this.files)">
+              <div class="payout-proof-upload-icon"><i class="ti ti-upload" aria-hidden="true"></i></div>
+              <div class="payout-proof-upload-title">Click to upload or drag and drop</div>
+              <div class="payout-proof-upload-meta">JPG, PNG, PDF · Max 5 MB</div>
+            </div>
+            <div id="mpm-proof-status" aria-live="polite"></div>
+            <div id="mpm-proof-error" class="payout-proof-error" role="alert" style="display:none;"></div>
+          </div>
+        </section>
+        <label class="po-checkbox-row payout-default-row">
           <input type="checkbox" id="mpm-default" style="accent-color:#177564;width:15px;height:15px;cursor:pointer;">
-          <span style="font-size:13px;color:var(--color-text-primary);">Set as default</span>
+          <span><span style="font-size:13px;color:var(--color-text-primary);">Set as default payout method</span><span class="payout-default-note">Available once verified</span></span>
         </label>
       </div>
       <div class="po-sheet-footer">
@@ -5069,7 +5297,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
         <div class="field-label">What is the primary purpose of this event?</div>
         <select class="po-select ov-select" id="ov-eventPurpose" onchange="ovSelectField('eventPurpose',this.value)">
           <option value="">Select event purpose</option>
-          <option>Personal / Hobby</option>
+          <option>Personal/Hobby</option>
           <option>Business / Commercial</option>
           <option>Educational</option>
           <option>Government Program</option>
@@ -5192,13 +5420,80 @@ function normalizeOrder(o){
   return o;
 }
 
-function getConversionExpiry(){
-  const d=new Date();
-  d.setHours(23,59,0,0);
-  return {
-    iso:d.toISOString(),
-    display:d.toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).replace(',','')
-  };
+function _parseConversionSalesEnd(value){
+  if(value instanceof Date)return isNaN(value.getTime())?null:value;
+  const raw=String(value||'').trim().replace(/[•·]/g,', ');
+  if(!raw)return null;
+  const parsed=parseConversionDeadline(raw);
+  return parsed&&!isNaN(parsed.getTime())?parsed:null;
+}
+
+function getConversionSalesEnd(ticketType,ev){
+  const candidates=[
+    ticketType?.salesEnd,ticketType?.salesEndDate,ticketType?.salesEndOn,ticketType?.saleEnd,
+    ticketType?.onSaleEnd,ticketType?.onSaleEndDate,ticketType?.endDate,
+    ev?.salesEnd,ev?.salesEndDate,ev?.salesEndOn,ev?.ticketSalesEnd
+  ];
+  for(const candidate of candidates){
+    const parsed=_parseConversionSalesEnd(candidate);
+    if(parsed)return parsed;
+  }
+  return null;
+}
+
+function _conversionDeadlineResult(date,salesEnd){
+  return {date,iso:date.toISOString(),display:formatReadableDateTime(date),salesEnd:salesEnd||null};
+}
+
+function getConversionExpiry(ticketType,ev,confirmedAt){
+  const now=confirmedAt?new Date(confirmedAt):new Date();
+  const defaultDate=new Date(now.getTime()+24*60*60*1000);
+  const salesEnd=getConversionSalesEnd(ticketType,ev);
+  if(salesEnd&&salesEnd<=now)return {..._conversionDeadlineResult(salesEnd,salesEnd),expired:true};
+  const date=salesEnd&&salesEnd<defaultDate?salesEnd:defaultDate;
+  return {..._conversionDeadlineResult(date,salesEnd),expired:false};
+}
+
+function _getConversionExpiryLimits(code){
+  const ticket=tickets.find(function(item){return item.code===code;});
+  const newTypeName=document.getElementById('cvNewType')?.value||'';
+  const ev=ticket?(findEventByTitleOrId(ticket.event)||{title:ticket.event}):null;
+  const newType=ev?getEventTicketTypes(ev).find(function(item){return item.name===newTypeName;}):null;
+  return {now:new Date(),salesEnd:getConversionSalesEnd(newType,ev),ticket,newType,ev};
+}
+
+function _conversionPickerCandidate(hour,minute,ampm){
+  const state=dpState['convert-expiry-picker']||{};
+  const base=state.selectedDate instanceof Date&&!isNaN(state.selectedDate.getTime())?state.selectedDate:new Date();
+  const h=(Number(hour)||12)%12+(String(ampm||'PM').toUpperCase()==='PM'?12:0);
+  return new Date(base.getFullYear(),base.getMonth(),base.getDate(),h,Number(minute)||0,0,0);
+}
+
+function _conversionPickerTimeDisabled(hour,minute,ampm){
+  const limits=_getConversionExpiryLimits(_convertTargetCode);
+  const candidate=_conversionPickerCandidate(hour,minute,ampm);
+  return candidate<=limits.now||(limits.salesEnd&&candidate>limits.salesEnd);
+}
+
+function _conversionPickerAmpmDisabled(ampm){
+  const state=dpState['convert-expiry-picker']||{};
+  return _conversionPickerTimeDisabled(state.hour||12,state.minute||0,ampm);
+}
+
+function _conversionExpiryValidation(date,salesEnd){
+  const now=new Date();
+  if(!date||isNaN(date.getTime()))return 'Reservation expiry is required for an upgrade.';
+  if(salesEnd&&salesEnd<=now)return 'Ticket sales have already ended for this ticket type.';
+  if(date<=now)return 'Reservation expiry must be in the future.';
+  if(salesEnd&&date>salesEnd)return 'Reservation expiry cannot be later than ticket sales end.';
+  return '';
+}
+
+function _readConversionExpiry(code){
+  const limits=_getConversionExpiryLimits(code);
+  const raw=document.getElementById('cvReservationExpiry')?.value||'';
+  const date=parsePickerDate(raw);
+  return {date,salesEnd:limits.salesEnd,error:_conversionExpiryValidation(date,limits.salesEnd)};
 }
 
 function parseConversionDeadline(value){
@@ -5244,17 +5539,35 @@ function syncConversionExpiries(){
   orders.forEach(function(o){
     if(!o.conversionTicketCode||o.payment_status!=='pending'||!o.conversionExpiresAt)return;
     if(new Date(o.conversionExpiresAt).getTime()<=now){
+      const expiredAt=new Date().toISOString();
       o.payment_status='expired';
       o.payStatus='expired';
       o.status='Expired';
       o.displayStatus='Expired';
-      const replacement=tickets.find(t=>t.code===o.conversionTicketCode);
-      if(replacement&&replacement.conversionRequest?.orderRef===o.ref){
-        replacement.status='Expired';
-        replacement.conversionRequest={...replacement.conversionRequest,status:'Expired',expiredAt:new Date().toISOString()};
+      // An upgrade keeps the original ticket valid while payment is pending.
+      // Expiry only closes the pending request and checkout order; it must not
+      // void or replace the ticket itself.
+      const original=tickets.find(t=>t.code===(o.conversionOriginalTicketCode||o.conversionTicketCode));
+      if(original){
+        original.conversionRequest={...(original.conversionRequest||{}),status:'Expired',checkoutStatus:'Expired',expiredAt};
+        if(original.pendingConversion?.orderRef===o.ref){
+          original.pendingConversion={...original.pendingConversion,status:'Expired',expiredAt};
+        }
+        (original.conversionHistory||[]).forEach(function(item){
+          if(item.checkoutOrderRef===o.ref||item.orderRef===o.ref){
+            item.status='Expired';
+            item.checkoutStatus='Expired';
+            item.expiredAt=expiredAt;
+          }
+        });
       }
-      const original=tickets.find(t=>t.code===o.conversionOriginalTicketCode);
-      if(original)original.conversionRequest={...(original.conversionRequest||{}),checkoutStatus:'Expired'};
+      // Keep legacy replacement records from being presented as active if a
+      // previously-created prototype order still points at a separate code.
+      const legacyReplacement=tickets.find(t=>t.code===o.conversionTicketCode&&t.code!==(o.conversionOriginalTicketCode||o.conversionTicketCode));
+      if(legacyReplacement&&legacyReplacement.conversionRequest?.orderRef===o.ref){
+        legacyReplacement.conversionRequest={...legacyReplacement.conversionRequest,status:'Expired',expiredAt};
+        if(legacyReplacement.status==='Reserved')legacyReplacement.status='Expired';
+        }
     }
   });
 }
@@ -5272,6 +5585,84 @@ function statusLabel(o){
   if(o.payment_status==='cancelled')return 'Cancelled';
   if(o.payment_status==='refunded')return 'Refunded';
   return o.status||'Pending';
+}
+
+function orderDisplayValue(value){
+  const raw=String(value??'').trim();
+  return !raw||raw==='N/A'||raw==='N/A N/A'||raw==='null'||raw==='undefined'?'—':raw;
+}
+
+function orderPaymentReference(o){
+  const value=o?.paymentReference||o?.payment_reference||o?.paymentRef||o?.payRef||'';
+  return String(value||'').trim();
+}
+
+function orderPaymentStatusLabel(o){
+  const raw=String(o?.payment_status||o?.payStatus||'').trim().toLowerCase();
+  if(raw==='paid'||raw==='completed')return 'Paid';
+  if(raw==='expired')return 'Expired';
+  if(raw==='cancelled'||raw==='canceled')return 'Cancelled';
+  if(raw==='refunded')return 'Refunded';
+  if(raw==='failed')return 'Failed';
+  if(raw==='pending'||raw==='reserved'||raw==='unpaid')return 'Pending';
+  return o?.status==='Completed'?'Paid':(raw?raw.charAt(0).toUpperCase()+raw.slice(1):'Pending');
+}
+
+function orderPaymentIsSettled(o){
+  return ['paid','completed'].includes(String(o?.payment_status||o?.payStatus||'').toLowerCase())||['Completed','Paid'].includes(String(o?.status||o?.displayStatus||''));
+}
+
+function copyOrderReference(value,label){
+  const text=String(value||'');
+  if(!text)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).catch(function(){});
+  }else{
+    const area=document.createElement('textarea');
+    area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';
+    document.body.appendChild(area);area.select();
+    try{document.execCommand('copy');}catch(e){}
+    area.remove();
+  }
+  showToast((label||'Reference')+' copied.','success',2200,'top');
+}
+
+function orderItemName(item){
+  return String(item?.name||item?.cat||item?.ticketType||item?.type||'Ticket');
+}
+
+function orderItemAmount(item,key,fallback){
+  const candidates=[item?.[key],item?.[key.replace(/[A-Z]/g,function(m){return '_'+m.toLowerCase();})]];
+  for(const candidate of candidates){
+    if(candidate!==undefined&&candidate!==null&&candidate!=='')return Number(candidate)||0;
+  }
+  return Number(fallback)||0;
+}
+
+function orderFinancials(o,items){
+  const itemSubtotal=items.reduce(function(sum,item){return sum+(Number(item.price)||0)*(Number(item.qty)||0);},0);
+  const itemPlatformFee=items.reduce(function(sum,item){return sum+(Number(item.platformFee)||0);},0);
+  const itemProcessingFee=items.reduce(function(sum,item){return sum+(Number(item.processingFee)||0);},0);
+  const explicitSubtotal=o.subtotal??o.sub_total;
+  const subtotal=explicitSubtotal!==undefined&&explicitSubtotal!==null?Number(explicitSubtotal)||0:itemSubtotal;
+  const voucherDiscount=Number(o.voucherDiscount??o.voucher_discount??o.discount??o.discountAmount??0)||0;
+  const otherDiscount=Number(o.otherDiscount??o.other_discount??o.otherDiscountAmount??0)||0;
+  const explicitPlatform=o.platformFee??o.platform_fee;
+  const platformFee=explicitPlatform!==undefined&&explicitPlatform!==null?Number(explicitPlatform)||0:itemPlatformFee;
+  const explicitProcessing=o.processingFee??o.processing_fee;
+  const amount=Number(o.amount??o.total??o.totalAmount??0)||0;
+  const processingFee=explicitProcessing!==undefined&&explicitProcessing!==null
+    ?Number(explicitProcessing)||0
+    :itemProcessingFee+Math.max(0,amount-subtotal+voucherDiscount+otherDiscount-platformFee-itemProcessingFee);
+  const total=Number(o.total??o.totalAmount??o.amount??(subtotal+platformFee+processingFee-voucherDiscount-otherDiscount))||0;
+  const settled=orderPaymentIsSettled(o);
+  const amountPaid=settled?Number(o.amountPaid??o.paidAmount??total)||0:0;
+  const amountDue=settled?0:Math.max(0,total-amountPaid);
+  return {subtotal,platformFee,processingFee,voucherDiscount,otherDiscount,total,amountPaid,amountDue};
+}
+
+function orderPeso(value){
+  return '₱'+Number(value||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
 }
 
 orders.forEach(normalizeOrder);
@@ -5394,14 +5785,32 @@ function renderTable(data,page){
   tbody.innerHTML=pageData.map(raw=>{
     const o=normalizeOrder(raw);
     const status=statusLabel(o);
+    const paymentRef=orderPaymentReference(o);
+    const orderRef=String(o.ref||o.id||'');
+    const holderName=orderDisplayValue(o.name);
+    const holderEmail=orderDisplayValue(o.email);
+    const holderPhone=orderDisplayValue(o.phone);
     return `
     <tr>
-      <td><span class="ref-code" onclick="openOrder('${o.ref}')">${o.ref}</span></td>
-      <td>${o.event}</td>
-      <td><div class="holder-info">Name: ${o.name}<br>Email: ${o.email}<br>Phone: ${o.phone}</div></td>
-      <td>₱${o.amount.toLocaleString()}.00</td>
+      <td>
+        <div class="order-reference-stack">
+          <div class="order-reference-row order-reference-primary">
+            <span class="order-reference-label">Order:</span>
+            <span class="order-reference-value ref-code" onclick="openOrder('${jsArg(orderRef)}')">${esc(orderRef)}</span>
+            <button type="button" class="table-copy-btn" onclick="event.stopPropagation();copyOrderReference('${jsArg(orderRef)}','Order reference')" title="Copy order reference" aria-label="Copy order reference"><i class="ti ti-copy" aria-hidden="true"></i></button>
+          </div>
+          ${paymentRef?`<div class="order-reference-row order-reference-secondary">
+            <span class="order-reference-label">Payment:</span>
+            <span class="order-reference-value">${esc(paymentRef)}</span>
+            <button type="button" class="table-copy-btn" onclick="event.stopPropagation();copyOrderReference('${jsArg(paymentRef)}','Payment reference')" title="Copy payment reference" aria-label="Copy payment reference"><i class="ti ti-copy" aria-hidden="true"></i></button>
+          </div>`:''}
+        </div>
+      </td>
+      <td>${esc(o.event)}</td>
+      <td><div class="holder-info">Name: ${esc(holderName)}<br>Email: ${esc(holderEmail)}<br>Phone: ${esc(holderPhone)}</div></td>
+      <td>${orderPeso(o.amount)}</td>
       <td>${badgeHTML(status)}</td>
-      <td style="font-size:12px;color:var(--color-text-secondary)">${o.created}</td>
+      <td style="font-size:12px;color:var(--color-text-secondary)">${esc(o.created)}</td>
     </tr>`;
   }).join('');
   const countEnd=Math.min(start+PER_PAGE,data.length);
@@ -5422,7 +5831,7 @@ function filterOrders(){
     const displayStatus=statusLabel(o);
     const statusType=status.startsWith('type:')?status.replace('type:',''):'';
     const matchStatus=!statusType&&(status==='all'||displayStatus===status||o.status===status);
-    const searchable=[o.id,o.ref,o.event,o.name,o.email,o.phone,o.ticketType,o.paymentMethodLabel,displayStatus].join(' ').toLowerCase();
+    const searchable=[o.id,o.ref,orderPaymentReference(o),o.event,o.name,o.email,o.phone,o.ticketType,o.paymentMethodLabel,displayStatus].join(' ').toLowerCase();
     const matchQ=!q||searchable.includes(q);
     const matchTab=
       !statusType||
@@ -5449,9 +5858,13 @@ function openOrder(ref){
   if(!o)return;
   normalizeOrder(o);
   editingOrder=o;
-  participants=Array.from({length:o.qty},(_,i)=>({name:'',email:'',phone:'',category:o.items[i]?.cat||'5K'}));
+  const orderItems=Array.isArray(o.items)?o.items:[];
+  participants=Array.from({length:Number(o.qty)||orderItems.reduce((sum,it)=>sum+(Number(it.qty)||1),0)},(_,i)=>({name:'',email:'',phone:'',category:orderItems[i]?.cat||orderItems[i]?.name||'5K'}));
 
   document.getElementById('modalTitle').textContent='Order Details';
+  document.getElementById('orderModalSubtitle').textContent='View order and payment information.';
+  document.getElementById('orderModalSubtitle').style.display='block';
+  document.querySelector('#orderModal .modal').classList.add('order-details-modal');
   document.getElementById('orderModal').style.display='flex';
   renderModalView(o);
 }
@@ -5461,20 +5874,41 @@ function renderModalView(o){
   const body=document.getElementById('modalBody');
   const status=statusLabel(o);
   const linkedTickets=tickets.filter(tk=>tk.orderRef===o.ref);
-  const groupedItems=Object.values(o.items.reduce((acc,it)=>{
-    if(!acc[it.cat])acc[it.cat]={cat:it.cat,qty:0,price:it.price,total:0};
-    acc[it.cat].qty+=it.qty;
-    acc[it.cat].total+=it.qty*it.price;
+  const rawItems=Array.isArray(o.items)?o.items:[];
+  const groupedItems=Object.values(rawItems.reduce((acc,it)=>{
+    const name=orderItemName(it);
+    const price=Number(it.price??it.unitPrice??it.unit_price??0)||0;
+    const key=name+'|'+price;
+    if(!acc[key])acc[key]={name,qty:0,price,platformFee:0,processingFee:0,discount:0,total:0};
+    const qty=Number(it.qty??it.quantity??1)||1;
+    const platformFee=orderItemAmount(it,'platformFee',0);
+    const processingFee=orderItemAmount(it,'processingFee',0);
+    const discount=orderItemAmount(it,'discount',0)+orderItemAmount(it,'voucherDiscount',0)+orderItemAmount(it,'otherDiscount',0);
+    acc[key].qty+=qty;
+    acc[key].platformFee+=platformFee;
+    acc[key].processingFee+=processingFee;
+    acc[key].discount+=discount;
+    acc[key].total+=(qty*price)+platformFee+processingFee-discount;
     return acc;
   },{}));
-  const itemsRows=groupedItems.map(it=>`
+  const items=groupedItems.length?groupedItems:[{name:o.ticketType||'Ticket',qty:Number(o.qty)||1,price:0,platformFee:0,processingFee:0,discount:0,total:0}];
+  const financials=orderFinancials(o,items);
+  const totalQuantity=Number(o.qty)||items.reduce((sum,it)=>sum+it.qty,0);
+  const paymentRef=orderPaymentReference(o);
+  const paymentStatus=orderPaymentStatusLabel(o);
+  const rawPaymentMethod=String(o.payMethod||o.payment_method||'').toLowerCase();
+  const paymentMethod=rawPaymentMethod==='straight'?'Paid at checkout':(o.paymentMethodLabel||paymentMethodLabel(o.payment_method,o.payMethod));
+  const expiration=orderDisplayValue(o.expirationDate||o.expiration_date||o.expiresAt||o.expires_at||o.expiryDate||o.expiry||'');
+  const completedAt=orderDisplayValue(o.completedAt||o.completed_at||o.paidAt||o.paid_at||o.paymentDate||o.payment_date||(orderPaymentIsSettled(o)?o.created:''));
+  const paymentDate=orderDisplayValue(o.paymentDate||o.payment_date||o.paidAt||o.paid_at||o.completedAt||o.completed_at||(orderPaymentIsSettled(o)?o.created:''));
+  const itemRows=items.map(it=>`
     <tr>
-      <td style="color:#177564;font-weight:500">${it.cat}</td>
+      <td style="color:#177564;font-weight:600">${esc(it.name)}</td>
       <td>${it.qty}</td>
-      <td>₱${it.price.toLocaleString()}.00</td>
-      <td>₱0.00</td>
-      <td></td>
-      <td style="font-weight:500">₱${it.total.toLocaleString()}.00</td>
+      <td>${orderPeso(it.price)}</td>
+      <td>${it.platformFee?orderPeso(it.platformFee):'—'}</td>
+      <td>${it.discount?`−${orderPeso(it.discount)}`:'—'}</td>
+      <td style="font-weight:600">${orderPeso(it.total)}</td>
     </tr>`).join('');
   const ticketsSection=linkedTickets.length?`
     <div class="section-card">
@@ -5484,75 +5918,109 @@ function renderModalView(o){
       </div>
       <div style="border-top:1px solid var(--color-border-tertiary);margin:0 -16px 14px"></div>
       ${linkedTickets.map(tk=>{
-        const pName=(tk.participant.firstName&&tk.participant.lastName)?tk.participant.firstName+' '+tk.participant.lastName:'—';
+        const participant=tk.participant||{};
+        const pName=(participant.firstName&&participant.lastName)?participant.firstName+' '+participant.lastName:'—';
         const tkStatus=tk.voided?'<span class="badge badge-expired">Voided</span>':badgeHTML(tk.status);
         const singleBadge=allParticipantsComplete(tk)?tkStatus:'<span class="badge-incomplete" style="font-size:10px">Incomplete</span>';
         return `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
           <div style="display:flex;flex-direction:column;gap:3px">
-            <span style="font-size:12px;font-weight:500;color:var(--color-text-primary)">${tk.code}</span>
-            <span style="font-size:11px;color:var(--color-text-secondary)">${tk.type} · ${pName}</span>
+            <span style="font-size:12px;font-weight:500;color:var(--color-text-primary)">${esc(tk.code)}</span>
+            <span style="font-size:11px;color:var(--color-text-secondary)">${esc(tk.type||'Ticket')} · ${esc(pName)}</span>
           </div>
-          <div style="display:flex;align-items:center;gap:8px">${singleBadge}<button class="btn" style="font-size:11px;padding:3px 8px" onclick="closeModal();viewTicket('${tk.code}')">View</button></div>
+          <div style="display:flex;align-items:center;gap:8px">${singleBadge}<button class="btn" style="font-size:11px;padding:3px 8px" onclick="closeModal();viewTicket('${jsArg(tk.code)}')">View</button></div>
         </div>`;
       }).join('')}
     </div>`:'';
+  const paymentHistory=Array.isArray(o.paymentHistory)?o.paymentHistory:(Array.isArray(o.paymentAttempts)?o.paymentAttempts:[]);
+  const paymentHistorySection=paymentHistory.length>1?`
+    <div class="order-payment-history">
+      <div class="order-payment-history-title">Payment History</div>
+      <table class="order-payment-history-table">
+        <thead><tr><th>Reference</th><th>Status</th><th>Date</th><th style="text-align:right">Amount</th></tr></thead>
+        <tbody>${paymentHistory.map(attempt=>{
+          const attemptRef=String(attempt.reference||attempt.ref||attempt.paymentReference||attempt.payment_reference||'').trim();
+          const attemptStatus=String(attempt.status||attempt.paymentStatus||attempt.payment_status||'Pending');
+          const attemptDate=orderDisplayValue(attempt.date||attempt.createdAt||attempt.created_at||'');
+          const attemptAmount=Number(attempt.amount??0)||0;
+          return `<tr><td>${attemptRef?esc(attemptRef):'—'}</td><td>${esc(attemptStatus)}</td><td>${esc(attemptDate)}</td><td style="text-align:right">${attemptAmount?orderPeso(attemptAmount):'—'}</td></tr>`;
+        }).join('')}</tbody>
+      </table>
+    </div>`:'';
+  const canResend=linkedTickets.some(tk=>!tk.voided&&!['Expired','Cancelled','Voided'].includes(String(tk.status||''))&&['Completed','Paid','Active','Issued'].includes(String(tk.status||'')));
 
   body.innerHTML=`
-    <div class="section-card">
-      <div style="font-size:14px;font-weight:600;color:var(--color-text-primary);margin-bottom:14px">Reference Code: ${o.ref}</div>
+    <div class="section-card order-summary-card">
+      <div class="order-summary-heading">
+        <div class="order-summary-reference"><span>Order Reference: ${esc(o.ref)}</span><button type="button" class="order-summary-copy" onclick="copyOrderReference('${jsArg(o.ref)}','Order reference')" title="Copy order reference" aria-label="Copy order reference"><i class="ti ti-copy" aria-hidden="true"></i></button></div>
+        <div class="order-summary-status">${badgeHTML(status)}</div>
+      </div>
       <div class="meta-grid">
-        <div class="meta-item"><label>Subtotal</label><div class="val">₱${o.amount.toLocaleString()}.00</div></div>
-        <div class="meta-item"><label>Status</label><div style="margin-top:2px">${badgeHTML(status)}</div></div>
-        <div class="meta-item"><label>Amount Paid</label><div class="val">₱${o.amount.toLocaleString()}.00</div></div>
-        <div class="meta-item"><label>Quantity</label><div class="val">${o.qty} ticket${o.qty>1?'s':''}</div></div>
-        <div class="meta-item"><label>Completed</label><div class="val">${o.created}</div></div>
+        <div><span class="order-details-label">Quantity</span><div class="order-details-value">${totalQuantity} ticket${totalQuantity!==1?'s':''}</div></div>
+        <div><span class="order-details-label">Created</span><div class="order-details-value">${esc(orderDisplayValue(o.created))}</div></div>
+        <div><span class="order-details-label">Expiration</span><div class="order-details-value">${esc(expiration)}</div></div>
+        <div><span class="order-details-label">Completed</span><div class="order-details-value">${esc(completedAt)}</div></div>
+      </div>
+      <div class="order-payment-breakdown">
+        <div class="order-payment-row"><span>Subtotal</span><strong>${orderPeso(financials.subtotal)}</strong></div>
+        <div class="order-payment-row"><span>Platform Fee</span><strong>${orderPeso(financials.platformFee)}</strong></div>
+        <div class="order-payment-row"><span>Processing Fee</span><strong>${orderPeso(financials.processingFee)}</strong></div>
+        <div class="order-payment-row"><span>Voucher Discount</span><strong>${financials.voucherDiscount?'−'+orderPeso(financials.voucherDiscount):orderPeso(0)}</strong></div>
+        <div class="order-payment-row"><span>Other Discounts</span><strong>${financials.otherDiscount?'−'+orderPeso(financials.otherDiscount):orderPeso(0)}</strong></div>
+        <div class="order-payment-row"><span>Total</span><strong>${orderPeso(financials.total)}</strong></div>
+        ${financials.amountDue?`<div class="order-payment-row due"><span>Amount Due</span><strong>${orderPeso(financials.amountDue)}</strong></div>`:`<div class="order-payment-row total paid"><span>Amount Paid</span><strong>${orderPeso(financials.amountPaid)}</strong></div>`}
       </div>
     </div>
 
     <div class="section-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <div class="section-title" style="margin-bottom:0">Orders</div>
-        <span style="font-size:11px;color:var(--color-text-secondary)">Items: ${o.items.length}</span>
+        <div class="section-title" style="margin-bottom:0">Order Items</div>
+        <span style="font-size:11px;color:var(--color-text-secondary)">Items: ${items.length}</span>
       </div>
-      <table class="items-table">
-        <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Platform Fee</th><th>Discount</th><th>Total</th></tr></thead>
-        <tbody>${itemsRows}</tbody>
-      </table>
+      <div class="order-items-table-wrap"><table class="items-table">
+        <thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Platform Fee</th><th>Discount</th><th>Item Total</th></tr></thead>
+        <tbody>${itemRows}</tbody>
+      </table></div>
     </div>
 
     ${ticketsSection}
 
     <div class="section-card">
-      <div class="section-title">Ticket holder details</div>
+      <div class="section-title">Ticket Holder Details</div>
       <div style="margin-top:12px">
         <div class="form-row">
-          <div class="meta-item"><label>Full Name</label><div class="val">${o.name}</div></div>
-          <div class="meta-item"><label>Email Address</label><div class="val" style="font-size:13px">${o.email}</div></div>
+          <div class="meta-item"><span class="order-details-label">Full Name</span><div class="order-details-value">${esc(orderDisplayValue(o.name))}</div></div>
+          <div class="meta-item"><span class="order-details-label">Email Address</span><div class="order-details-value">${esc(orderDisplayValue(o.email))}</div></div>
         </div>
-        <div class="meta-item" style="margin-top:8px"><label>Phone Number</label><div class="val">${o.phone}</div></div>
+        <div class="meta-item" style="margin-top:8px"><span class="order-details-label">Phone Number</span><div class="order-details-value">${esc(orderDisplayValue(o.phone))}</div></div>
       </div>
     </div>
 
     <div class="section-card">
-      <div class="section-title">Payment details</div>
+      <div class="section-title">Payment Details</div>
       <div class="form-row">
-        <div class="meta-item"><label>Payment Method</label><div class="val">${paymentMethodLabel(o.payment_method,o.payMethod)}</div></div>
-        <div class="meta-item"><label>Payment Status</label><div class="val">${o.payment_status}</div></div>
+        <div class="meta-item"><span class="order-details-label">Payment Method</span><div class="order-details-value">${esc(paymentMethod)}</div></div>
+        <div class="meta-item"><span class="order-details-label">Payment Status</span><div class="order-details-value">${badgeHTML(paymentStatus)}</div></div>
       </div>
-      ${o.payRef?`<div class="meta-item" style="margin-top:8px"><label>Reference Code</label><div class="val">${o.payRef}</div></div>`:''}
-      ${o.payment_link_url&&o.payment_method==='qr_code'?`<div class="meta-item" style="margin-top:8px"><label>QR Code</label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img src="${qrCodeUrl(o.payment_link_url)}" alt="Payment QR Code" style="width:132px;height:132px;border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:8px;background:#fff"><div class="td-guid-row" style="flex:1;min-width:220px"><span style="flex:1">${o.payment_link_url}</span><button class="td-guid-copy" onclick="copyPaymentLink('${o.ref}')" title="Copy checkout URL"><i class="ti ti-copy" style="font-size:14px"></i></button></div></div></div>`:''}
-      ${o.payment_link_url&&o.payment_method==='payment_link'?`<div class="meta-item" style="margin-top:8px"><label>Payment Link</label><div class="td-guid-row"><span style="flex:1">${o.payment_link_url}</span><button class="td-guid-copy" onclick="copyPaymentLink('${o.ref}')" title="Copy payment link"><i class="ti ti-copy" style="font-size:14px"></i></button></div></div>`:''}
-      ${o.notes?`<div class="meta-item" style="margin-top:8px"><label>Notes</label><div class="val" style="font-size:13px;line-height:1.45">${o.notes}</div></div>`:''}
+      <div class="meta-grid" style="margin-top:8px">
+        <div class="meta-item"><span class="order-details-label">Payment Reference</span><div class="order-payment-reference">${paymentRef?`<span class="order-details-value">${esc(paymentRef)}</span><button type="button" class="order-summary-copy" onclick="copyOrderReference('${jsArg(paymentRef)}','Payment reference')" title="Copy payment reference" aria-label="Copy payment reference"><i class="ti ti-copy" aria-hidden="true"></i></button>`:'<span class="order-details-value order-reference-empty">No payment yet</span>'}</div></div>
+        <div class="meta-item"><span class="order-details-label">Payment Date</span><div class="order-details-value">${esc(paymentDate)}</div></div>
+        ${expiration!=='—'?`<div class="meta-item"><span class="order-details-label">Payment Expiration Date</span><div class="order-details-value">${esc(expiration)}</div></div>`:''}
+      </div>
+      ${o.payment_link_url?`<div class="meta-item" style="margin-top:14px"><span class="order-details-label">Payment Link</span><div class="td-guid-row"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.payment_link_url)}</span><button class="td-guid-copy" onclick="copyPaymentLink('${jsArg(o.ref)}')" title="Copy payment link" aria-label="Copy payment link"><i class="ti ti-copy" style="font-size:14px"></i></button></div></div>`:''}
+      ${paymentHistorySection}
+      ${o.notes?`<div class="meta-item" style="margin-top:14px"><span class="order-details-label">Notes</span><div class="order-details-value" style="font-size:13px;line-height:1.45">${esc(o.notes)}</div></div>`:''}
     </div>
 
-    <div class="modal-footer" style="padding:0;border:none;margin-top:4px;gap:8px;flex-wrap:wrap">
-      <button class="btn" onclick="resendTicketEmail('${o.ref}')"><i class="ti ti-mail-forward" style="font-size:14px"></i> Resend Ticket</button>
+    <div class="order-details-footer">
+      ${canResend?`<button class="btn" onclick="resendTicketEmail('${jsArg(o.ref)}')"><i class="ti ti-mail-forward" style="font-size:14px"></i> Resend Ticket</button>`:''}
+      <button class="btn btn-primary" onclick="closeModal()">Close</button>
     </div>`;
 }
 
 function switchToEdit(){
   const o=editingOrder;
   document.getElementById('modalTitle').textContent='Edit Ticket Holder';
+  document.getElementById('orderModalSubtitle').textContent='Update ticket holder information.';
   const body=document.getElementById('modalBody');
   body.innerHTML=`
     <div class="section-card" style="margin-bottom:12px">
@@ -5592,9 +6060,10 @@ function saveAll(){
   filterOrders();
   renderModalView(orders.find(x=>x.ref===o.ref));
   document.getElementById('modalTitle').textContent='Order Details';
+  document.getElementById('orderModalSubtitle').textContent='View order and payment information.';
 }
 
-function closeModal(){document.getElementById('orderModal').style.display='none';_cashProofFile=null;}
+function closeModal(){document.getElementById('orderModal').style.display='none';document.querySelector('#orderModal .modal')?.classList.remove('order-details-modal');document.getElementById('orderModalSubtitle').style.display='none';_cashProofFile=null;}
 document.getElementById('orderModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
 // Close the expiry picker if the modal body scrolls (picker is fixed-position; would detach visually)
 document.getElementById('orderModal').addEventListener('scroll',function(){
@@ -5634,6 +6103,8 @@ function openCreateOrder(prefillEventId='',prefillTicketType='',mode='order'){
   _manualPayLink='';
   _manualVoucherDiscount=0;
   _manualVoucherCode='';
+  document.querySelector('#orderModal .modal').classList.remove('order-details-modal');
+  document.getElementById('orderModalSubtitle').style.display='none';
   document.getElementById('modalTitle').textContent=_manualOrderMode==='reservation'?'Create Reservation':'Create Order';
   document.getElementById('orderModal').style.display='flex';
   const eventOptions=events.map(ev=>`<option value="${ev.id}" ${ev.id===prefillEventId?'selected':''}>${esc(ev.title)}</option>`).join('');
@@ -6099,18 +6570,28 @@ function markOrderPaid(ref){
   o.payStatus='paid';
   o.payRef=o.payRef||makeId('PAY');
   if(o.conversionTicketCode){
-    const replacement=tickets.find(t=>t.code===o.conversionTicketCode);
-    if(replacement){
-      const request=replacement.conversionRequest||{};
-      replacement.status='Active';
-      replacement.conversionRequest={...request,status:'Completed',completedAt:new Date().toISOString()};
-    }
-    const original=tickets.find(t=>t.code===o.conversionOriginalTicketCode);
+    const completedAt=new Date().toISOString();
+    const original=tickets.find(t=>t.code===(o.conversionOriginalTicketCode||o.conversionTicketCode));
     if(original){
-      original.status='Voided — Converted';
-      original.voided=true;
-      original.voidReason='Converted';
-      original.conversionRequest={...(original.conversionRequest||{}),status:'Voided — Converted'};
+      const request=original.conversionRequest||{};
+      const pending=original.pendingConversion||{};
+      const upgradedType=request.toType||o.conversionToType||pending.toType;
+      if(upgradedType)original.type=upgradedType;
+      original.amount=Number(o.newTicketPrice||request.newTicketPrice||pending.toAmount||original.amount||0);
+      original.voided=false;
+      delete original.voidReason;
+      delete original.voidedAt;
+      original.conversionRequest={...request,status:'Completed',checkoutStatus:'Completed',completedAt};
+      original.updatedDetailsNotifiedAt=completedAt;
+      original.updatedDetailsNotifiedTo=original.email||'';
+      if(original.pendingConversion?.orderRef===o.ref)original.pendingConversion=null;
+      (original.conversionHistory||[]).forEach(function(item){
+        if(item.checkoutOrderRef===o.ref||item.orderRef===o.ref){
+          item.status='Completed';
+          item.checkoutStatus='Completed';
+          item.completedAt=completedAt;
+        }
+      });
     }
   } else {
     tickets.filter(t=>t.orderRef===ref).forEach(t=>t.status='Completed');
@@ -6258,7 +6739,7 @@ function applyFilters(){
 const tickets = [
   // AAA-5JOCUR — Taylor Cruz, 5×5K
   // AAA-5JOCUR — Taylor Cruz, 5×5K (2 complete, 3 incomplete)
-  {code:'TK-CHUVXV',event:'Marathon 2026',type:'5K',holder:'Taylor Cruz',email:'taylor.cruz@example.com',phone:'+639109876543',amount:500,status:'Completed',created:'Mar 30 2026 11:00 am',guid:'f19d5caf-3756-720a-9d00-596dceb3f394',voided:false,orderRef:'AAA-5JOCUR',participant:{firstName:'Taylor',lastName:'Cruz',waiver:'waiver_alonica.pdf'}},
+  {code:'TK-CHUVXV',event:'Marathon 2026',type:'5K',holder:'Taylor Cruz',email:'taylor.cruz@example.com',phone:'+639109876543',amount:500,status:'Completed',created:'Mar 30 2026 11:00 am',guid:'f19d5caf-3756-720a-9d00-596dceb3f394',voided:false,orderRef:'AAA-5JOCUR',purchaserType:'planout',participant:{firstName:'Taylor',lastName:'Cruz',waiver:'waiver_alonica.pdf'}},
   {code:'TK-Q8GHRT',event:'Marathon 2026',type:'5K',holder:'Taylor Cruz',email:'taylor.cruz@example.com',phone:'+639109876543',amount:500,status:'Completed',created:'Mar 30 2026 11:00 am',guid:'a2b4c6d8-1e23-4a78-90ab-cdef01234abc',voided:false,orderRef:'AAA-5JOCUR',participant:{firstName:'John',lastName:'Santos',waiver:'waiver_john.pdf'}},
   {code:'TK-U78AVU',event:'Marathon 2026',type:'5K',holder:'Taylor Cruz',email:'taylor.cruz@example.com',phone:'+639109876543',amount:500,status:'Completed',created:'Mar 30 2026 11:00 am',guid:'b3c5e7f9-2b45-6c89-01bc-def012345bcd',voided:false,orderRef:'AAA-5JOCUR',participant:{firstName:'',lastName:''}},
   {code:'TK-M9CXVZ',event:'Marathon 2026',type:'5K',holder:'Taylor Cruz',email:'taylor.cruz@example.com',phone:'+639109876543',amount:500,status:'Completed',created:'Mar 30 2026 11:00 am',guid:'c4d6f8a0-3c56-7d90-12cd-ef0123456cde',voided:false,orderRef:'AAA-5JOCUR',participant:{firstName:'',lastName:''}},
@@ -6355,6 +6836,11 @@ let voidTargetCode = null;
 
 function allParticipantsComplete(t){return !!(t.participant?.firstName&&t.participant?.lastName&&t.participant?.waiver);}
 
+function purchaserBadgeHTML(ticket){
+  const isPlanOut=ticket.purchaserType==='planout';
+  return `<span class="purchaser-tag ${isPlanOut?'planout':'guest'}"><i class="ti ti-user" aria-hidden="true"></i>${isPlanOut?'PlanOut User':'Guest'}</span>`;
+}
+
 function renderTickets(data,page){
   syncConversionExpiries();
   // Keep converted originals available for history, but show the replacement ticket in the list.
@@ -6363,7 +6849,7 @@ function renderTickets(data,page){
   ticketsPage=page||1;
   const tbody=document.getElementById('ticketsBody');
   if(!data.length){
-    tbody.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--color-text-secondary);padding:28px">No tickets match this view.</td></tr>';
+    tbody.innerHTML='<tr><td colspan="9" style="text-align:center;color:var(--color-text-secondary);padding:28px">No tickets match this view.</td></tr>';
     document.getElementById('ticketsCount').textContent='';
     document.getElementById('ticketsPages').innerHTML='';
     return;
@@ -6377,6 +6863,7 @@ function renderTickets(data,page){
       <td>${t.event}</td>
       <td>${t.type}</td>
       <td>${t.holder}</td>
+      <td>${purchaserBadgeHTML(t)}</td>
       <td>₱${t.amount.toLocaleString()}.00</td>
       <td>${t.voided?'<span class="badge badge-expired">Voided</span>':badgeHTML(t.status)}</td>
       <td style="font-size:12px;color:var(--color-text-secondary)">${t.created}</td>
@@ -6605,7 +7092,7 @@ function legacyViewTicket(code){
             </div>
           </div>
 
-          <div class="td-section-heading" style="margin:24px 0 12px">Ticket Holder</div>
+          <div class="td-section-heading" style="margin:24px 0 12px">Ticket Purchaser ${purchaserBadgeHTML(t)}</div>
           <div class="td-holder-grid">
             <div class="td-holder-item"><i class="ti ti-user"></i><div><div class="td-holder-label">FULL NAME</div><div class="td-holder-val">${t.holder}</div></div></div>
             <div class="td-holder-item"><i class="ti ti-mail"></i><div><div class="td-holder-label">EMAIL ADDRESS</div><div class="td-holder-val">${t.email}</div></div></div>
@@ -6667,6 +7154,29 @@ function openConversionDetails(code){
   const original=tickets.find(x=>x.code===code);
   const request=original?.conversionRequest;
   if(!original||!request)return;
+  const conversionRecord=(original.conversionHistory||[]).find(function(item){return item.status!=='Voided — Converted'&&!item.replacementTicketCode})||((request.fromType&&request.toType&&!request.replacementTicketCode&&!request.conversionVoucherCode)?request:null);
+  if(conversionRecord){
+    const paid=Number(conversionRecord.originalAmountPaid??original.amount??0);
+    const newPrice=Number(conversionRecord.newTicketPrice??request.newTicketPrice??0);
+    const diff=newPrice-paid;
+    const due=Number(conversionRecord.amountDue??request.amountDue??0);
+    const pending=conversionRecord.status==='Pending Payment'||request.status==='Pending Payment'||original.pendingConversion?.status==='Pending';
+    const checkout=conversionRecord.checkoutLink||request.checkoutLink||original.pendingConversion?.paymentLink||'';
+    const balanceText=pending?'Outstanding payment balance':'No additional payment required';
+    const differenceText=diff<0?'Difference recorded for reference (no automatic refund)':diff>0?'Additional payment required':'No price difference';
+    const sheet=document.getElementById('convertSheet');
+    sheet.querySelector('.vss-title').textContent='Conversion Details';
+    document.getElementById('convertSheetBody').innerHTML=
+      '<div class="cvss-final-success"><div class="cvss-final-success-icon"><i class="ti ti-check"></i></div><div><div class="cvss-final-success-title">Conversion completed</div><div class="cvss-final-success-code">'+esc(original.code)+'</div></div></div>'+ 
+      '<div class="cvss-confirm-card"><div class="cvss-confirm-section-label">Updated Ticket</div><div class="cvss-confirm-row"><div><div class="cvss-confirm-label">Previous ticket type</div><div class="cvss-confirm-val">'+esc(conversionRecord.fromType||request.fromType||'—')+'</div></div></div><div class="cvss-confirm-row" style="border-bottom:none"><div><div class="cvss-confirm-label">Current ticket type</div><div class="cvss-confirm-val">'+esc(conversionRecord.toType||request.toType||original.type)+'</div></div><span class="cvss-final-status green">Valid</span></div></div>'+ 
+      '<div class="cvss-preview"><div style="font-size:11px;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Conversion Summary</div><div class="cvss-preview-row"><span class="cvss-label">Original price</span><span class="cvss-val">'+_fmtPesoDisplay(paid)+'</span></div><div class="cvss-preview-row"><span class="cvss-label">New price</span><span class="cvss-val">'+_fmtPesoDisplay(newPrice)+'</span></div><div class="cvss-preview-row"><span class="cvss-label">Price difference</span><span class="cvss-val">'+_fmtPesoDisplay(Math.abs(diff))+(diff<0?' lower':diff>0?' higher':'')+'</span></div><div class="cvss-preview-divider"></div><div class="cvss-preview-row"><span class="cvss-label" style="font-weight:700">'+(pending?'Amount to Pay':'Payment status')+'</span><span class="cvss-val" style="font-weight:700;color:#177564">'+(pending?_fmtPesoDisplay(due):'No additional payment')+'</span></div></div>'+ 
+      '<div class="cvss-confirm-card"><div class="cvss-confirm-section-label">Conversion Record</div><div class="cvss-confirm-row"><div><div class="cvss-confirm-label">Reason</div><div class="cvss-confirm-val">'+esc(conversionRecord.reason||request.reason||'Ticket conversion')+'</div></div></div>'+(conversionRecord.note||request.note?'<div class="cvss-confirm-row"><div><div class="cvss-confirm-label">Note</div><div class="cvss-confirm-val">'+esc(conversionRecord.note||request.note)+'</div></div></div>':'')+'<div class="cvss-confirm-row" style="border-bottom:none"><div><div class="cvss-confirm-label">Status</div><div class="cvss-confirm-val">'+esc(balanceText)+'. '+esc(differenceText)+'.</div></div></div></div>'+ 
+      (pending&&checkout?'<div class="cvss-confirm-card"><div class="cvss-confirm-section-label">Checkout Link</div><div style="display:flex;align-items:center;gap:6px;padding:8px 10px;background:#EFF8FF;border:.5px solid #B2DDFF;border-radius:7px;font-size:11px;color:#1570EF;overflow:hidden"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(checkout)+'</span><button onclick="copyText(\''+jsArg(checkout)+'\')" title="Copy checkout link" style="border:none;background:transparent;color:#1570EF;cursor:pointer;font-size:13px;flex-shrink:0;padding:0"><i class="ti ti-copy"></i></button></div></div>':'');
+    document.getElementById('convertSheetFooter').innerHTML='<button class="btn btn-primary" onclick="closeConvertSheet()">Done</button>';
+    sheet.style.display='flex';
+    document.getElementById('convertSheetBody').scrollTop=0;
+    return;
+  }
   const replacement=tickets.find(x=>x.code===request.replacementTicketCode)||{};
   const voucherCode=request.conversionVoucherCode||original.conversionVoucher?.code||'—';
   const paid=Number(request.originalAmountPaid??original.amount??0);
@@ -6711,7 +7221,7 @@ function viewTicket(code){
   const eventLocation=eventData.location||eventData.venue||'Location not provided';
   const eventImage=mockPhotoStyle(eventName,t.eventId);
   const voidVoucherCode=t.voucherCode||t.conversionVoucher?.code||t.conversionRequest?.conversionVoucherCode||'';
-  const hasConversion=!!(t.conversionRequest&&(t.conversionRequest.replacementTicketCode||t.conversionRequest.conversionVoucherCode||t.conversionRequest.status==='Voided — Converted'));
+  const hasConversion=!!(t.conversionHistory?.length||(t.conversionRequest&&(t.conversionRequest.replacementTicketCode||t.conversionRequest.conversionVoucherCode||t.conversionRequest.fromType&&t.conversionRequest.toType)));
   const participant=t.participant||{};
   const isComplete=allParticipantsComplete(t);
   const requiredFields=[
@@ -6786,8 +7296,8 @@ function viewTicket(code){
     (t.voided&&voidVoucherCode
       ? '<div class="td-void-voucher"><div class="td-void-voucher-icon"><i class="ti ti-gift"></i></div><div class="td-void-voucher-copy"><div class="td-void-voucher-label">Voucher Code</div><div class="td-void-voucher-value">'+esc(voidVoucherCode)+'</div><div class="td-void-voucher-note">Generated after this ticket was voided. Redeemable during checkout.</div></div><div class="td-void-voucher-actions"><button class="td-void-voucher-copy-btn" onclick="copyText(&#39;'+esc(voidVoucherCode)+'&#39;)" title="Copy voucher code"><i class="ti ti-copy"></i> Copy</button></div></div>'
       : '')+
-    (false&&t.pendingConversion&&t.pendingConversion.status==='Pending'
-      ? '<div style="width:100%;background:#FFFAEB;border:1px solid #FEDF89;border-radius:14px;padding:16px 20px;margin-bottom:20px;box-sizing:border-box;display:flex;align-items:center;gap:16px"><div style="width:36px;height:36px;border-radius:10px;background:#FEF0C7;color:#B54708;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clock" style="font-size:17px"></i></div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;color:#7A4A00;margin-bottom:3px">Conversion pending payment</div><div style="font-size:12px;color:#925A00;line-height:1.45">Valid until '+esc(t.pendingConversion.expiresDisplay||'11:59 PM')+'. Ticket will stay Pending until payment is completed through the conversion link.</div></div><button onclick="navigator.clipboard.writeText(&#39;'+esc(t.pendingConversion.paymentLink||'')+'&#39;)" title="Copy payment link" style="border:1px solid #FEDF89;background:#fff;color:#B54708;cursor:pointer;font-size:13px;padding:8px 14px;border-radius:9px;display:flex;align-items:center;gap:6px;font-weight:600;flex-shrink:0;white-space:nowrap"><i class="ti ti-copy"></i> Copy Link</button></div>'
+    (t.pendingConversion&&t.pendingConversion.status==='Pending'
+      ? '<div style="width:100%;background:#FFFAEB;border:1px solid #FEDF89;border-radius:14px;padding:16px 20px;margin-bottom:20px;box-sizing:border-box;display:flex;align-items:center;gap:16px"><div style="width:36px;height:36px;border-radius:10px;background:#FEF0C7;color:#B54708;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-clock" style="font-size:17px"></i></div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;color:#7A4A00;margin-bottom:3px">Upgrade pending — payment required</div><div style="font-size:12px;color:#925A00;line-height:1.45">The original ticket remains valid while payment is completed. Upgrade to '+esc(t.pendingConversion.toType||t.type)+'. Outstanding balance: '+_fmtPesoDisplay(Number(t.pendingConversion.amountDue||t.pendingConversion.balance||0))+'. Valid until '+esc(t.pendingConversion.expiresDisplay||'11:59 PM')+'.</div></div><button onclick="navigator.clipboard.writeText(&#39;'+esc(t.pendingConversion.paymentLink||'')+'&#39;)" title="Copy payment link" style="border:1px solid #FEDF89;background:#fff;color:#B54708;cursor:pointer;font-size:13px;padding:8px 14px;border-radius:9px;display:flex;align-items:center;gap:6px;font-weight:600;flex-shrink:0;white-space:nowrap"><i class="ti ti-copy"></i> Copy Link</button></div>'
       : '')+
     '<div class="td-unified-card">'+
       '<div class="td-unified-event">'+
@@ -6802,7 +7312,7 @@ function viewTicket(code){
           '<div class="td-unified-detail"><div class="td-unified-detail-icon"><i class="ti ti-calendar-event"></i></div><div><label>Purchased Date</label><div class="td-unified-detail-value">'+esc(t.created)+'</div></div></div>'+
         '</div>'+
         '<div class="td-unified-divider"></div>'+
-        '<div class="td-unified-section-title">Ticket Purchaser</div>'+
+        '<div class="td-unified-section-title">Ticket Purchaser '+purchaserBadgeHTML(t)+'</div>'+
         '<div class="td-purchaser-grid"><div class="td-purchaser-item"><i class="ti ti-user"></i><div><div class="td-purchaser-label">Full Name</div><div class="td-purchaser-value">'+esc(t.holder||'N/A')+'</div></div></div><div class="td-purchaser-item"><i class="ti ti-mail"></i><div><div class="td-purchaser-label">Email Address</div><div class="td-purchaser-value">'+esc(t.email||'N/A')+'</div></div></div><div class="td-purchaser-item"><i class="ti ti-phone"></i><div><div class="td-purchaser-label">Phone Number</div><div class="td-purchaser-value">'+esc(t.phone||'N/A')+'</div></div></div></div>'+
       '</div>'+
     '</div>'+
@@ -6860,9 +7370,11 @@ function updateConvertBalance(code){
 let _convertTargetCode=null;
 let _conversionProcessing=false;
 let _conversionTimer=null;
+let _cvExpiryState={target:'',date:null,salesEnd:null,error:'',custom:false};
 function openConvertRequest(code){
   _convertTargetCode=code;
   _cvSavedState={};
+  _cvExpiryState={target:'',date:null,salesEnd:null,error:'',custom:false};
   const t=tickets.find(x=>x.code===code);
   if(!t)return;
   const ev=findEventByTitleOrId(t.event)||{title:t.event};
@@ -6878,6 +7390,7 @@ function openConvertRequest(code){
       <select id="cvNewType" class="cv-convert-field" onchange="updateConvertPreview('${code}')">${allOpts}</select>
     </div>
     <div id="cvBalancePreview"></div>
+    <div id="cvReservationExpiryGroup" class="vss-field-group" style="display:none"></div>
     <div class="vss-field-group">
       <label class="vss-label">Reason <span style="color:#F04438">*</span></label>
       <select id="cvReasonSelect">
@@ -6895,8 +7408,9 @@ function openConvertRequest(code){
       <textarea id="cvNoteText" placeholder="Any additional notes for this conversion…"></textarea>
     </div>`;
   const nextStep=document.createElement('div');
+  nextStep.id='cvNextStep';
   nextStep.className='cvss-next-step';
-  nextStep.innerHTML='<i class="ti ti-info-circle"></i><div><div style="font-weight:600;color:var(--color-text-primary);margin-bottom:3px">What happens next?</div><div>Your current ticket will be voided and its '+_fmtPesoDisplay(Number(t.amount||0))+' value will become a voucher automatically applied to the new ticket. The new ticket will be reserved while the buyer completes checkout.</div></div>';
+  nextStep.innerHTML='<i class="ti ti-info-circle"></i><div><div style="font-weight:600;color:var(--color-text-primary);margin-bottom:3px">What happens next?</div><div>A checkout link will be sent to the purchaser. Once payment is completed, the ticket will automatically upgrade. If the link expires, the original ticket remains valid.</div></div>';
   document.getElementById('convertSheetBody').appendChild(nextStep);
   document.getElementById('convertSheetFooter').innerHTML=`
     <button class="btn" onclick="closeConvertSheet()">Cancel</button>
@@ -6910,8 +7424,39 @@ function closeConvertSheet(){
   document.getElementById('convertSheet').style.display='none';
   _convertTargetCode=null;
   _cvSavedState={};
+  _cvExpiryState={target:'',date:null,salesEnd:null,error:'',custom:false};
 }
 function prefillConvertReason(){}
+function _renderConversionExpiryField(code,newType,ev,diff){
+  const group=document.getElementById('cvReservationExpiryGroup');
+  if(!group)return;
+  if(!newType||diff<=0){
+    group.style.display='none';
+    group.innerHTML='';
+    _cvExpiryState={target:'',date:null,salesEnd:null,error:'',custom:false};
+    return;
+  }
+  const seeded=getConversionExpiry(newType,ev);
+  const savedDate=_cvSavedState.deadline?.date?new Date(_cvSavedState.deadline.date):null;
+  const stateDate=_cvExpiryState.target===newType.name&&_cvExpiryState.date?new Date(_cvExpiryState.date):null;
+  let chosen=(stateDate&&!isNaN(stateDate.getTime()))?stateDate:(savedDate&&!isNaN(savedDate.getTime())?savedDate:seeded.date);
+  if(seeded.salesEnd&&seeded.salesEnd>new Date()&&chosen>seeded.salesEnd)chosen=new Date(seeded.salesEnd);
+  const error=_conversionExpiryValidation(chosen,seeded.salesEnd);
+  const customExpiry=_cvExpiryState.target===newType.name&&_cvExpiryState.custom===true;
+  _cvExpiryState={target:newType.name,date:chosen,salesEnd:seeded.salesEnd,error,custom:customExpiry};
+  dpState['convert-expiry-picker']={year:chosen.getFullYear(),month:chosen.getMonth(),selectedDate:new Date(chosen.getFullYear(),chosen.getMonth(),chosen.getDate()),hour:chosen.getHours()%12||12,minute:chosen.getMinutes(),ampm:chosen.getHours()>=12?'PM':'AM'};
+  const salesEnded=!!(seeded.salesEnd&&seeded.salesEnd<=new Date());
+  const displayValue=formatReadableDateTime(chosen);
+  group.style.display='flex';
+  group.innerHTML='<label class="vss-label">Reservation Expiry <span style="color:#F04438">*</span></label>'+
+    '<div style="position:relative">'+
+      '<input class="cv-convert-field" id="cvReservationExpiry" placeholder="Choose date and time" value="'+esc(displayValue)+'" readonly '+(salesEnded?'disabled ':'')+'style="padding-right:36px;cursor:'+(salesEnded?'not-allowed':'pointer')+';width:100%;box-sizing:border-box;">'+
+      '<button type="button" aria-label="Open reservation expiry picker" '+(salesEnded?'disabled ':'')+'onclick="openDatePicker(\'cvReservationExpiry\',\'convert-expiry-picker\')" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:none;cursor:'+(salesEnded?'not-allowed':'pointer')+';color:#888;padding:2px"><i class="ti ti-calendar"></i></button>'+
+      '<div class="date-picker-popup" id="convert-expiry-picker" style="display:none"></div>'+ 
+    '</div>'+ 
+    '<div class="field-help">Payment must be completed before this date and time.</div>'+ 
+    '<div class="vss-input-error'+(error?' show':'')+'" id="cvReservationExpiryErr">'+esc(error||'')+'</div>';
+}
 function syncConvertFooterCta(code){
   const btn=document.getElementById('convertGenBtn');
   if(!btn)return;
@@ -6928,15 +7473,17 @@ function syncConvertFooterCta(code){
     btn.innerHTML='Confirm Conversion';
     return;
   }
-  const deadline=getParticipantFormDeadline(t,ev);
-  if(deadline.date.getTime()<=Date.now()){
-    btn.disabled=true;
-    btn.style.opacity='.55';
-    btn.style.cursor='not-allowed';
-    btn.innerHTML='Deadline passed';
-    return;
-  }
   const diff=(newType?.price||0)-(t.amount||0);
+  if(diff>0){
+    const expiry=_readConversionExpiry(code);
+    if(expiry.error){
+      btn.disabled=true;
+      btn.style.opacity='.55';
+      btn.style.cursor='not-allowed';
+      btn.innerHTML='Confirm Conversion';
+      return;
+    }
+  }
   btn.disabled=false;
   btn.style.opacity='';
   btn.style.cursor='';
@@ -6954,6 +7501,8 @@ function updateConvertPreview(code){
   const diff=newPrice-paid;
   const previewEl=document.getElementById('cvBalancePreview');
   if(!previewEl)return;
+  const nextStepEl=document.getElementById('cvNextStep');
+  if(nextStepEl) nextStepEl.style.display=(newTypeName&&newTypeName!==t.type&&diff<0)?'none':'';
   if(newTypeName&&newTypeName!==t.type){
     const processingFee=diff>0?Math.round(diff*MANUAL_PROCESSING_FEE_RATE*100)/100:0;
     const totalDue=Math.max(0,diff+processingFee);
@@ -6967,8 +7516,10 @@ function updateConvertPreview(code){
       <div style="font-size:11px;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Payment Summary</div>
       ${balanceHtml}
     </div>`;
+    _renderConversionExpiryField(code,newType,ev,diff);
   } else {
     previewEl.innerHTML='';
+    _renderConversionExpiryField(code,null,ev,0);
   }
   syncConvertFooterCta(code);
 }
@@ -7085,6 +7636,7 @@ function backToConvertForm(){
   const code=_convertTargetCode;
   const saved={..._cvSavedState};
   openConvertRequest(code);
+  _cvSavedState=saved;
   document.getElementById('convertSheetBody').scrollTop=0;
   // Restore saved values
   requestAnimationFrame(()=>{
@@ -7094,7 +7646,6 @@ function backToConvertForm(){
     if(ns&&saved.newTypeName){ns.value=saved.newTypeName;updateConvertPreview(code);}
     if(rs&&saved.reason) rs.value=saved.reason;
     if(nt&&saved.note)   nt.value=saved.note;
-    _cvSavedState=saved;
   });
 }
 
@@ -7122,10 +7673,22 @@ function applyConversion(){
   }
   reasonError?.classList.remove('show');
   const event=findEventByTitleOrId(original.event)||{title:original.event};
-  const deadline=getParticipantFormDeadline(original,event);
-  if(deadline.date.getTime()<=Date.now()){
-    showToast('This conversion cannot proceed because the participant form deadline has passed.','warn',5000,'top');
-    return;
+  const selectedType=getEventTicketTypes(event).find(function(item){return item.name===newTypeName;});
+  const diff=Number(selectedType?.price||0)-Number(original.amount||0);
+  let deadline=null;
+  if(diff>0){
+    const expiry=_readConversionExpiry(_convertTargetCode);
+    // The untouched value is recalculated at confirmation time so the
+    // default remains 24 hours from confirmation, not from first selection.
+    const confirmedExpiry=_cvExpiryState.custom
+      ? _conversionDeadlineResult(expiry.date,expiry.salesEnd)
+      : getConversionExpiry(selectedType,event);
+    const expiryError=_conversionExpiryValidation(confirmedExpiry.date,confirmedExpiry.salesEnd);
+    if(expiryError){
+      showToast(expiryError,'warn',5000,'top');
+      return;
+    }
+    deadline=confirmedExpiry;
   }
   // Preserve the form values before the loading state replaces the fields.
   _cvSavedState={newTypeName,reason,note,deadline};
@@ -7358,13 +7921,13 @@ function showConversionConfirmation(){
   const newPrice=Number(newType?.price||0);
   const paid=Number(t.amount||0);
   const diff=newPrice-paid;
+  // Downgrades skip the confirmation/price-breakdown page and go straight to processing.
+  if(diff<0){ applyConversion(); return; }
   const processingFee=diff>0?Math.round(diff*MANUAL_PROCESSING_FEE_RATE*100)/100:0;
   const amountToPay=Math.max(0,diff+processingFee);
-  const deadline=getParticipantFormDeadline(t,ev);
-  if(deadline.date.getTime()<=Date.now()){
-    showToast('This conversion cannot proceed because the participant form deadline has passed.','warn',5000,'top');
-    return;
-  }
+  const deadline=_cvSavedState.deadline||getConversionExpiry(newType,ev);
+  const expiryError=_conversionExpiryValidation(deadline?.date,deadline?.salesEnd||getConversionSalesEnd(newType,ev));
+  if(expiryError){showToast(expiryError,'warn',5000,'top');return;}
   _cvSavedState={newTypeName,reason,note,deadline};
   const paymentSummary=`<div class="cvss-preview">
        <div style="font-size:11px;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Payment Summary</div>
@@ -7399,7 +7962,7 @@ function generatePaymentLink(){
   showConversionConfirmation();
 }
 
-function performConversion(){
+function legacyPerformConversion(){
   const code=_convertTargetCode;
   const original=tickets.find(x=>x.code===code);
   if(!original)return false;
@@ -7413,15 +7976,15 @@ function performConversion(){
   const ev=findEventByTitleOrId(original.event)||{title:original.event};
   const newType=getEventTicketTypes(ev).find(tp=>tp.name===newTypeName);
   if(!newType||newTypeName===original.type)return false;
-  const deadline=_cvSavedState.deadline||getParticipantFormDeadline(original,ev);
-  if(deadline.date.getTime()<=Date.now()){
-    showToast('This conversion cannot proceed because the participant form deadline has passed.','warn',5000,'top');
-    return false;
-  }
   const previousType=original.type;
   const previousAmount=Number(original.amount||0);
   const newPrice=Number(newType.price||0);
   const diff=newPrice-previousAmount;
+  const deadline=_cvSavedState.deadline||getConversionExpiry(newType,ev);
+  if(diff>0){
+    const expiryError=_conversionExpiryValidation(deadline?.date,deadline?.salesEnd||getConversionSalesEnd(newType,ev));
+    if(expiryError){showToast(expiryError,'warn',5000,'top');return false;}
+  }
   const processingFee=diff>0?Math.round(diff*MANUAL_PROCESSING_FEE_RATE*100)/100:0;
   const amountToPay=Math.max(0,diff+processingFee);
   const nowIso=new Date().toISOString();
@@ -7455,7 +8018,7 @@ function performConversion(){
     ref:conversionOrderId,id:conversionOrderId,event:original.event,event_id:original.eventId,name:holder,email,phone,amount:amountToPay,
     status:'Pending',displayStatus:'Pending',created:new Date().toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit'}).replace(',',''),qty:1,
     items:[{cat:newTypeName,qty:1,price:newPrice,total:newPrice}],ticketType:newTypeName,source:'conversion',payment_method:'payment_link',payment_status:'pending',
-    payment_link_url:checkoutLink,expiryDate:deadline.display,conversionExpiresAt:deadline.iso,conversionDeadlineType:'Participant Form Deadline',
+    payment_link_url:checkoutLink,expiryDate:deadline.display,conversionExpiresAt:deadline.iso,conversionDeadlineType:'Reservation Expiry',
     conversionTicketCode:replacementCode,conversionOriginalTicketCode:code,conversionVoucherCode:voucherCode,conversionFromType:previousType,conversionToType:newTypeName,
     notes:['Ticket checkout from '+previousType+' to '+newTypeName,reason,note,'Checkout Link: '+checkoutLink].filter(Boolean).join('\n'),payMethod:'payment_link',payRef:'',payStatus:'pending'
   });
@@ -7463,6 +8026,11 @@ function performConversion(){
   lastPaymentLink=checkoutLink;
   filterOrders();
   if(_currentEdEvId){renderEdTickets(_currentEdEvId);renderEdOrders(_currentEdEvId);}
+  if(diff<0){
+    closeConvertAndRefresh(code);
+    showToast('Ticket downgraded successfully.','success',3500,'top');
+    return true;
+  }
   showToast('Ticket conversion confirmed. Checkout link sent to buyer.','success',3500,'convert');
   document.getElementById('convertSheetBody').innerHTML=`
     <div class="cvss-final-success">
@@ -7512,6 +8080,198 @@ function performConversion(){
   document.getElementById('convertSheetBody').scrollTop=0;
   return true;
 }
+
+// In-place conversion flow: the original ticket remains the same valid record.
+// This intentionally sits after the legacy implementation above so existing
+// prototype data can still be viewed, while new conversions use the corrected model.
+performConversion = function(){
+  const code=_convertTargetCode;
+  const original=tickets.find(function(item){return item.code===code;});
+  if(!original)return false;
+  if(original.voided||original.status==='Voided'||original.status==='Voided — Converted'){
+    showToast('This ticket cannot be converted because it has been voided.','warn');
+    return false;
+  }
+
+  const newTypeName=_cvSavedState.newTypeName||document.getElementById('cvNewType')?.value;
+  const reason=_cvSavedState.reason||document.getElementById('cvReasonSelect')?.value||'Ticket conversion';
+  const note=_cvSavedState.note||document.getElementById('cvNoteText')?.value.trim()||'';
+  const ev=findEventByTitleOrId(original.event)||{title:original.event};
+  const newType=getEventTicketTypes(ev).find(function(item){return item.name===newTypeName;});
+  if(!newType||newTypeName===original.type)return false;
+  const previousType=original.type;
+  const previousAmount=Number(original.amount||0);
+  const newPrice=Number(newType.price||0);
+  const diff=newPrice-previousAmount;
+  const isUpgrade=diff>0;
+  const deadline=isUpgrade
+    ? (_cvSavedState.deadline||getConversionExpiry(newType,ev))
+    : null;
+  if(isUpgrade){
+    const expiryError=_conversionExpiryValidation(deadline?.date,deadline?.salesEnd||getConversionSalesEnd(newType,ev));
+    if(expiryError){
+      showToast(expiryError,'warn',5000,'top');
+      return false;
+    }
+  }
+  const processingFee=diff>0?Math.round(diff*MANUAL_PROCESSING_FEE_RATE*100)/100:0;
+  const amountDue=Math.max(0,diff+processingFee);
+  const nowIso=new Date().toISOString();
+  const expiry=deadline;
+  const conversionOrderId=makeId('CNV');
+  const checkoutLink=checkoutUrl(conversionOrderId);
+  const conversionStatus=isUpgrade?'Pending Payment':'Completed';
+
+  // Keep the same code, participant object, registration fields, purchaser,
+  // order reference and QR payload. For an upgrade, the original type and
+  // paid amount stay visible until the checkout order is completed.
+  if(!isUpgrade){
+    original.type=newTypeName;
+    original.amount=previousAmount;
+  }
+  original.voided=false;
+  delete original.voidReason;
+  delete original.voidedAt;
+  delete original.voucherCode;
+  delete original.conversionVoucher;
+  if(isUpgrade){
+    original.checkoutLinkSentAt=nowIso;
+    original.checkoutLinkSentTo=original.email||'';
+  }else{
+    original.updatedDetailsNotifiedAt=nowIso;
+    original.updatedDetailsNotifiedTo=original.email||'';
+  }
+
+  const conversionRecord={
+    status:conversionStatus,
+    type:isUpgrade?'Upgrade':'Downgrade',
+    fromType:previousType,
+    toType:newTypeName,
+    originalAmountPaid:previousAmount,
+    newTicketPrice:newPrice,
+    priceDifference:diff,
+    processingFee,
+    amountDue,
+    reason,
+    note,
+    recordedAt:nowIso,
+    ticketCode:code,
+    emailSentAt:nowIso,
+    emailSentTo:original.email||''
+  };
+  original.conversionHistory=original.conversionHistory||[];
+  original.conversionHistory.unshift(conversionRecord);
+  original.conversionRequest={
+    status:conversionStatus,
+    fromType:previousType,
+    toType:newTypeName,
+    originalAmountPaid:previousAmount,
+    newTicketPrice:newPrice,
+    priceDifference:diff,
+    processingFee,
+    amountDue,
+    reason,
+    note,
+    requestedAt:nowIso,
+    originalTicketCode:code,
+    checkoutStatus:isUpgrade?'Pending':'Completed'
+  };
+
+  if(isUpgrade){
+    original.pendingConversion={
+      status:'Pending',
+      orderRef:conversionOrderId,
+      fromType:previousType,
+      toType:newTypeName,
+      fromAmount:previousAmount,
+      toAmount:newPrice,
+      balance:diff,
+      processingFee,
+      amountDue,
+      paymentLink:checkoutLink,
+      expiresAt:expiry.iso,
+      expiresDisplay:expiry.display,
+      reason,
+      note
+    };
+    original.conversionRequest={...original.conversionRequest,checkoutOrderRef:conversionOrderId,checkoutLink,expiresAt:expiry.iso,expiresDisplay:expiry.display};
+    conversionRecord.checkoutOrderRef=conversionOrderId;
+    conversionRecord.checkoutLink=checkoutLink;
+    conversionRecord.expiresAt=expiry.iso;
+    conversionRecord.expiresDisplay=expiry.display;
+    const conversionOrder=normalizeOrder({
+      ref:conversionOrderId,
+      id:conversionOrderId,
+      event:original.event,
+      event_id:original.eventId,
+      name:original.holder||'—',
+      email:original.email||'',
+      phone:original.phone||'',
+      amount:amountDue,
+      status:'Pending',
+      displayStatus:'Pending',
+      created:new Date().toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit'}).replace(',',''),
+      qty:1,
+      items:[{cat:newTypeName,qty:1,price:newPrice,total:newPrice}],
+      ticketType:newTypeName,
+      source:'conversion',
+      payment_method:'payment_link',
+      payment_status:'pending',
+      payment_link_url:checkoutLink,
+      expiryDate:expiry.display,
+      conversionExpiresAt:expiry.iso,
+      conversionDeadlineType:'Reservation Expiry',
+      newTicketPrice:newPrice,
+      conversionTicketCode:code,
+      conversionOriginalTicketCode:code,
+      conversionFromType:previousType,
+      conversionToType:newTypeName,
+      notes:['In-place ticket conversion from '+previousType+' to '+newTypeName,reason,note,'Checkout Link: '+checkoutLink].filter(Boolean).join('\\n'),
+      payMethod:'payment_link',
+      payRef:'',
+      payStatus:'pending'
+    });
+    orders.unshift(conversionOrder);
+    lastPaymentLink=checkoutLink;
+  }else{
+    original.pendingConversion=null;
+  }
+
+  // Record the conversion in the existing event activity log as well as on the ticket.
+  const activityEventId=original.eventId||ev.id;
+  if(activityEventId){
+    const eventLog=activityLogData[activityEventId]||(activityLogData[activityEventId]=getDefaultActivityLog(ev));
+    eventLog.unshift({
+      id:makeId('ACT'),
+      type:'convert',
+      icon:'ti-arrow-right-circle',
+      cls:'convert',
+      date:new Date(nowIso).toISOString().slice(0,10),
+      time:new Date(nowIso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),
+      by:typeof currentUser!=='undefined'&&currentUser?.name?currentUser.name:'Current user',
+      action:(isUpgrade?'Upgrade requested for ticket ':'Converted ticket ')+'<strong>'+esc(code)+'</strong> from '+esc(previousType)+' to <strong>'+esc(newTypeName)+'</strong> · '+esc(reason)+(note?' · '+esc(note):'')
+    });
+  }
+
+  filterOrders();
+  if(_currentEdEvId){renderEdTickets(_currentEdEvId);renderEdOrders(_currentEdEvId);}
+
+  if(!isUpgrade){
+    closeConvertAndRefresh(code);
+    showToast('Ticket downgraded successfully. Updated ticket details sent to '+(original.email||'the ticket holder')+'.','success',4500,'top');
+    return true;
+  }
+
+  showToast('Upgrade request created. Payment link sent to the purchaser.','success',4500,'top');
+  document.getElementById('convertSheetBody').innerHTML=
+    '<div class="cvss-final-success"><div class="cvss-final-success-icon"><i class="ti ti-check"></i></div><div><div class="cvss-final-success-title">Upgrade request created</div><div class="cvss-final-success-code">'+esc(code)+'</div></div></div>'+ 
+    '<div class="cvss-final-result"><div class="cvss-confirm-section-label">Upgrade Status</div><div class="cvss-final-result-row"><div class="cvss-final-result-icon green"><i class="ti ti-ticket"></i></div><div class="cvss-final-result-main"><div class="cvss-final-result-label">Original ticket</div><div class="cvss-final-result-value">'+esc(previousType)+'</div><div class="cvss-final-subtle">Ticket code and registration details are preserved while payment is pending.</div></div><span class="cvss-final-status green">Valid</span></div><div class="cvss-final-result-row" style="border-bottom:none"><div class="cvss-final-result-icon"><i class="ti ti-credit-card"></i></div><div class="cvss-final-result-main"><div class="cvss-final-result-label">Outstanding payment</div><div class="cvss-final-result-value">'+_fmtPesoDisplay(amountDue)+'</div><div class="cvss-final-subtle">The ticket will update to '+esc(newTypeName)+' after the checkout link is paid.</div></div><span class="cvss-final-status">Pending payment</span></div></div>'+ 
+    '<div class="cvss-preview"><div style="font-size:11px;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Payment Summary</div><div class="cvss-preview-row"><span class="cvss-label">Original price</span><span class="cvss-val">'+_fmtPesoDisplay(previousAmount)+'</span></div><div class="cvss-preview-row"><span class="cvss-label">New price</span><span class="cvss-val">'+_fmtPesoDisplay(newPrice)+'</span></div><div class="cvss-preview-row"><span class="cvss-label">Upgrade balance</span><span class="cvss-val">'+_fmtPesoDisplay(diff)+'</span></div><div class="cvss-preview-row"><span class="cvss-label">Processing fee</span><span class="cvss-val">'+_fmtPesoDisplay(processingFee)+'</span></div><div class="cvss-preview-divider"></div><div class="cvss-preview-row"><span class="cvss-label" style="font-weight:700">Amount to Pay</span><span class="cvss-val" style="font-weight:700;color:#B54708">'+_fmtPesoDisplay(amountDue)+'</span></div></div>'+ 
+    '<div class="cvss-confirm-card"><div class="cvss-confirm-section-label">Checkout Link</div><div style="display:flex;align-items:center;gap:6px;padding:8px 10px;background:#EFF8FF;border:.5px solid #B2DDFF;border-radius:7px;font-size:11px;color:#1570EF;overflow:hidden"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(checkoutLink)+'</span><button onclick="copyText(\''+jsArg(checkoutLink)+'\')" title="Copy checkout link" style="border:none;background:transparent;color:#1570EF;cursor:pointer;font-size:13px;flex-shrink:0;padding:0"><i class="ti ti-copy"></i></button></div><div class="cvss-final-subtle" style="color:#667085;margin-top:8px;font-size:11px">A checkout link will be sent to the purchaser. The original ticket remains valid until the outstanding payment is completed.</div></div>';
+  document.getElementById('convertSheetFooter').innerHTML='<button class="btn btn-primary" onclick="closeConvertAndRefresh(\''+jsArg(code)+'\')">Done</button>';
+  document.getElementById('convertSheetBody').scrollTop=0;
+  return true;
+};
 
 // ── VOID FLOW ─────────────────────────────────────────────────
 // ── VOID TICKET — side-sheet multi-step (no modal) ───────────────
@@ -9102,7 +9862,7 @@ function navigate(page){
     const savedLedger=(typeof _currentEventLedgerName!=='undefined'&&_currentEventLedgerName&&eventLedgerData[_currentEventLedgerName])
       ?_currentEventLedgerName
       :(()=>{try{return localStorage.getItem('planout_current_ledger_event');}catch(e){return null;}})();
-    renderEventLedgerPage(savedLedger);
+    renderEventLedgerPage(savedLedger||_mostRecentEventLedgerName());
   } else if(page==='checkins'){
     document.getElementById('page-checkins').classList.add('active');
     document.getElementById('nav-checkins').classList.add('active');
@@ -11024,15 +11784,31 @@ function _payoutMethodIcon(type){
   return generic('ti-credit-card');
 }
 
+function _payoutMethodCardIcon(type){
+  return _payoutMethodIcon(type).replace('<div style="width:52px;height:34px;','<div class="payout-method-card-logo" style="width:48px;height:48px;');
+}
+
 function _maskNumber(n){
   const s=String(n||'').replace(/\s/g,'');
   if(s.length<=4)return s;
-  return '•••• •••• •••• '+s.slice(-4);
+  return '•••• '+s.slice(-4);
 }
 
+function _payoutMethodStatus(m){return m&&m.status?m.status:'Verified';}
+function _isVerifiedPayoutMethod(m){return _payoutMethodStatus(m)==='Verified';}
+function _payoutVerificationIndicator(m){
+  const status=_payoutMethodStatus(m);
+  if(status==='Verified')return '<span class="badge badge-completed payout-verified-badge"><i class="ti ti-circle-check" aria-hidden="true"></i>Verified</span>';
+  if(status==='Verification Failed')return '<div style="font-size:11px;color:#c2412d;font-weight:600;margin-top:4px;">Verification Failed</div>';
+  return '';
+}
 function _ensureDefault(){
   if(!payoutMethods.length)return;
-  if(!payoutMethods.some(function(m){return m.isDefault;}))payoutMethods[0].isDefault=true;
+  const verified=payoutMethods.filter(_isVerifiedPayoutMethod);
+  payoutMethods.forEach(function(m){if(!_isVerifiedPayoutMethod(m))m.isDefault=false;});
+  const requested=verified.find(function(m){return m.defaultRequested;});
+  if(requested){verified.forEach(function(m){m.isDefault=m===requested;});}
+  else if(verified.length&&!verified.some(function(m){return m.isDefault;}))verified[0].isDefault=true;
 }
 
 function renderPayoutMethodsPage(){
@@ -11060,6 +11836,7 @@ function renderPayoutMethodsPage(){
       +(m.isDefault?'<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:#DEF2EE;color:#177564;letter-spacing:.04em;">Default</span>':'')
       +'</div>'
       +'<div style="font-size:12px;color:var(--color-text-secondary);font-family:monospace;margin-top:2px;">'+_maskNumber(m.number)+'</div>'
+      +_payoutVerificationIndicator(m)
       +'</div>'
       +''
       +'</div>';
@@ -11087,6 +11864,7 @@ function openPayoutSheet(){
   const hint=document.getElementById('po-balance-hint');if(hint)hint.style.display='none';
   const err=document.getElementById('po-amount-error');if(err)err.style.display='none';
   _poTempNewMethod=null;
+  _resetPoNewProof();
   _poRebuildMethodDropdown();
   document.getElementById('po-new-method-fields').style.display='none';
   document.getElementById('po-new-method-confirmed').style.display='none';
@@ -11109,7 +11887,59 @@ function _poRebuildMethodDropdown(selectId){
   addOpt.value='__add_new__';
   addOpt.textContent='+ Add New';
   sel.appendChild(addOpt);
-  if(emptyNote)emptyNote.style.display='none';
+  if(emptyNote){
+    emptyNote.textContent=payoutMethods.length?'':'No saved methods yet.';
+    emptyNote.style.display=payoutMethods.length?'none':'block';
+  }
+}
+var _poNewProofFile=null;
+var _poNewProofUploading=false;
+var _poNewProofTimer=null;
+function _setPoNewProofError(message){
+  const error=document.getElementById('po-new-proof-error');
+  if(error){error.textContent=message||'';error.style.display=message?'block':'none';}
+}
+function _resetPoNewProof(){
+  if(_poNewProofTimer){clearInterval(_poNewProofTimer);_poNewProofTimer=null;}
+  _poNewProofFile=null;_poNewProofUploading=false;
+  const input=document.getElementById('po-new-proof-input');if(input)input.value='';
+  const status=document.getElementById('po-new-proof-status');if(status)status.innerHTML='';
+  _setPoNewProofError('');
+}
+function _renderPoNewProofFile(){
+  const status=document.getElementById('po-new-proof-status');
+  if(!status||!_poNewProofFile)return;
+  const name=typeof esc==='function'?esc(_poNewProofFile.name):String(_poNewProofFile.name);
+  const size=(_poNewProofFile.size/1024/1024).toFixed(2)+' MB';
+  status.innerHTML='<div class="payout-attachment-row"><div class="payout-attachment-main"><div class="payout-attachment-icon"><i class="ti ti-file-check"></i></div><div style="min-width:0;"><div class="payout-attachment-title">'+name+'</div><div class="payout-attachment-meta">'+size+' · Ready for verification</div></div></div><div class="payout-attachment-actions"><button type="button" class="action-btn" aria-label="Remove proof of account ownership" onclick="removePoNewProof(event)"><i class="ti ti-x"></i></button></div></div>';
+}
+function handlePoNewProofFiles(fileList){
+  const file=fileList&&fileList[0];
+  if(!file)return;
+  const allowed=/\.(jpe?g|png|pdf)$/i.test(file.name)&&(['image/jpeg','image/png','application/pdf',''].includes(file.type));
+  if(!allowed){_setPoNewProofError('Upload a JPG, PNG, or PDF file.');return;}
+  if(file.size>5*1024*1024){_setPoNewProofError('File size must be 5 MB or less.');return;}
+  if(_poNewProofTimer)clearInterval(_poNewProofTimer);
+  _setPoNewProofError('');
+  _poNewProofFile=file;_poNewProofUploading=true;
+  const status=document.getElementById('po-new-proof-status');
+  let progress=0;
+  const name=typeof esc==='function'?esc(file.name):String(file.name);
+  const renderProgress=function(){if(status)status.innerHTML='<div class="payout-attachment-row"><div class="payout-attachment-main"><div class="payout-attachment-icon"><i class="ti ti-loader-2"></i></div><div style="min-width:0;"><div class="payout-attachment-title">'+name+'</div><div class="payout-attachment-meta">Uploading… '+progress+'%</div></div></div></div>';};
+  renderProgress();
+  _poNewProofTimer=setInterval(function(){
+    progress=Math.min(100,progress+25);renderProgress();
+    if(progress>=100){clearInterval(_poNewProofTimer);_poNewProofTimer=null;_poNewProofUploading=false;_renderPoNewProofFile();}
+  },120);
+}
+function handlePoNewProofDrop(event){
+  event.preventDefault();
+  const zone=event.currentTarget;if(zone)zone.classList.remove('is-dragging');
+  handlePoNewProofFiles(event.dataTransfer&&event.dataTransfer.files);
+}
+function removePoNewProof(event){
+  if(event)event.stopPropagation();
+  _resetPoNewProof();
 }
 function onPoMethodChange(){
   const sel=document.getElementById('po-method');
@@ -11126,6 +11956,7 @@ function onPoMethodChange(){
     ['po-new-type','po-new-name','po-new-number'].forEach(function(id){
       const el=document.getElementById(id);if(el)el.value='';
     });
+    _resetPoNewProof();
     const errEl=document.getElementById('po-new-method-error');
     if(errEl)errEl.style.display='none';
   } else {
@@ -11138,6 +11969,7 @@ function cancelPoNewMethod(){
   const sel=document.getElementById('po-method');
   if(sel)sel.value='';
   _poTempNewMethod=null;
+  _resetPoNewProof();
   document.getElementById('po-new-method-fields').style.display='none';
   document.getElementById('po-new-method-confirmed').style.display='none';
 }
@@ -11163,8 +11995,16 @@ function savePoNewMethod(){
     if(errEl){errEl.textContent='Please fill in all fields.';errEl.style.display='block';}
     return;
   }
+  if(_poNewProofUploading){
+    if(errEl){errEl.textContent='Please wait for the proof upload to finish.';errEl.style.display='block';}
+    return;
+  }
+  if(!_poNewProofFile){
+    _setPoNewProofError('Proof of account ownership is required before adding this method.');
+    return;
+  }
   if(errEl)errEl.style.display='none';
-  _poTempNewMethod={type,name,number,pendingVerification:true};
+  _poTempNewMethod={type,name,number,proofFileName:_poNewProofFile.name,proofFileSize:_poNewProofFile.size,pendingVerification:true};
   document.getElementById('po-new-method-fields').style.display='none';
   const summary=document.getElementById('po-confirmed-summary');
   if(summary)summary.textContent=type+' · '+name+' · '+number;
@@ -11231,7 +12071,8 @@ function submitPayoutRequest(){
     // Store in pending methods list (not shown in main container)
     pendingPayoutMethods.push({type:method.type,name:method.name,number:method.number,submittedAt:ts,ref});
   }
-  const payout={ref,type:method.type,accountName:method.name,accountNumber:method.number,amount:amt,requestedAmount:amt,availableBalanceAtRequest:bal,status:'Requested',requestedAt:ts,lastUpdated:ts,event,organizer:'Dumaguete Runners',requestedBy:'Jordan Reyes',requestedByEmail:'jordan.reyes@example.com',methodPendingVerification:isNewUnverified};
+  const methodPendingVerification=isNewUnverified||!_isVerifiedPayoutMethod(method);
+  const payout={ref,type:method.type,accountName:method.name,accountNumber:method.number,amount:amt,requestedAmount:amt,availableBalanceAtRequest:bal,status:'Requested',requestedAt:ts,lastUpdated:ts,event,organizer:'Dumaguete Runners',requestedBy:'Jordan Reyes',requestedByEmail:'jordan.reyes@example.com',methodPendingVerification:methodPendingVerification,autoTransferOnApproval:methodPendingVerification};
   payouts.unshift(payout);
   _poTempNewMethod=null;
   closePayoutSheet();
@@ -11261,27 +12102,67 @@ function renderPayoutMethodsList(highlightId){
   }
   container.innerHTML=payoutMethods.map(function(m){
     const highlight=highlightId&&String(m.id)===String(highlightId);
-    return '<div class="payout-method-item" style="'+(highlight?'border-color:#177564;background:#f0faf8;':'')+'display:flex;align-items:center;gap:10px;">'
-      +_payoutMethodIcon(m.type)
-      +'<div style="flex:1;min-width:0;">'
-      +'<div style="display:flex;align-items:center;gap:8px;">'
-      +'<span style="font-size:13px;font-weight:600;color:var(--color-text-primary);">'+m.name+'</span>'
-      +(m.isDefault?'<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:#DEF2EE;color:#177564;">Default</span>':'')
+    const verificationStatus=_payoutMethodStatus(m);
+    const outletName=m.type||'Payout Method';
+    const verificationBadge=_isVerifiedPayoutMethod(m)?'<span class="payout-method-card-badge"><i class="ti ti-circle-check" aria-hidden="true"></i>Verified</span>':(verificationStatus==='Verification Failed'?'<span class="payout-method-card-badge payout-method-card-badge-failed">Verification failed</span>':'');
+    return '<div class="payout-method-item'+(highlight?' payout-method-item-highlight':'')+'">'
+      +_payoutMethodCardIcon(m.type)
+      +'<div class="payout-method-card-main">'
+      +'<div class="payout-method-card-title">'
+      +'<span class="payout-method-card-outlet">'+outletName+'</span>'
+      +verificationBadge
+      +(m.isDefault?'<span class="payout-method-card-badge payout-method-card-badge-default">Default</span>':'')
       +'</div>'
-      +'<div style="font-size:12px;color:var(--color-text-secondary);font-family:monospace;margin-top:2px;">'+_maskNumber(m.number)+'</div>'
+      +'<div class="payout-method-card-number">'+_maskNumber(m.number)+'</div>'
+      +(verificationStatus==='Verification Failed'&&m.verificationReason?'<div style="font-size:11px;color:var(--color-text-secondary);margin-top:4px;">'+m.verificationReason+'</div>':'')
       +'</div>'
-      +'<div style="display:flex;gap:6px;flex-shrink:0;">'
-      +(!m.isDefault?'<button class="btn" style="font-size:11px;padding:3px 8px;" onclick="setDefaultPayoutMethod('+m.id+')">Set as Default</button>':'')
-      +'<button class="action-btn" onclick="deletePayoutMethod('+m.id+')" title="Remove"><i class="ti ti-trash" style="font-size:15px;color:#e25c3a;"></i></button>'
+      +'<div class="payout-method-card-actions">'
+      +'<button type="button" class="payout-method-menu-trigger" aria-label="More actions for '+outletName+'" aria-haspopup="menu" aria-expanded="false" onclick="togglePayoutMethodMenu('+m.id+',event)"><i class="ti ti-dots-vertical" aria-hidden="true"></i></button>'
+      +'<div class="payout-method-actions-menu" id="payout-method-menu-'+m.id+'" role="menu">'
+      +(_isVerifiedPayoutMethod(m)&&!m.isDefault?'<button type="button" role="menuitem" onclick="setDefaultPayoutMethod('+m.id+');_closePayoutMethodMenus()">Set as default</button>':'')
+      +(verificationStatus==='Verification Failed'?'<button type="button" role="menuitem" onclick="resubmitPayoutMethod('+m.id+');_closePayoutMethodMenus()">Resubmit</button>':'')
+      +'<button type="button" role="menuitem" class="is-danger" onclick="deletePayoutMethod('+m.id+');_closePayoutMethodMenus()">Remove</button>'
+      +'</div>'
       +'</div>'
       +'</div>';
   }).join('');
 }
+function _closePayoutMethodMenus(){
+  document.querySelectorAll('#mpm-methods-list .payout-method-actions-menu.is-open').forEach(function(menu){menu.classList.remove('is-open');});
+  document.querySelectorAll('#mpm-methods-list .payout-method-menu-trigger[aria-expanded="true"]').forEach(function(trigger){trigger.setAttribute('aria-expanded','false');});
+}
+function togglePayoutMethodMenu(id,event){
+  if(event)event.stopPropagation();
+  const menu=document.getElementById('payout-method-menu-'+id);
+  const trigger=event&&event.currentTarget?event.currentTarget:document.querySelector('#payout-method-menu-'+id);
+  if(!menu)return;
+  const willOpen=!menu.classList.contains('is-open');
+  _closePayoutMethodMenus();
+  if(willOpen){
+    menu.classList.add('is-open');
+    if(trigger)trigger.setAttribute('aria-expanded','true');
+  }
+}
+document.addEventListener('click',function(event){
+  if(!event.target.closest('#mpm-methods-list .payout-method-card-actions'))_closePayoutMethodMenus();
+});
 function setDefaultPayoutMethod(id){
-  payoutMethods.forEach(function(m){m.isDefault=String(m.id)===String(id);});
+  const target=payoutMethods.find(function(m){return String(m.id)===String(id);});
+  if(!target||!_isVerifiedPayoutMethod(target)){alert('Only verified payout methods can be set as default.');return;}
+  payoutMethods.forEach(function(m){m.isDefault=String(m.id)===String(id);m.defaultRequested=false;});
   renderPayoutMethodsList();
   renderPayoutMethodsPage();
   _poRebuildMethodDropdown();
+}
+function resubmitPayoutMethod(id){
+  const method=payoutMethods.find(function(m){return String(m.id)===String(id);});
+  if(!method)return;
+  method.status='Pending Verification';
+  method.verificationStatus='Pending Verification';
+  method.verificationReason='';
+  renderPayoutMethodsList(id);
+  renderPayoutMethodsPage();
+  if(typeof showToast==='function')showToast('Payout method resubmitted for verification.','success',7000,'top');
 }
 function deletePayoutMethod(id){
   payoutMethods=payoutMethods.filter(function(m){return m.id!==id;});
@@ -11290,29 +12171,147 @@ function deletePayoutMethod(id){
   renderPayoutMethodsPage();
   _poRebuildMethodDropdown();
 }
+var _mpmProofFile=null;
+var _mpmProofUploading=false;
+var _mpmProofTimer=null;
+function syncMpmOutletDropdown(){
+  const native=document.getElementById('mpm-type');
+  const label=document.getElementById('mpm-type-trigger-label');
+  const trigger=document.getElementById('mpm-type-trigger');
+  const menu=document.getElementById('mpm-type-menu');
+  if(!native||!label||!menu)return;
+  const option=native.options[native.selectedIndex];
+  label.textContent=option?option.textContent:'Select payout outlet';
+  menu.querySelectorAll('button[data-value]').forEach(function(button){
+    const selected=button.dataset.value===native.value;
+    button.setAttribute('aria-selected',selected?'true':'false');
+  });
+  if(trigger)trigger.setAttribute('aria-expanded',menu.classList.contains('is-open')?'true':'false');
+}
+function toggleMpmOutletMenu(event){
+  if(event)event.stopPropagation();
+  const menu=document.getElementById('mpm-type-menu');
+  const trigger=document.getElementById('mpm-type-trigger');
+  if(!menu)return;
+  const open=!menu.classList.contains('is-open');
+  menu.classList.toggle('is-open',open);
+  if(trigger)trigger.setAttribute('aria-expanded',open?'true':'false');
+  syncMpmOutletDropdown();
+}
+function closeMpmOutletMenu(){
+  const menu=document.getElementById('mpm-type-menu');
+  const trigger=document.getElementById('mpm-type-trigger');
+  if(menu)menu.classList.remove('is-open');
+  if(trigger)trigger.setAttribute('aria-expanded','false');
+}
+function selectMpmOutlet(value){
+  const native=document.getElementById('mpm-type');
+  if(!native)return;
+  native.value=value||'';
+  onMpmOutletChange();
+  closeMpmOutletMenu();
+}
+document.addEventListener('click',function(event){
+  const root=document.getElementById('mpm-type-custom');
+  if(root&&!root.contains(event.target))closeMpmOutletMenu();
+});
+function onMpmOutletChange(){
+  const type=document.getElementById('mpm-type')?.value||'';
+  syncMpmOutletDropdown();
+  const isBank=type==='Bank Transfer';
+  const bankFields=document.getElementById('mpm-bank-fields');
+  const mobileFields=document.getElementById('mpm-mobile-fields');
+  const numberFields=document.getElementById('mpm-account-number-fields');
+  const bankInput=document.getElementById('mpm-bank-name');
+  const mobileInput=document.getElementById('mpm-mobile');
+  const numberInput=document.getElementById('mpm-number');
+  if(bankFields)bankFields.style.display=isBank?'flex':'none';
+  if(mobileFields)mobileFields.style.display=type&& !isBank?'flex':'none';
+  if(numberFields)numberFields.style.display=isBank?'flex':'none';
+  if(bankInput)bankInput.required=isBank;
+  if(mobileInput)mobileInput.required=!!type&&!isBank;
+  if(numberInput)numberInput.required=isBank;
+}
+function _setMpmProofError(message){
+  const error=document.getElementById('mpm-proof-error');
+  if(error){error.textContent=message||'';error.style.display=message?'block':'none';}
+}
+function _resetMpmProof(){
+  if(_mpmProofTimer){clearInterval(_mpmProofTimer);_mpmProofTimer=null;}
+  _mpmProofFile=null;_mpmProofUploading=false;
+  const input=document.getElementById('mpm-proof-input');if(input)input.value='';
+  const status=document.getElementById('mpm-proof-status');if(status)status.innerHTML='';
+  _setMpmProofError('');
+}
+function _renderMpmProofFile(){
+  const status=document.getElementById('mpm-proof-status');
+  if(!status||!_mpmProofFile)return;
+  const name=typeof esc==='function'?esc(_mpmProofFile.name):String(_mpmProofFile.name).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});
+  const size=(_mpmProofFile.size/1024/1024).toFixed(2)+' MB';
+  status.innerHTML='<div class="payout-attachment-row"><div class="payout-attachment-main"><div class="payout-attachment-icon"><i class="ti ti-file-check"></i></div><div style="min-width:0;"><div class="payout-attachment-title">'+name+'</div><div class="payout-attachment-meta">'+size+' · Ready for verification</div></div></div><div class="payout-attachment-actions"><button type="button" class="action-btn" aria-label="Remove proof of account ownership" onclick="removeMpmProof(event)"><i class="ti ti-x"></i></button></div></div>';
+}
+function handleMpmProofFiles(fileList){
+  const file=fileList&&fileList[0];
+  if(!file)return;
+  const allowed=/\.(jpe?g|png|pdf)$/i.test(file.name)&&(['image/jpeg','image/png','application/pdf',''].includes(file.type));
+  if(!allowed){_setMpmProofError('Upload a JPG, PNG, or PDF file.');return;}
+  if(file.size>5*1024*1024){_setMpmProofError('File size must be 5 MB or less.');return;}
+  if(_mpmProofTimer)clearInterval(_mpmProofTimer);
+  _setMpmProofError('');
+  _mpmProofFile=file;_mpmProofUploading=true;
+  const status=document.getElementById('mpm-proof-status');
+  let progress=0;
+  const name=typeof esc==='function'?esc(file.name):String(file.name);
+  const renderProgress=function(){if(status)status.innerHTML='<div class="payout-attachment-row"><div class="payout-attachment-main"><div class="payout-attachment-icon"><i class="ti ti-loader-2"></i></div><div style="min-width:0;"><div class="payout-attachment-title">'+name+'</div><div class="payout-attachment-meta">Uploading… '+progress+'%</div></div></div></div>';};
+  renderProgress();
+  _mpmProofTimer=setInterval(function(){
+    progress=Math.min(100,progress+25);renderProgress();
+    if(progress>=100){clearInterval(_mpmProofTimer);_mpmProofTimer=null;_mpmProofUploading=false;_renderMpmProofFile();}
+  },120);
+}
+function handleMpmProofDrop(event){
+  event.preventDefault();
+  const zone=event.currentTarget;if(zone)zone.classList.remove('is-dragging');
+  handleMpmProofFiles(event.dataTransfer&&event.dataTransfer.files);
+}
+function removeMpmProof(event){
+  if(event)event.stopPropagation();
+  _resetMpmProof();
+}
 function showAddPayoutMethod(){
   document.getElementById('mpm-list-view').style.display='none';
   document.getElementById('mpm-add-view').style.display='flex';
-  ['mpm-type','mpm-name','mpm-number'].forEach(function(id){
+  ['mpm-type','mpm-bank-name','mpm-name','mpm-mobile','mpm-number'].forEach(function(id){
     const el=document.getElementById(id);if(el)el.value='';
   });
   const defCb=document.getElementById('mpm-default');if(defCb)defCb.checked=false;
+  _resetMpmProof();
+  onMpmOutletChange();
 }
 function cancelAddPayoutMethod(){
   showPayoutMethodsList();
 }
 function savePayoutMethod(){
   const type=document.getElementById('mpm-type')?.value||'';
+  const bankName=document.getElementById('mpm-bank-name')?.value||'';
   const name=(document.getElementById('mpm-name')?.value||'').trim();
-  const number=(document.getElementById('mpm-number')?.value||'').trim();
-  if(!type||!name||!number){alert('Please fill in all fields.');return;}
-  const isDefault=document.getElementById('mpm-default')?.checked||false;
-  if(isDefault)payoutMethods.forEach(function(m){m.isDefault=false;});
-  payoutMethods.push({id:_mpmNextId++,type,name,number,isDefault});
+  const mobile=(document.getElementById('mpm-mobile')?.value||'').trim();
+  const accountNumber=(document.getElementById('mpm-number')?.value||'').trim();
+  const defaultRequested=!!document.getElementById('mpm-default')?.checked;
+  const number=type==='Bank Transfer'?accountNumber:mobile;
+  if(!type){alert('Select a payout outlet.');return;}
+  if(type==='Bank Transfer'&&!bankName){alert('Select a bank.');return;}
+  if(!name||!number){alert('Please complete the account information.');return;}
+  if(_mpmProofUploading){alert('Please wait for the proof upload to finish.');return;}
+  if(!_mpmProofFile){_setMpmProofError('Proof of account ownership is required before submitting.');return;}
+  const isFirstPayoutMethod=payoutMethods.length===0;
+  const verificationStatus=isFirstPayoutMethod?'Verified':'Pending Verification';
+  payoutMethods.push({id:_mpmNextId++,type,bankName,name,accountName:name,number,mobileNumber:mobile,proofFileName:_mpmProofFile.name,proofFileSize:_mpmProofFile.size,status:verificationStatus,verificationStatus:verificationStatus,isDefault:false,defaultRequested:defaultRequested});
   _ensureDefault();
   renderPayoutMethodsPage();
   _poRebuildMethodDropdown();
   showPayoutMethodsList();
+  if(typeof showToast==='function')showToast('Payout method submitted for verification.','success',7000,'top');
 }
 
 // ── FILTER PAYOUTS ────────────────────────────────────────────
@@ -11748,8 +12747,18 @@ const eventLedgerData={
     ]
   }
 };
+function _mostRecentEventLedgerName(){
+  const names=Object.keys(eventLedgerData);
+  if(!names.length)return null;
+  return names.sort(function(a,b){
+    const latest=function(name){
+      return (eventLedgerData[name].rows||[]).reduce(function(max,row){return String(row.dateKey||'')>max?String(row.dateKey||''):max;},'');
+    };
+    return latest(b).localeCompare(latest(a));
+  })[0]||null;
+}
 function openEventLedgerPage(eventName){
-  _currentEventLedgerName=(eventName&&eventLedgerData[eventName])?eventName:null;
+  _currentEventLedgerName=(eventName&&eventLedgerData[eventName])?eventName:_mostRecentEventLedgerName();
   try{
     if(_currentEventLedgerName)localStorage.setItem('planout_current_ledger_event',_currentEventLedgerName);
     else localStorage.removeItem('planout_current_ledger_event');
@@ -11813,9 +12822,11 @@ function _ledgerGeneratedRows(data){
 }
 function _ledgerDateBounds(mode){
   const today=new Date(2026,7,24);
-  if(mode==='this_month')return {from:new Date(2026,7,1),to:new Date(2026,7,31)};
-  if(mode==='last_month')return {from:new Date(2026,6,1),to:new Date(2026,6,31)};
+  if(mode==='today')return {from:new Date(today.getFullYear(),today.getMonth(),today.getDate()),to:today};
+  if(mode==='last_7')return {from:new Date(today.getFullYear(),today.getMonth(),today.getDate()-7),to:today};
   if(mode==='last_30')return {from:new Date(today.getFullYear(),today.getMonth(),today.getDate()-30),to:today};
+  if(mode==='this_month')return {from:new Date(2026,7,1),to:new Date(2026,7,31)};
+  if(mode==='this_year')return {from:new Date(today.getFullYear(),0,1),to:today};
   if(mode==='custom'&&(_ledgerCustomRange.from||_ledgerCustomRange.to)){
     return {
       from:_ledgerCustomRange.from?new Date(_ledgerCustomRange.from+'T00:00:00'):null,
@@ -11888,12 +12899,13 @@ function _ledgerPageList(current,total){
   return pages;
 }
 function renderEventLedgerPage(eventName){
-  const data=(eventName&&eventLedgerData[eventName])?eventLedgerData[eventName]:null;
+  const resolvedEvent=(eventName&&eventLedgerData[eventName])?eventName:_mostRecentEventLedgerName();
+  const data=resolvedEvent?eventLedgerData[resolvedEvent]:null;
   const el=document.getElementById('eventLedgerContent');
   if(!el)return;
-  _currentEventLedgerName=data?eventName:null;
+  _currentEventLedgerName=data?resolvedEvent:null;
   try{
-    if(data)localStorage.setItem('planout_current_ledger_event',eventName);
+    if(data)localStorage.setItem('planout_current_ledger_event',resolvedEvent);
     else localStorage.removeItem('planout_current_ledger_event');
   }catch(e){}
   const summary=data?_ledgerSummary(data):null;
@@ -11901,7 +12913,7 @@ function renderEventLedgerPage(eventName){
   const selectedDate=document.getElementById('ledgerDateFilter')?.value||'all';
   const selectedRows=document.getElementById('ledgerRowsPerPage')?.value||String(_ledgerRowsPerPage||10);
   const eventOptions='<option value="" '+(!data?'selected':'')+' disabled>Select event</option>'+Object.keys(eventLedgerData).map(function(name){
-    return '<option value="'+esc(name)+'" '+(data&&name===eventName?'selected':'')+'>'+esc(name)+'</option>';
+    return '<option value="'+esc(name)+'" '+(data&&name===resolvedEvent?'selected':'')+'>'+esc(name)+'</option>';
   }).join('');
   const summaryRow=function(label,value,opts){
     opts=opts||{};
@@ -11928,9 +12940,9 @@ function renderEventLedgerPage(eventName){
       +'<div style="font-size:13px;color:var(--color-text-secondary);margin-top:4px;">Registrations and payouts for this event.</div>'
       +'<div class="filters-bar" style="align-items:center;gap:12px;">'
         +'<div class="search-wrap" style="min-width:260px;"><i class="ti ti-search" aria-hidden="true"></i><input type="text" placeholder="Search by reference..." id="ledgerSearchInput" oninput="resetLedgerRows()"></div>'
-        +'<select class="filter-select" id="ledgerTypeFilter" aria-label="Type" onchange="resetLedgerRows()" style="min-width:150px;"><option value="all" '+(selectedType==='all'?'selected':'')+'>Type: All</option><option value="Registration" '+(selectedType==='Registration'?'selected':'')+'>Registration</option><option value="Payout" '+(selectedType==='Payout'?'selected':'')+'>Payout</option></select>'
+        +'<select class="filter-select" id="ledgerTypeFilter" aria-label="Type" onchange="resetLedgerRows()" style="min-width:160px;"><option value="all" '+(selectedType==='all'?'selected':'')+'>Type: All</option><option value="Registration" '+(selectedType==='Registration'?'selected':'')+'>Registration</option><option value="Payout" '+(selectedType==='Payout'?'selected':'')+'>Organizer Payout</option></select>'
         +'<div style="position:relative;">'
-          +'<select class="filter-select" id="ledgerDateFilter" aria-label="Date Range" onchange="changeLedgerDateFilter()" style="min-width:160px;"><option value="all" '+(selectedDate==='all'?'selected':'')+'>All time</option><option value="this_month" '+(selectedDate==='this_month'?'selected':'')+'>This month</option><option value="last_month" '+(selectedDate==='last_month'?'selected':'')+'>Last month</option><option value="last_30" '+(selectedDate==='last_30'?'selected':'')+'>Last 30 days</option><option value="custom" '+(selectedDate==='custom'?'selected':'')+'>Custom range</option></select>'
+          +'<select class="filter-select" id="ledgerDateFilter" aria-label="Date Range" onchange="changeLedgerDateFilter()" style="min-width:160px;"><option value="all" '+(selectedDate==='all'?'selected':'')+'>All time</option><option value="today" '+(selectedDate==='today'?'selected':'')+'>Today</option><option value="last_7" '+(selectedDate==='last_7'?'selected':'')+'>Last 7 days</option><option value="last_30" '+(selectedDate==='last_30'?'selected':'')+'>Last 30 days</option><option value="this_month" '+(selectedDate==='this_month'?'selected':'')+'>This month</option><option value="this_year" '+(selectedDate==='this_year'?'selected':'')+'>This year</option><option value="custom" '+(selectedDate==='custom'?'selected':'')+'>Custom range</option></select>'
           +'<div class="ledger-custom-range'+(selectedDate==='custom'?' open':'')+'" id="ledgerCustomRangePanel">'
             +'<div class="ledger-custom-grid">'
               +'<div><label for="ledgerCustomFrom">From</label><input id="ledgerCustomFrom" type="date" value="'+esc(_ledgerCustomRange.from||'')+'"></div>'
@@ -11988,7 +13000,7 @@ function renderLedgerRows(){
     return '<tr>'
       +'<td style="color:var(--color-text-secondary);">'+esc(r.date)+'</td>'
       +'<td>'+ref+'</td>'
-      +'<td><span class="badge ledger-badge '+(r.type==='Registration'?'badge-completed':r.type==='Payout'?'badge-pending':'badge-muted')+'">'+esc(r.type)+'</span></td>'
+      +'<td><span class="badge ledger-badge '+(r.type==='Registration'?'badge-completed':r.type==='Payout'?'badge-pending':'badge-muted')+'">'+(r.type==='Payout'?'Organizer Payout':esc(r.type))+'</span></td>'
       +'<td style="font-weight:400;color:var(--color-text-primary);">'+desc+'</td>'
       +'<td style="text-align:right;font-weight:400;color:var(--color-text-primary);">'+_ledgerAmount(r.amount)+'</td>'
     +'</tr>';
@@ -12568,17 +13580,20 @@ function ccBackToMethod(){
   document.getElementById('cc-page-method').style.display='block';
 }
 function resetOrganizerVerification(){
-  ovState = {organizerType:null, eventPurpose:null, permitsRequired:null};
+  ovState = {organizerType:'Individual', eventPurpose:'Personal/Hobby', permitsRequired:'yes'};
   ovPermitFiles = [];
-  ['ov-organizerType','ov-eventPurpose','ov-permitsRequired'].forEach(function(id){
-    var select=document.getElementById(id); if(select) select.value='';
-  });
+  var organizerSelect=document.getElementById('ov-organizerType');
+  if(organizerSelect) organizerSelect.value='Individual';
+  var purposeSelect=document.getElementById('ov-eventPurpose');
+  if(purposeSelect) purposeSelect.value='Personal/Hobby';
+  var permitsSelect=document.getElementById('ov-permitsRequired');
+  if(permitsSelect) permitsSelect.value='yes';
   var cb = document.getElementById('ov-declaration-checkbox');
   if(cb) cb.checked = true;
   var notSureCb = document.getElementById('ov-notsure-checkbox');
   if(notSureCb) notSureCb.checked = true;
   var yesSection = document.getElementById('ov-permits-yes-section');
-  if(yesSection) yesSection.style.display = 'none';
+  if(yesSection) yesSection.style.display = 'block';
   var unsureSection = document.getElementById('ov-permits-unsure-section');
   if(unsureSection) unsureSection.style.display = 'none';
   renderOvPermitFiles();
@@ -12864,6 +13879,7 @@ function duplicateEvent(id){
       categoryPath:[],
       additionalInfo:t.additionalInfo||t.info||'',
       imageUrl:t.imageUrl||'',
+      visibility:t.visibility==='Hidden'?'Hidden':'Public',
       active:t.active!==false,
       forms:JSON.parse(JSON.stringify(t.forms||[])),
       _editing:false
@@ -14253,7 +15269,7 @@ function generateEventSummary(title,place){
 let aiReviewPreviewDevice='desktop';
 
 function renderAIReviewTicketRows(tickets){
-  const list=tickets&&tickets.length?tickets:[];
+  const list=(tickets||[]).filter(function(ticket){return ticketVisibilityValue(ticket)==='Public';});
   if(!list.length)return`<div style="font-size:13px;color:#bbb;padding:12px 0;">No ticket types added yet.</div>`;
   return list.map(t=>{
     const finalPrice=parseFloat(t.finalPrice||t.price)||0;
@@ -14611,6 +15627,7 @@ function applyAIEventToManual(d){
     ptype:ticket.ptype||'individual',
     pmin:ticket.pmin||'1',
     pmax:ticket.pmax||'1',
+    visibility:ticket.visibility==='Hidden'?'Hidden':'Public',
     active:ticket.active!==false,
     forms:[...(ticket.forms||[])]
   }));
@@ -15574,6 +16591,16 @@ let simpleTicketType='Paid';
 let advancedTicketFormOpen=false;
 let ticketDisplayMode='';
 
+function isFreeTicketType(value){
+  return value==='Free'||value==='Sponsored'||value==='Complimentary';
+}
+function ticketTypeDisplayLabel(value){
+  return value==='Sponsored'?'Complimentary':value;
+}
+function ticketVisibilityValue(ticket){
+  return ticket&&ticket.visibility==='Hidden'?'Hidden':'Public';
+}
+
 /* ── TICKET TABLE ── */
 var _tixModalId=null;
 var _tixModalField=null;
@@ -15640,6 +16667,7 @@ function prepareAddTicketsTable(){
       categoryPath:[],
       additionalInfo:'',
       imageUrl:'',
+      visibility:'Public',
       active:true,
       forms:[],
       _editing:true
@@ -15668,7 +16696,7 @@ function addTicketRow(){
   _tixCreationMode=true;
   _hideTixStepper();
   var id='t'+Date.now();
-  savedTickets.push({id:id,name:'',ticketType:'Paid',price:'0',finalPrice:'0',discountAmount:'0',qty:'',reserved:0,limitPerUser:'',ptype:'individual',pmin:'1',pmax:'1',startDate:'',endDate:'',categoryPath:[],additionalInfo:'',imageUrl:'',active:true,forms:[],_editing:true});
+  savedTickets.push({id:id,name:'',ticketType:'Paid',price:'0',finalPrice:'0',discountAmount:'0',qty:'',reserved:0,limitPerUser:'',ptype:'individual',pmin:'1',pmax:'1',startDate:'',endDate:'',categoryPath:[],additionalInfo:'',imageUrl:'',visibility:'Public',active:true,forms:[],_editing:true});
   renderTicketTable();
   scheduleDraftSave();
   // Focus the name input for the new row
@@ -15737,7 +16765,7 @@ function duplicateTixRow(id){
 
 // Render a single completed ticket card
 function renderTixCard(t){
-  var isFree=t.ticketType==='Free'||t.ticketType==='Sponsored';
+  var isFree=isFreeTicketType(t.ticketType);
   var origPrice=parseFloat(t.price||0);
   var finalPrice=parseFloat(t.finalPrice||t.price||0);
   var hasDiscount=!isFree&&parseFloat(t.discount||0)>0&&finalPrice<origPrice;
@@ -15748,14 +16776,14 @@ function renderTixCard(t){
   } else {
     price='₱'+finalPrice.toFixed(2);
   }
-  var typeBadge=t.ticketType?('<span class="tix-type-badge '+(t.ticketType==='Paid'?'tix-type-paid':t.ticketType==='Sponsored'?'tix-type-comp':'tix-type-free')+'">'+esc(t.ticketType)+'</span>'):'';
+  var typeBadge=t.ticketType?('<span class="tix-type-badge '+(t.ticketType==='Paid'?'tix-type-paid':(t.ticketType==='Sponsored'||t.ticketType==='Complimentary')?'tix-type-comp':'tix-type-free')+'">'+esc(ticketTypeDisplayLabel(t.ticketType))+'</span>'):'';
   var thumb=t.imageUrl
     ?'<img src="'+t.imageUrl+'" style="width:100%;height:100%;object-fit:cover;display:block;">'
     :'<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="10" rx="2" stroke="#ccc" stroke-width="1.3"/><path d="M15 7v-.5a3 3 0 00-6 0V7M15 17v.5a3 3 0 01-6 0V17" stroke="#ccc" stroke-width="1.3" stroke-linecap="round"/><path d="M2 12h3M19 12h3" stroke="#ccc" stroke-width="1.3" stroke-linecap="round"/></svg>';
   var desc=t.desc?(t.desc.length>90?esc(t.desc.substring(0,90))+'…':esc(t.desc)):'';
   var qty=parseInt(t.qty)||0;
   var reserved=parseInt(t.reserved)||0;
-  var available=qty>0?(qty-reserved)+'/'+qty:'—';
+  var available=qty>0?String(Math.max(0,qty-reserved)):'—';
   var dates=t.startDate&&t.endDate?t.startDate.split(' ')[0]+'–'+t.endDate.split(' ')[0]:'No dates set';
   var formsSection='';
   var cardForms=t.forms&&t.forms.length?t.forms:[];
@@ -15804,7 +16832,7 @@ function renderTixCard(t){
 }
 
 function _formatTixPreviewPrice(t){
-  var isFree=t.ticketType==='Free'||t.ticketType==='Sponsored';
+  var isFree=isFreeTicketType(t.ticketType);
   var original=parseFloat(t.price||0)||0;
   var final=parseFloat(t.finalPrice||t.price||0)||0;
   var hasDiscount=!isFree&&original>0&&final<original;
@@ -15848,12 +16876,12 @@ function renderTixPreviewMarkup(t){
   var price=_formatTixPreviewPrice(t);
   var qty=parseInt(t.qty)||0;
   var reserved=parseInt(t.reserved)||0;
-  var available=qty>0?Math.max(0,qty-reserved)+'/'+qty:'Not set';
+  var available=qty>0?String(Math.max(0,qty-reserved)):'Not set';
   var forms=t.forms&&t.forms.length?t.forms:[];
   var thumb=t.imageUrl
     ?'<img src="'+t.imageUrl+'" alt="">'
     :'<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M15 7v-.5a3 3 0 00-6 0V7M15 17v.5a3 3 0 01-6 0V17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
-  var typeBadge=t.ticketType?'<span class="tix-type-badge '+(t.ticketType==='Paid'?'tix-type-paid':t.ticketType==='Sponsored'?'tix-type-comp':'tix-type-free')+'">'+esc(t.ticketType)+'</span>':'';
+  var typeBadge=t.ticketType?'<span class="tix-type-badge '+(t.ticketType==='Paid'?'tix-type-paid':(t.ticketType==='Sponsored'||t.ticketType==='Complimentary')?'tix-type-comp':'tix-type-free')+'">'+esc(ticketTypeDisplayLabel(t.ticketType))+'</span>':'';
   var statusBadge='<span style="font-size:11px;font-weight:700;color:'+(t.active!==false?'#1a5c4f':'#98a2b3')+';letter-spacing:.04em;background:'+(t.active!==false?'#eaf7f2':'#f4f4f4')+';padding:2px 8px;border-radius:20px;">'+(t.active!==false?'Active':'Inactive')+'</span>';
   var priceHtml=esc(price.main)+(price.original?'<span style="font-size:12px;color:#98a2b3;text-decoration:line-through;font-weight:500;margin-left:6px;">'+esc(price.original)+'</span>':'');
   var desc=t.desc?esc(t.desc):'<span class="tix-preview-muted">No description added.</span>';
@@ -15930,7 +16958,6 @@ var TIX_ADDABLE_COLS = [
   {key:'info',       label:'ADDITIONAL INFO',    field:'info',       display:'Additional Information'},
   {key:'perks',      label:'PERKS & BENEFITS',   field:'perks',      display:'Perks & Benefits'},
   {key:'discount',   label:'DISCOUNT',           field:'discount',   display:'Discount'},
-  {key:'visibility', label:'VISIBILITY',         field:'visibility', display:'Visibility'},
 ];
 
 function renderTixTableHeader(){
@@ -15945,6 +16972,7 @@ function renderTixTableHeader(){
   html+='<th style="width:70px;'+TC+'">IMAGE</th>';
   html+='<th style="width:200px;'+TH+'">DESCRIPTION</th>';
   html+='<th style="width:170px;'+TH+'">REGISTRATION TYPE</th>';
+  html+='<th style="width:130px;'+TH+'">VISIBILITY</th>';
   html+='<th style="width:110px;'+TH+'">AMOUNT</th>';
   html+='<th style="width:120px;'+TH+'">DISCOUNT</th>';
   html+='<th style="width:140px;'+TH+'">QUANTITY</th>';
@@ -16029,7 +17057,7 @@ function renderTicketTable(){
 
   body.innerHTML=drafts.map(function(t,i){
     var typeBadge=t.ticketType?esc(t.ticketType):'';
-    var amount=t.ticketType==='Free'||t.ticketType==='Sponsored'?'<span style="color:#667085;">Free</span>':parseFloat(t.finalPrice||t.price||0)>0?('₱'+Number(t.finalPrice||t.price).toLocaleString()):'';
+    var amount=isFreeTicketType(t.ticketType)?'<span style="color:#667085;">Free</span>':parseFloat(t.finalPrice||t.price||0)>0?('₱'+Number(t.finalPrice||t.price).toLocaleString()):'';
     var descPreview=t.desc?(t.desc.substring(0,50)+(t.desc.length>50?'…':'')):'' ;
     var capacity=t.qty?(t.qty+(t.reserved>0?' <span style="font-size:11px;color:#98a2b3;">('+t.reserved+' reserved)</span>':'')):'';
     // Participant count display
@@ -16065,7 +17093,7 @@ function renderTicketTable(){
     }
     // Amount cell — always shows original price
     var amountCell;
-    if(t.ticketType==='Free'||t.ticketType==='Sponsored'){
+    if(isFreeTicketType(t.ticketType)){
       amountCell='<td><input class="tix-inline-input" value="Free" disabled style="background:#f9fafb;color:#667085;"></td>';
     } else {
       var op=parseFloat(t.price||0);
@@ -16126,8 +17154,13 @@ function renderTicketTable(){
         '</button>'+
       '</div>'+
     '</td>';
-    var typeSelect='<select class="tix-inline-select" onchange="handleTixTypeChange(\''+t.id+'\',this.value)">'+
-      ['Paid','Free','Sponsored'].map(function(tp){return '<option value="'+tp+'" '+((t.ticketType||'Paid')===tp?'selected':'')+'>'+tp+'</option>';}).join('')+
+    var typeSelect='<select class="tix-inline-select" aria-label="Registration type for '+esc(t.name||'ticket')+'" onchange="handleTixTypeChange(\''+t.id+'\',this.value)">'+
+      ['Paid','Free','Complimentary'].map(function(tp){var selected=(tp==='Complimentary'?(t.ticketType==='Complimentary'||t.ticketType==='Sponsored'):(t.ticketType||'Paid')===tp);return '<option value="'+tp+'" '+(selected?'selected':'')+'>'+tp+'</option>';}).join('')+
+    '</select>';
+    var visibilityValue=ticketVisibilityValue(t);
+    var visibilitySelect='<select class="tix-inline-select" aria-label="Visibility for '+esc(t.name||'ticket')+'" onchange="handleTixVisibilityChange(\''+t.id+'\',this.value)">'+
+      '<option value="Public" '+(visibilityValue==='Public'?'selected':'')+'>Public</option>'+
+      '<option value="Hidden" '+(visibilityValue==='Hidden'?'selected':'')+'>Hidden</option>'+
     '</select>';
     var participantValue=t.ptype||'individual';
     var participantSelect='<select class="tix-inline-select" onchange="handleTixParticipantChange(\''+t.id+'\',this.value)">'+
@@ -16142,6 +17175,7 @@ function renderTicketTable(){
       '<td style="text-align:center;padding:8px 10px;">'+imgCellHtml()+'</td>'+
       '<td>'+modalCell(descPreview?esc(descPreview):'','Description','openTixModal(\''+t.id+'\',\'desc\')')+'</td>'+
       '<td>'+typeSelect+'</td>'+
+      '<td>'+visibilitySelect+'</td>'+
       amountCell+
       discountCell+
       '<td>'+(capacity?'<span class="tix-cell-input" onclick="openTixModal(\''+t.id+'\',\'capacity\')">'+capacity+'</span>':modalCell('','Quantity','openTixModal(\''+t.id+'\',\'capacity\')'))+'</td>'+
@@ -16230,12 +17264,21 @@ function handleTixTypeChange(id,value){
   var t=savedTickets.find(function(x){return x.id===id;});
   if(!t)return;
   t.ticketType=value||'Paid';
-  if(t.ticketType==='Free'||t.ticketType==='Sponsored'){
+  if(isFreeTicketType(t.ticketType)){
     t.price='0';
     t.finalPrice='0';
   } else {
     _applyTixDiscount(t);
   }
+  t._saved=false;
+  renderTicketTable();
+  scheduleDraftSave();
+}
+
+function handleTixVisibilityChange(id,value){
+  var t=savedTickets.find(function(x){return x.id===id;});
+  if(!t)return;
+  t.visibility=value==='Hidden'?'Hidden':'Public';
   t._saved=false;
   renderTicketTable();
   scheduleDraftSave();
@@ -16375,7 +17418,7 @@ function openTixModal(id,field){
     var types=[
       {v:'Paid',   desc:'For tickets that require payment.'},
       {v:'Free',   desc:'For tickets with no cost to the participant.'},
-      {v:'Sponsored', desc:'For tickets issued as special access or invited entry.'}
+      {v:'Complimentary', desc:'For tickets issued as special access or invited entry.'}
     ];
     body='<div style="display:flex;flex-direction:column;gap:8px;">'+
       types.map(function(tp){
@@ -16392,7 +17435,7 @@ function openTixModal(id,field){
       }).join('')+
       '</div><input type="hidden" id="tmf-type" value="'+(t.ticketType||'')+'">';
   } else if(field==='amount'){
-    var isFree=t.ticketType==='Free'||t.ticketType==='Sponsored';
+    var isFree=isFreeTicketType(t.ticketType);
     if(isFree){
       title='Amount';
       body='<div style="padding:16px;background:#f0faf8;border-radius:8px;font-size:13px;color:#1a5c4f;text-align:center;">'+esc(t.ticketType||'Free')+' tickets have no amount to set.</div>';
@@ -16818,7 +17861,7 @@ function saveTixModal(){
     var v=document.getElementById('tmf-type')?.value||'';
     if(v){
       t.ticketType=v;
-      if(v==='Free'||v==='Sponsored'){t.price='0';t.finalPrice='0';}
+      if(isFreeTicketType(v)){t.price='0';t.finalPrice='0';}
     }
   } else if(f==='amount'){
     var el=document.getElementById('tmf-price');
@@ -17062,7 +18105,9 @@ function getTicketFormData(){
   const ptype=document.querySelector('input[name="participant-type"]:checked')?.value||'individual';
   const pmin=document.getElementById('pcount-min')?.value||'1';
   const pmax=document.getElementById('pcount-max')?.value||'1';
-  return{id:editingTicketId||'t'+Date.now(),name,desc,price:String(ticketType==='Free'?0:price),discountAmount:String(ticketType==='Free'?0:discountAmount),finalPrice:String(ticketType==='Free'?0:finalPrice),ticketType,qty,limitPerUser,registrationLimit,perks,startDate,endDate,catSels,showRemaining,ptype,pmin,pmax,active:true,forms:[]};
+  const existing=editingTicketId?savedTickets.find(function(t){return t.id===editingTicketId;}):null;
+  const zeroPrice=isFreeTicketType(ticketType);
+  return{id:editingTicketId||'t'+Date.now(),name,desc,price:String(zeroPrice?0:price),discountAmount:String(zeroPrice?0:discountAmount),finalPrice:String(zeroPrice?0:finalPrice),ticketType,qty,limitPerUser,registrationLimit,perks,startDate,endDate,catSels,showRemaining,ptype,pmin,pmax,visibility:existing?.visibility||'Public',active:existing?existing.active!==false:true,forms:[]};
 }
 
 function saveTicket(){
@@ -17278,7 +18323,7 @@ function _renderLegacyTicketCards(){
         <div style="flex:1;min-width:0;padding-top:2px;">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
             <span style="font-size:17px;font-weight:600;color:#1a1a1a;">${esc(t.name)}</span>
-            ${t.ticketType?`<span class="tix-type-badge ${t.ticketType==='Paid'?'tix-type-paid':t.ticketType==='Sponsored'?'tix-type-comp':'tix-type-free'}">${esc(t.ticketType)}</span>`:''}
+            ${t.ticketType?`<span class="tix-type-badge ${t.ticketType==='Paid'?'tix-type-paid':(t.ticketType==='Sponsored'||t.ticketType==='Complimentary')?'tix-type-comp':'tix-type-free'}">${esc(ticketTypeDisplayLabel(t.ticketType))}</span>`:''}
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">${catTags}</div>
         </div>
@@ -17307,7 +18352,7 @@ function _renderLegacyTicketCards(){
         <!-- Amount -->
         <div style="padding:14px 16px;border-right:0.5px solid #f0f0f0;">
           <div style="font-size:10px;font-weight:700;color:#888;letter-spacing:.06em;margin-bottom:6px;">AMOUNT</div>
-          <div style="font-size:18px;font-weight:700;color:#1a1a1a;">${(t.ticketType==='Free'||t.ticketType==='Sponsored')?'Free':'₱'+esc(t.finalPrice||t.price)}</div>
+          <div style="font-size:18px;font-weight:700;color:#1a1a1a;">${isFreeTicketType(t.ticketType)?'Free':'₱'+esc(t.finalPrice||t.price)}</div>
         </div>
 
         <!-- Capacity -->
@@ -20098,7 +21143,7 @@ function openDatePicker(inputId,pickerId){
   renderPicker(inputId,pickerId);picker.style.display='block';
   // For pickers inside overflow-clipped containers (e.g. order modal, ticket modal), use fixed
   // positioning anchored to the input's live viewport rect so the popup is never clipped.
-  if(pickerId==='manual-expiry-picker'||pickerId==='tmf-start-picker'||pickerId==='tmf-end-picker'){
+  if(pickerId==='manual-expiry-picker'||pickerId==='tmf-start-picker'||pickerId==='tmf-end-picker'||pickerId==='convert-expiry-picker'){
     const inputEl=document.getElementById(inputId);
     if(inputEl){
       const rect=inputEl.getBoundingClientRect();
@@ -20124,6 +21169,11 @@ function renderPicker(inputId,pickerId){
   if(pickerId==='tix-end-picker'){const v=document.getElementById('event-sales-end')?.value;if(v){const p=parsePickerDate(v);if(p)maxDate=p;}}
   let minDate=null;
   if(pickerId==='tix-end-picker'){const v=document.getElementById('tix-start-date')?.value;if(v){const p=parsePickerDate(v);if(p)minDate=p;}}
+  if(pickerId==='convert-expiry-picker'){
+    const limits=_getConversionExpiryLimits(_convertTargetCode);
+    minDate=new Date(limits.now.getFullYear(),limits.now.getMonth(),limits.now.getDate());
+    if(limits.salesEnd)maxDate=new Date(limits.salesEnd.getFullYear(),limits.salesEnd.getMonth(),limits.salesEnd.getDate());
+  }
   let cells='';
   for(let i=firstDay-1;i>=0;i--)cells+=`<div class="dp-day other-month">${daysInPrev-i}</div>`;
   for(let d=1;d<=daysInMonth;d++){
@@ -20138,13 +21188,17 @@ function renderPicker(inputId,pickerId){
 
   // Hours 1-12 scroll (show non-selected only)
   const allHours=[1,2,3,4,5,6,7,8,9,10,11,12];
-  const hoursHtml=allHours.filter(h=>h!==s.hour).map(h=>
-    `<div class="dp-scroll-item" onclick="dpSetHour('${inputId}','${pickerId}',${h})">${String(h).padStart(2,'0')}</div>`).join('');
+  const hoursHtml=allHours.filter(h=>h!==s.hour).map(h=>{
+    const disabled=pickerId==='convert-expiry-picker'&&_conversionPickerTimeDisabled(h,s.minute,s.ampm);
+    return `<div class="dp-scroll-item${disabled?' disabled':''}"${disabled?'':' onclick="dpSetHour(\''+inputId+'\',\''+pickerId+'\','+h+')"'}>${String(h).padStart(2,'0')}</div>`;
+  }).join('');
 
   // Minutes 0-55 in steps of 5 scroll (show non-selected only)
   const allMins=[0,5,10,15,20,25,30,35,40,45,50,55];
-  const minsHtml=allMins.filter(m=>m!==s.minute).map(m=>
-    `<div class="dp-scroll-item" onclick="dpSetMinute('${inputId}','${pickerId}',${m})">${String(m).padStart(2,'0')}</div>`).join('');
+  const minsHtml=allMins.filter(m=>m!==s.minute).map(m=>{
+    const disabled=pickerId==='convert-expiry-picker'&&_conversionPickerTimeDisabled(s.hour,m,s.ampm);
+    return `<div class="dp-scroll-item${disabled?' disabled':''}"${disabled?'':' onclick="dpSetMinute(\''+inputId+'\',\''+pickerId+'\','+m+')"'}>${String(m).padStart(2,'0')}</div>`;
+  }).join('');
 
   picker.innerHTML=`
     <div class="dp-inner">
@@ -20172,8 +21226,8 @@ function renderPicker(inputId,pickerId){
           <div class="dp-scroll-col" id="dp-hr-scroll-${pickerId}">${hoursHtml}</div>
           ${(pickerId==='pop-sched-picker'||pickerId==='pop-sched-picker-inline'||pickerId==='pop-sched-picker-abs')?'':`<div class="dp-scroll-col" id="dp-mn-scroll-${pickerId}">${minsHtml}</div>`}
           <div class="dp-ampm-col">
-            <button class="dp-ampm-btn${s.ampm==='AM'?'':' active'}" onclick="dpSetAmpm('${inputId}','${pickerId}','PM')">PM</button>
-            <button class="dp-ampm-btn${s.ampm==='AM'?' active':''}" onclick="dpSetAmpm('${inputId}','${pickerId}','AM')">AM</button>
+          <button class="dp-ampm-btn${s.ampm==='AM'?'':' active'}${pickerId==='convert-expiry-picker'&&_conversionPickerAmpmDisabled('PM')?' disabled':''}"${pickerId==='convert-expiry-picker'&&_conversionPickerAmpmDisabled('PM')?'':' onclick="dpSetAmpm(\''+inputId+'\',\''+pickerId+'\',\'PM\')"'}>PM</button>
+            <button class="dp-ampm-btn${s.ampm==='AM'?' active':''}${pickerId==='convert-expiry-picker'&&_conversionPickerAmpmDisabled('AM')?' disabled':''}"${pickerId==='convert-expiry-picker'&&_conversionPickerAmpmDisabled('AM')?'':' onclick="dpSetAmpm(\''+inputId+'\',\''+pickerId+'\',\'AM\')"'}>AM</button>
           </div>
         </div>
       </div>
@@ -20206,6 +21260,15 @@ function dpApply(inputId,pickerId){
     const chosen=new Date(yr,s.selectedDate.getMonth(),s.selectedDate.getDate(),s.hour%12+(s.ampm==='PM'?12:0),s.minute);
     inputEl.value=formatReadableDateTime(chosen);
     inputEl.dispatchEvent(new Event('change',{bubbles:true}));
+    if(inputId==='cvReservationExpiry'){
+      const limits=_getConversionExpiryLimits(_convertTargetCode);
+      const error=_conversionExpiryValidation(chosen,limits.salesEnd);
+      _cvExpiryState={target:document.getElementById('cvNewType')?.value||'',date:chosen,salesEnd:limits.salesEnd,error,custom:true};
+      const errEl=document.getElementById('cvReservationExpiryErr');
+      if(errEl){errEl.textContent=error;errEl.classList.toggle('show',!!error);}
+      if(!error)_cvSavedState.deadline=_conversionDeadlineResult(chosen,limits.salesEnd);
+      syncConvertFooterCta(_convertTargetCode);
+    }
   }
   if(inputId==='tix-end-date'){
     const hint=document.getElementById('tix-end-date-hint');
@@ -21924,6 +22987,7 @@ initSupportWidgetDrag();
     label.textContent=opt?opt.text:'';
   }
   function wrapSelect(sel){
+    if(sel.classList.contains('payout-custom-native')||sel.closest('.payout-custom-select')) return;
     if(sel.closest('#orderModal,.void-side-sheet')) return;
     if(sel.closest('.select-copy-wrap')){ refreshSelectLabel(sel); return; }
     if(!sel.parentNode)return; // element was detached by a later DOM update before this mutation was processed
@@ -22255,5 +23319,337 @@ initSupportWidgetDrag();
 })();
 </script>
 
+<script>
+// ── Organizer reservation cart builder ────────────────────────────────────
+// Reservation mode is intentionally isolated from the existing manual-order
+// form so ordinary Create Order behavior remains unchanged.
+let _reservationBuilderState={eventId:'',lines:{},promoCode:'',error:'',expiryRaw:''};
+
+function reservationBuilderEvent(){
+  return findEventByTitleOrId(_reservationBuilderState.eventId)||events[0]||null;
+}
+function reservationBuilderTypes(){
+  const ev=reservationBuilderEvent();
+  return ev?ensureEventTicketTypes(ev):[];
+}
+function reservationBuilderExpiryLimit(ev){
+  const now=new Date();
+  let minutes=Number(ev?.reservationWindowMinutes||ev?.ticketHoldingMinutes||ev?.holdingTimeMinutes||4320);
+  if(!isFinite(minutes)||minutes<=0)minutes=4320;
+  let max=new Date(now.getTime()+minutes*60000);
+  const raw=String(ev?.salesEnd||ev?.salesEndDate||ev?.salesEndOn||'').replace('•',',');
+  const salesEnd=new Date(raw);
+  if(!isNaN(salesEnd.getTime())&&salesEnd>now&&salesEnd<max)max=salesEnd;
+  return max;
+}
+function reservationBuilderSeedExpiry(ev){
+  const now=new Date();
+  let target=new Date(now.getTime()+3*24*60*60000);
+  const max=reservationBuilderExpiryLimit(ev);
+  if(target>=max)target=new Date(max.getTime()-15*60000);
+  if(target<=now)target=new Date(now.getTime()+60*60000);
+  return target;
+}
+function reservationBuilderHoldMatches(hold,typeName,ev){
+  const association=hold?.eventId||hold?.event_id||hold?.eventTitle||hold?.event;
+  if(association&&association!==ev?.id&&association!==ev?.title)return false;
+  const codes=hold?.codes||[];
+  if(!codes.length)return true;
+  return codes.some(function(code){
+    const applies=String(code.applies||hold.applies||'All available tickets');
+    if(applies!=='Selected tickets only')return true;
+    return String(code.selectedTickets||'').split(/[,|]/).map(function(v){return v.trim().toLowerCase();}).includes(String(typeName).toLowerCase());
+  });
+}
+function reservationBuilderHoldCapacity(hold,typeName,ev){
+  if(!reservationBuilderHoldMatches(hold,typeName,ev))return 0;
+  const codes=(hold.codes||[]).filter(function(code){
+    const applies=String(code.applies||hold.applies||'All available tickets');
+    return applies!=='Selected tickets only'||String(code.selectedTickets||'').split(/[,|]/).map(function(v){return v.trim().toLowerCase();}).includes(String(typeName).toLowerCase());
+  });
+  let capacity=Number(hold.quantity||0);
+  if(codes.length){
+    const codeCap=codes.reduce(function(sum,code){
+      return sum+(code.maxType==='Unlimited'?Number(hold.quantity||0):Number(code.maxQty||0));
+    },0);
+    if(codeCap>0)capacity=Math.min(capacity||codeCap,codeCap);
+  }
+  return Math.max(0,capacity-Number(hold._reservedQty||0));
+}
+function reservationBuilderHolds(typeName){
+  const ev=reservationBuilderEvent();
+  return (Array.isArray(savedHolds)?savedHolds:[]).map(function(hold){
+    return {hold,available:reservationBuilderHoldCapacity(hold,typeName,ev)};
+  }).filter(function(item){return item.available>0;});
+}
+function reservationBuilderPublicAvailability(type){
+  return type?.slots==null?Infinity:Math.max(0,Number(type.slots||0));
+}
+function reservationBuilderLine(typeName){
+  if(!_reservationBuilderState.lines[typeName])_reservationBuilderState.lines[typeName]={qty:0,useHold:false,holdId:''};
+  return _reservationBuilderState.lines[typeName];
+}
+function reservationBuilderSelectedItems(){
+  return reservationBuilderTypes().map(function(type){
+    const line=_reservationBuilderState.lines[type.name];
+    return line&&Number(line.qty)>0?{type,line}:null;
+  }).filter(Boolean);
+}
+function reservationBuilderDiscount(subtotal){
+  const code=String(_reservationBuilderState.promoCode||'').toUpperCase();
+  if(!code)return 0;
+  const access=(Array.isArray(window.accessCodes)?window.accessCodes:[]).find(function(item){return String(item.code||'').toUpperCase()===code&&!item.archived;});
+  if(!access)return 0;
+  const value=Number(access.discountValue||0);
+  return access.discountType==='Percentage'?Math.min(subtotal,Math.round(subtotal*(value/100)*100)/100):Math.min(subtotal,value);
+}
+function reservationBuilderSummary(){
+  const subtotal=reservationBuilderSelectedItems().reduce(function(sum,item){return sum+Number(item.type.price||0)*Number(item.line.qty||0);},0);
+  const platformFee=Math.round(subtotal*MANUAL_PLATFORM_FEE_RATE*100)/100;
+  const processingFee=Math.round(subtotal*MANUAL_PROCESSING_FEE_RATE*100)/100;
+  const discount=reservationBuilderDiscount(subtotal);
+  return {subtotal,platformFee,processingFee,discount,total:Math.max(0,subtotal+platformFee+processingFee-discount),qty:reservationBuilderSelectedItems().reduce(function(sum,item){return sum+Number(item.line.qty||0);},0)};
+}
+function reservationBuilderExpiryError(){
+  const raw=document.getElementById('reservationExpiry')?.value||_reservationBuilderState.expiryRaw;
+  const date=parsePickerDate(raw);
+  if(!date||date<=new Date())return 'Choose an expiry date and time later than now.';
+  const limit=reservationBuilderExpiryLimit(reservationBuilderEvent());
+  if(date>limit)return 'Expiry must be within the event reservation period.';
+  return '';
+}
+function reservationBuilderRender(){
+  const types=reservationBuilderTypes();
+  const ticketList=document.getElementById('reservationTicketList');
+  const summary=document.getElementById('reservationOrderSummary');
+  const error=document.getElementById('reservationBuilderError');
+  if(!ticketList||!summary)return;
+  ticketList.innerHTML=types.map(function(type){
+    const line=reservationBuilderLine(type.name);
+    const holds=reservationBuilderHolds(type.name);
+    const holdQuantity=holds.reduce(function(sum,item){return sum+Number(item.available||0);},0);
+    const selectedHold=holds.find(function(item){return item.hold.id===line.holdId;});
+    const available=line.useHold?(selectedHold?.available||0):reservationBuilderPublicAvailability(type);
+    const maxLabel=available===Infinity?'Available':'Available: '+available;
+    const holdOptions=holds.map(function(item){
+      return '<option value="'+esc(item.hold.id)+'" '+(line.holdId===item.hold.id?'selected':'')+'>'+esc(item.hold.name||'Hold')+' · '+item.available+' available</option>';
+    }).join('');
+    return '<div class="reservation-ticket-option">'
+      +'<div class="reservation-ticket-main"><div><div class="reservation-ticket-name">'+esc(type.name)+'</div><div class="reservation-ticket-price">'+_fmtPesoDisplay(type.price)+'</div><div class="reservation-ticket-available">'+maxLabel+'</div><div class="reservation-ticket-holds'+(holdQuantity?' has-quantity':'')+'">'+(holdQuantity?'Holds: '+holdQuantity+' available':'No hold quantity')+'</div></div>'
+      +'<div class="reservation-stepper"><button type="button" aria-label="Decrease '+esc(type.name)+' quantity" onclick="reservationBuilderSetQty(\''+jsArg(type.name)+'\',-1)" '+(line.qty<=0?'disabled':'')+'>−</button><span class="reservation-stepper-value">'+Number(line.qty||0)+'</span><button type="button" aria-label="Increase '+esc(type.name)+' quantity" onclick="reservationBuilderSetQty(\''+jsArg(type.name)+'\',1)" '+(available!==Infinity&&line.qty>=available?'disabled':'')+'>+</button></div></div>'
+      +'<label class="reservation-hold-toggle"><input type="checkbox" '+(line.useHold?'checked':'')+' '+(!holds.length?'disabled':'')+' onchange="reservationBuilderToggleHold(\''+jsArg(type.name)+'\',this.checked)"> Use tickets from holds</label>'
+      +(line.useHold&&holds.length?'<select class="reservation-hold-select" aria-label="Select hold for '+esc(type.name)+'" onchange="reservationBuilderSetHold(\''+jsArg(type.name)+'\',this.value)"><option value="">Select an available hold</option>'+holdOptions+'</select>':'')
+      +'</div>';
+  }).join('');
+  const totals=reservationBuilderSummary();
+  const discountText=totals.discount?'−'+_fmtPesoDisplay(totals.discount):'—';
+  summary.innerHTML='<div class="pay-summary-row"><span class="pay-lbl">Subtotal</span><span class="pay-val">'+_fmtPesoDisplay(totals.subtotal)+'</span></div>'
+    +'<div class="pay-summary-row"><span class="pay-lbl">Platform Fee</span><span class="pay-val">'+_fmtPesoDisplay(totals.platformFee)+'</span></div>'
+    +'<div class="pay-summary-row"><span class="pay-lbl">Processing Fee</span><span class="pay-val">'+_fmtPesoDisplay(totals.processingFee)+'</span></div>'
+    +'<div class="pay-summary-row"><span class="pay-lbl">Discount</span><span class="pay-val">'+discountText+'</span></div>'
+    +'<div class="pay-summary-divider"></div><div class="pay-summary-total"><span class="pay-total-lbl">Total</span><span class="pay-total-val">'+_fmtPesoDisplay(totals.total)+'</span></div>';
+  const promoApplied=document.getElementById('reservationPromoApplied');
+  const promoInput=document.getElementById('reservationPromoInput');
+  const promoRow=document.getElementById('reservationPromoRow');
+  if(promoApplied)promoApplied.style.display=_reservationBuilderState.promoCode?'flex':'none';
+  if(promoInput&&_reservationBuilderState.promoCode)promoInput.value=_reservationBuilderState.promoCode;
+  if(promoRow)promoRow.style.display=_reservationBuilderState.promoCode?'none':'flex';
+  const expiryError=reservationBuilderExpiryError();
+  const finalError=_reservationBuilderState.error||expiryError;
+  if(error){error.textContent=finalError;error.style.display=finalError?'block':'none';}
+  const button=document.getElementById('reservationGenerateBtn');
+  if(button){button.disabled=!(totals.qty>0&&!expiryError);button.style.opacity=button.disabled?'.55':'';button.style.cursor=button.disabled?'not-allowed':'';}
+}
+function reservationBuilderSetQty(typeName,delta){
+  const type=reservationBuilderTypes().find(function(item){return item.name===typeName;});
+  if(!type)return;
+  const line=reservationBuilderLine(typeName);
+  const holds=reservationBuilderHolds(typeName);
+  const selectedHold=holds.find(function(item){return item.hold.id===line.holdId;});
+  const available=line.useHold?(selectedHold?.available||0):reservationBuilderPublicAvailability(type);
+  line.qty=Math.max(0,Math.min(available===Infinity?999:available,Number(line.qty||0)+delta));
+  _reservationBuilderState.error='';
+  reservationBuilderRender();
+}
+function reservationBuilderRemove(typeName){
+  const line=reservationBuilderLine(typeName);
+  line.qty=0;
+  reservationBuilderRender();
+}
+function reservationBuilderToggleHold(typeName,checked){
+  const line=reservationBuilderLine(typeName);
+  const holds=reservationBuilderHolds(typeName);
+  line.useHold=!!checked;
+  if(checked&&!holds.length){line.useHold=false;reservationBuilderRender();return;}
+  if(checked&&holds.length&&!line.holdId)line.holdId=holds[0].hold.id;
+  if(!checked)line.holdId='';
+  const type=reservationBuilderTypes().find(function(item){return item.name===typeName;});
+  const available=line.useHold?(holds.find(function(item){return item.hold.id===line.holdId;})?.available||0):reservationBuilderPublicAvailability(type);
+  if(line.qty>available)line.qty=available;
+  reservationBuilderRender();
+}
+function reservationBuilderSetHold(typeName,holdId){
+  const line=reservationBuilderLine(typeName);
+  line.holdId=holdId;
+  const hold=reservationBuilderHolds(typeName).find(function(item){return item.hold.id===holdId;});
+  if(hold&&line.qty>hold.available)line.qty=hold.available;
+  _reservationBuilderState.error='';
+  reservationBuilderRender();
+}
+function reservationBuilderApplyPromo(){
+  const code=(document.getElementById('reservationPromoInput')?.value||'').trim().toUpperCase();
+  const access=(Array.isArray(window.accessCodes)?window.accessCodes:[]).find(function(item){return String(item.code||'').toUpperCase()===code&&!item.archived;});
+  if(!code||!access){_reservationBuilderState.error='Enter a valid voucher or promo code.';reservationBuilderRender();return;}
+  _reservationBuilderState.promoCode=code;
+  _reservationBuilderState.error='';
+  reservationBuilderRender();
+}
+function reservationBuilderRemovePromo(){
+  _reservationBuilderState.promoCode='';
+  _reservationBuilderState.error='';
+  reservationBuilderRender();
+}
+function reservationBuilderChangeEvent(){
+  _reservationBuilderState.eventId=document.getElementById('reservationEvent')?.value||'';
+  _reservationBuilderState.lines={};
+  _reservationBuilderState.error='';
+  const ev=reservationBuilderEvent();
+  const target=reservationBuilderSeedExpiry(ev);
+  dpState['reservation-expiry-picker']={year:target.getFullYear(),month:target.getMonth(),selectedDate:new Date(target.getFullYear(),target.getMonth(),target.getDate()),hour:target.getHours()%12||12,minute:target.getMinutes(),ampm:target.getHours()>=12?'PM':'AM'};
+  dpApply('reservationExpiry','reservation-expiry-picker');
+  reservationBuilderRender();
+}
+function reservationBuilderOpenDatePicker(){
+  openDatePicker('reservationExpiry','reservation-expiry-picker');
+}
+function reservationBuilderCreateMarkup(prefillEventId,prefillTicketType){
+  const eventOptions=events.map(function(ev){return '<option value="'+esc(ev.id)+'" '+(ev.id===prefillEventId?'selected':'')+'>'+esc(ev.title)+'</option>';}).join('');
+  return '<div class="reservation-builder-scroll"><div class="field-error" id="reservationBuilderError"></div>'
+    +'<div class="reservation-builder-section"><div class="reservation-builder-section-title">Select Event</div><select id="reservationEvent" class="filter-select" style="width:100%">'+eventOptions+'</select></div>'
+    +'<div class="reservation-builder-section"><div class="reservation-builder-section-title">Select Tickets</div><div class="reservation-builder-section-subtitle">Choose one or more ticket types. Public inventory is selected by default.</div><div class="reservation-builder-card" id="reservationTicketList"></div></div>'
+    +'<div class="reservation-builder-section"><div class="reservation-builder-section-title">Reservation Expiry</div><div style="position:relative"><input class="field-input" id="reservationExpiry" placeholder="Choose date and time" readonly style="padding-right:36px;cursor:pointer;width:100%;box-sizing:border-box;" onclick="reservationBuilderOpenDatePicker()"><button type="button" aria-label="Open reservation expiry picker" onclick="reservationBuilderOpenDatePicker()" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:none;cursor:pointer;color:#888;padding:2px"><i class="ti ti-calendar"></i></button><div class="date-picker-popup" id="reservation-expiry-picker" style="display:none"></div></div><div class="field-help">Tickets will be released if checkout is not completed before the reservation expires.</div></div>'
+    +'<div class="reservation-builder-section"><div class="reservation-builder-section-title">Order Summary</div><div class="reservation-builder-summary" id="reservationOrderSummary"></div><div id="reservationPromoApplied" class="voucher-applied-pill" style="display:none;margin-top:10px"><i class="ti ti-discount-check"></i><span>'+esc(_reservationBuilderState.promoCode)+'</span><button class="remove-voucher-btn" onclick="reservationBuilderRemovePromo()" title="Remove promo code">×</button></div><div class="voucher-row" id="reservationPromoRow" style="margin-top:10px"><input type="text" id="reservationPromoInput" placeholder="Voucher or promo code" autocomplete="off"><button class="voucher-apply-btn" onclick="reservationBuilderApplyPromo()">Apply</button></div></div></div>'
+    +'<div class="reservation-builder-footer"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="reservationGenerateBtn" onclick="generateManualPaymentLink()" disabled style="opacity:.55;cursor:not-allowed"><i class="ti ti-link" style="font-size:13px"></i> Generate Checkout Link</button></div>';
+}
+function openCreateReservation(prefillEventId='',prefillTicketType=''){
+  if(!userCanCreateManualOrders()){alert('Only organizer or admin users can create reservations.');return;}
+  closeExportMenu();
+  _manualOrderMode='reservation';
+  _manualOrderRef=null;
+  _manualPayLink='';
+  _manualVoucherDiscount=0;
+  _manualVoucherCode='';
+  _reservationBuilderState={eventId:prefillEventId||events[0]?.id||'',lines:{},promoCode:'',error:'',expiryRaw:''};
+  const modal=document.getElementById('orderModal');
+  const panel=modal?.querySelector('.modal');
+  if(!modal||!panel)return;
+  navigate('reservations');
+  modal.classList.add('reservation-builder-overlay');
+  panel.classList.add('reservation-builder-panel');
+  document.getElementById('modalTitle').textContent='Create Reservation';
+  document.getElementById('modalBody').innerHTML=reservationBuilderCreateMarkup(_reservationBuilderState.eventId,prefillTicketType);
+  modal.style.display='flex';
+  document.getElementById('reservationEvent').addEventListener('change',reservationBuilderChangeEvent);
+  document.getElementById('reservationExpiry').addEventListener('change',function(){_reservationBuilderState.expiryRaw=this.value;_reservationBuilderState.error='';reservationBuilderRender();});
+  const ev=reservationBuilderEvent();
+  const target=reservationBuilderSeedExpiry(ev);
+  dpState['reservation-expiry-picker']={year:target.getFullYear(),month:target.getMonth(),selectedDate:new Date(target.getFullYear(),target.getMonth(),target.getDate()),hour:target.getHours()%12||12,minute:target.getMinutes(),ampm:target.getHours()>=12?'PM':'AM'};
+  dpApply('reservationExpiry','reservation-expiry-picker');
+  reservationBuilderRender();
+  if(prefillTicketType)reservationBuilderSetQty(prefillTicketType,1);
+}
+function reservationBuilderReleaseInventory(r){
+  if(!r||r.inventoryReleased)return;
+  const ev=findEventByTitleOrId(r.event_id||r.event);
+  (r.inventoryReservations||[]).forEach(function(entry){
+    if(entry.source==='public'){
+      const type=ev&&ensureEventTicketTypes(ev).find(function(item){return item.name===entry.ticketType;});
+      if(type&&type.slots!=null)type.slots=Number(type.slots||0)+Number(entry.qty||0);
+    }else{
+      const hold=(Array.isArray(savedHolds)?savedHolds:[]).find(function(item){return item.id===entry.holdId;});
+      if(hold)hold._reservedQty=Math.max(0,Number(hold._reservedQty||0)-Number(entry.qty||0));
+    }
+  });
+  tickets.filter(function(ticket){return ticket.reservationRef===r.ref;}).forEach(function(ticket){ticket.status=r.status==='Cancelled'?'Cancelled':'Expired';});
+  r.inventoryReleased=true;
+}
+function reservationBuilderSyncLifecycle(){
+  reservations.forEach(function(r){
+    if((r.status==='Reserved'||r.status==='Checkout Sent')&&r.paymentStatus!=='Paid'&&r.expiryDate){
+      const expiry=parsePickerDate(r.expiryDate);
+      if(expiry&&expiry<=new Date()){
+        r.status='Expired';r.paymentStatus='Expired';r.checkoutStatus='Expired';
+        reservationBuilderReleaseInventory(r);
+      }
+    }
+  });
+}
+function generateManualReservation(){
+  if(!userCanCreateManualOrders()){showManualError('Only organizer or admin users can create reservations.');return;}
+  reservationBuilderSyncLifecycle();
+  const ev=reservationBuilderEvent();
+  const selected=reservationBuilderSelectedItems();
+  const expiryRaw=document.getElementById('reservationExpiry')?.value||'';
+  const expiryDate=parsePickerDate(expiryRaw);
+  const totals=reservationBuilderSummary();
+  const expiryError=reservationBuilderExpiryError();
+  if(!ev||!selected.length){_reservationBuilderState.error='Add at least one ticket to the cart.';reservationBuilderRender();return;}
+  if(expiryError){_reservationBuilderState.error=expiryError;reservationBuilderRender();return;}
+  for(const item of selected){
+    const available=item.line.useHold?(reservationBuilderHolds(item.type.name).find(function(h){return h.hold.id===item.line.holdId;})?.available||0):reservationBuilderPublicAvailability(item.type);
+    if(Number(item.line.qty)>available){_reservationBuilderState.error='One or more ticket quantities exceed available inventory.';reservationBuilderRender();return;}
+    if(item.line.useHold&&!item.line.holdId){_reservationBuilderState.error='Select an available hold for each hold-based ticket.';reservationBuilderRender();return;}
+  }
+  const ref=makeId('RSV');
+  const created=new Date().toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit'}).replace(',','');
+  const inventoryReservations=[];
+  const items=[];
+  selected.forEach(function(item){
+    const source=item.line.useHold?'hold':'public';
+    const hold=source==='hold'?(Array.isArray(savedHolds)?savedHolds:[]).find(function(h){return h.id===item.line.holdId;}):null;
+    if(source==='public'&&item.type.slots!=null)item.type.slots=Math.max(0,Number(item.type.slots||0)-Number(item.line.qty||0));
+    if(hold)hold._reservedQty=Number(hold._reservedQty||0)+Number(item.line.qty||0);
+    inventoryReservations.push({source,holdId:hold?.id||'',holdName:hold?.name||'',ticketType:item.type.name,qty:Number(item.line.qty||0)});
+    items.push({name:item.type.name,cat:item.type.name,qty:Number(item.line.qty||0),price:Number(item.type.price||0),total:Number(item.type.price||0)*Number(item.line.qty||0),inventorySource:source,holdId:hold?.id||'',holdName:hold?.name||''});
+    for(let i=0;i<Number(item.line.qty||0);i++)tickets.unshift({code:makeId('TK'),event:ev.title,eventId:ev.id,type:item.type.name,holder:'Guest checkout',email:'',phone:'',amount:item.type.price,status:'Reserved',created,guid:makeId('guid').toLowerCase()+'-'+Date.now()+'-'+i,voided:false,participant:{firstName:'',lastName:''},reservationRef:ref,orderRef:'',inventorySource:source,holdId:hold?.id||''});
+  });
+  const paymentLink=checkoutUrl(ref)+'?reservation='+encodeURIComponent(ref);
+  const reservation={ref,type:'Group',buyer:'Guest checkout',email:'',phone:'',tickets:items.map(function(item){return item.name+' × '+item.qty;}).join(', '),qty:totals.qty,amount:totals.total,status:'Reserved',created,event:ev.title,event_id:ev.id,ticketType:items[0]?.name||'',items,cartItems:items.map(function(item){return {...item};}),inventoryReservations,inventoryReleased:false,paymentStatus:'Pending Payment',checkoutStatus:'Pending Payment',paymentLink,payment_link_url:paymentLink,expiryDate:expiryRaw,subtotal:totals.subtotal,platformFee:totals.platformFee,processingFee:totals.processingFee,discount:totals.discount,promoCode:_reservationBuilderState.promoCode,notes:'Organizer-created cart reservation. Checkout link: '+paymentLink};
+  reservations.unshift(reservation);
+  _manualOrderRef=ref;_manualPayLink=paymentLink;lastPaymentLink=paymentLink;
+  filterReservations();
+  renderManualReservationSuccess(reservation);
+}
+function renderManualReservationSuccess(r){
+  document.getElementById('modalTitle').textContent='Reservation Created';
+  document.getElementById('modalBody').innerHTML='<div class="reservation-builder-scroll reservation-builder-success"><div style="display:flex;align-items:center;gap:10px;margin-bottom:18px"><div style="width:38px;height:38px;border-radius:50%;background:#DEF2EE;color:#177564;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="font-size:19px"></i></div><div><div style="font-size:16px;font-weight:700;color:var(--color-text-primary)">Checkout link ready</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">The selected tickets are reserved in the attendee cart.</div></div></div><div class="reservation-builder-card" style="padding:14px;margin-bottom:14px"><div class="reservation-detail-grid"><div class="reservation-detail-item"><label>Reservation Code</label><strong>'+esc(r.ref)+'</strong></div><div class="reservation-detail-item"><label>Status</label><strong style="color:#B54708">Pending Payment</strong></div><div class="reservation-detail-item"><label>Tickets</label><strong>'+esc(r.tickets)+'</strong></div><div class="reservation-detail-item"><label>Expires</label><strong style="color:#B54708">'+esc(r.expiryDate)+'</strong></div></div></div><div class="reservation-builder-card" style="padding:14px"><div class="reservation-builder-section-title">Checkout Link</div><div class="reservation-builder-link"><span>'+esc(r.paymentLink)+'</span><button onclick="copyReservationLink(\''+jsArg(r.ref)+'\')" aria-label="Copy checkout link" title="Copy checkout link"><i class="ti ti-copy"></i></button></div><div class="reservation-builder-note">Share this link with the attendee. Their cart is pre-populated, but the reservation is not paid until checkout is completed.</div></div></div><div class="reservation-builder-footer"><button class="btn" onclick="closeModal()">Done</button><button class="btn btn-primary" onclick="closeModal();openReservation(\''+jsArg(r.ref)+'\')">View Reservation</button></div>';
+}
+const _reservationLegacyCloseModal=closeModal;
+closeModal=function(){
+  _reservationLegacyCloseModal();
+  const modal=document.getElementById('orderModal');
+  const panel=modal?.querySelector('.modal');
+  modal?.classList.remove('reservation-builder-overlay');
+  panel?.classList.remove('reservation-builder-panel');
+};
+const _reservationLegacyRenderReservations=renderReservations;
+renderReservations=function(data,page){
+  reservationBuilderSyncLifecycle();
+  return _reservationLegacyRenderReservations(data,page);
+};
+const _reservationLegacyCancelReservation=cancelReservation;
+cancelReservation=function(ref){
+  const reservation=reservations.find(function(item){return item.ref===ref;});
+  if(reservation&&reservation.inventoryReservations){
+    reservation.status='Cancelled';reservation.paymentStatus='Cancelled';reservation.checkoutStatus='Cancelled';
+    reservationBuilderReleaseInventory(reservation);
+    closeReservationCancelDialog();
+    filterReservations();
+    showToast('Reservation cancelled and inventory released.','success');
+    return;
+  }
+  return _reservationLegacyCancelReservation(ref);
+};
+</script>
 </body>
 </html>
