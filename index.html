@@ -11849,8 +11849,7 @@ function formatCheckinRecordTimestamp(record){
   if(!record)return '—';
   const value=record.checkinTime||record.manualActionTime;
   if(!value)return '—';
-  const formatted=formatCheckinTimestamp(value);
-  return record.manualActionTime&&!record.checkinTime?'Manual · '+formatted:formatted;
+  return formatCheckinTimestamp(value);
 }
 function isPreviousCheckinDay(record){
   if(!record||!record.eventDate)return false;
@@ -12073,9 +12072,7 @@ function renderCheckinDetails(recordId){
       ?'<span class="badge badge-completed checkin-log-status">Checked In</span>'
       :'<span class="badge checkin-log-status not-checked">Not Checked In</span>';
     const time=dayChecked
-      ?(dayRecord.manualActionTime&&!dayRecord.checkinTime
-        ?'<div class="checkin-log-time"><i class="ti ti-clock" aria-hidden="true"></i> Manual check-in recorded · '+esc(formatCheckinTimestamp(dayRecord.manualActionTime))+'</div>'
-        :'<div class="checkin-log-time"><i class="ti ti-clock" aria-hidden="true"></i> '+esc(formatCheckinTimestamp(dayRecord.checkinTime))+'</div>')
+      ?'<div class="checkin-log-time"><i class="ti ti-clock" aria-hidden="true"></i> '+esc(formatCheckinRecordTimestamp(dayRecord))+'</div>'
       :'<div class="checkin-log-time is-empty">No check-in recorded</div><button type="button" class="btn btn-primary checkin-log-action" aria-label="Check in '+esc(record.participant)+' for '+esc(day.label)+'" onclick="showCheckinConfirm(\''+jsArg(dayRecord.id)+'\')"><i class="ti ti-user-check" aria-hidden="true"></i> Check In</button>';
     return '<div class="checkin-log-row">'
       +'<div class="checkin-log-icon '+(dayChecked?'is-complete':'is-pending')+'"><i class="ti '+(dayChecked?'ti-circle-check':'ti-circle')+'" aria-hidden="true"></i></div>'
