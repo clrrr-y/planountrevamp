@@ -277,9 +277,10 @@ button.checkin-ticket-link{border:0;background:transparent;padding:0;font:inheri
 .reservation-builder-summary .pay-summary-total{padding-top:10px}
 .reservation-builder-footer{position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;background:#fff;border-top:0.5px solid var(--color-border-tertiary)}
 .reservation-builder-footer .btn-primary{min-width:176px}
-.reservation-builder-success-footer{justify-content:center;align-items:center;flex-wrap:wrap}
-.reservation-builder-success-footer .btn{flex:0 0 auto}
-.reservation-builder-success-footer .btn-primary{min-width:0}
+.reservation-builder-success-footer{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;width:100%;box-sizing:border-box}
+.reservation-builder-success-footer .btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:32px;box-sizing:border-box}
+.reservation-builder-success-footer .btn:first-child{min-width:62px}
+.reservation-builder-success-footer .btn-primary{min-width:132px}
 .reservation-builder-success{padding:20px 22px 0}
 .reservation-builder-link{display:flex;align-items:center;gap:9px;padding:11px 12px;background:#EFF8FF;border:0.5px solid #B2DDFF;border-radius:9px;color:#1570EF;font-size:12px}
 .reservation-builder-link span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -440,6 +441,12 @@ button.checkin-ticket-link{border:0;background:transparent;padding:0;font:inheri
 .payout-attachment-row .payout-attachment-icon{width:28px;height:28px;font-size:14px}
 .payout-default-row{align-items:flex-start}
 .payout-default-note{display:block;font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+#mpm-add-view .po-sheet-body{gap:16px}
+#mpm-add-view .po-field-group{gap:8px}
+#mpm-add-view .payout-verification-section{gap:12px;margin-top:0}
+#mpm-add-view .payout-verification-section>div:first-child{display:flex;flex-direction:column;gap:4px}
+#mpm-add-view .payout-section-description{margin-top:0}
+#mpm-add-view .payout-default-row{align-items:center;margin-top:-4px;padding-top:0}
 .payout-method-item{display:flex;align-items:center;gap:12px;min-height:72px;padding:11px 12px 11px 14px;border:0.5px solid var(--color-border-tertiary);border-radius:10px;margin-bottom:8px;background:#fff;position:relative}
 .payout-method-item:last-child{margin-bottom:0}
 .payout-method-item.payout-method-item-highlight{border-color:#177564;background:#f0faf8}
@@ -1711,6 +1718,9 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#f5f5f5;color:#1a
 .ai-page-copy{font-size:14px;color:#667085;line-height:1.55;max-width:780px;margin-left:0;}
 .ai-free-row{display:flex;align-items:center;gap:10px;margin-top:-4px;margin-bottom:14px;font-size:13px;color:#344054;}
 .ai-setup-card{width:100%;max-width:800px;margin:0 auto;box-sizing:border-box;}
+.ai-setup-stack{width:100%;max-width:800px;margin:0 auto;}
+.ai-setup-stack>.ai-credit-policy{margin:0 0 14px;}
+.ai-setup-stack>.ai-setup-card{max-width:none;margin:0;}
 .ai-form-field{min-width:0;}
 .ai-form-field .field-input,.ai-form-field .pw{width:100%;box-sizing:border-box;}
 .ai-date-field{position:relative;width:100%;max-width:100%;}
@@ -1741,6 +1751,96 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#f5f5f5;color:#1a
 .ai-map-frame svg{display:block;}
 .ai-map-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);z-index:10;user-select:none;pointer-events:none;}
 .ai-setup-card .pi{width:100%;min-width:0;height:38px;}
+.ai-credit-policy{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;margin:14px 0 18px;border:0.5px solid #c8e8df;border-radius:10px;background:#f1fbf8;color:#1a5c4f;}
+.ai-credit-policy-icon{width:24px;height:24px;border-radius:50%;background:#d8f1ea;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:#177564;}
+.ai-credit-policy-copy{min-width:0;font-size:12px;line-height:1.45;color:#42645d;}
+.ai-credit-policy-copy strong{display:block;color:#1a5c4f;font-size:13px;margin-bottom:2px;}
+.ai-dev-tools{position:relative;z-index:20;margin-top:16px;border-top:0.5px solid #eef2f0;padding-top:12px;}
+.ai-dev-tools summary{cursor:pointer;font-size:11px;color:#98a2b3;user-select:none;}
+.ai-dev-tools-inner{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap;}
+.ai-dev-tools-inner label{font-size:11px;color:#667085;}
+.ai-dev-tools-inner select{display:block;width:190px;min-width:190px;max-width:100%;height:30px;line-height:28px;border:0.5px solid #d0d5dd;border-radius:7px;background:#fff;color:#344054;padding:0 28px 0 9px;font:inherit;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;}
+.ai-dev-select{position:relative;width:190px;min-width:190px;max-width:100%;}
+.ai-dev-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:30px;border:0.5px solid #d0d5dd;border-radius:7px;background:#fff;color:#344054;padding:0 8px 0 9px;font:inherit;font-size:11px;cursor:pointer;box-sizing:border-box;text-align:left;}
+.ai-dev-select-trigger:focus{outline:none;border-color:#177564;box-shadow:0 0 0 2px rgba(23,117,100,.12);}
+.ai-dev-select-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ai-dev-select-chevron{color:#7d8790;flex:0 0 auto;font-size:12px;line-height:1;}
+.ai-dev-select-menu{display:none;position:absolute;left:0;right:0;top:auto;bottom:calc(100% + 4px);z-index:1200;padding:4px;background:#fff;border:0.5px solid #d0d5dd;border-radius:8px;box-shadow:0 8px 20px rgba(15,23,42,.12);}
+.ai-dev-select.open .ai-dev-select-menu{display:block;}
+.ai-dev-select-option{display:block;width:100%;border:0;border-radius:5px;background:#fff;color:#344054;padding:7px 8px;font:inherit;font-size:11px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ai-dev-select-option:hover,.ai-dev-select-option.active{background:#eaf8f4;color:#177564;}
+.ai-chat-shell{width:100%;max-width:900px;margin:0 auto;display:flex;flex-direction:column;min-height:min(680px,calc(100vh - 160px));border:0.5px solid #e5ebe8;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 2px 12px rgba(16,24,40,.035);}
+.ai-chat-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-bottom:0.5px solid #e8eeeb;background:#fff;flex-shrink:0;}
+.ai-chat-back-btn{width:34px;height:34px;border-radius:50%;border:0;background:#e5f5f0;color:#177564;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 34px;}
+.ai-chat-back-btn:hover{background:#d5eee7;}
+.ai-chat-title-row{display:flex;align-items:center;gap:9px;min-width:0;}
+.ai-chat-ai-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:#e0f6ef;color:#177564;font-size:11px;font-weight:750;white-space:nowrap;}
+.ai-chat-header-copy{min-width:0;}
+.ai-chat-kicker{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#177564;font-weight:750;margin-bottom:4px;}
+.ai-chat-title{font-size:18px;line-height:1.25;font-weight:750;color:#1a1a1a;}
+.ai-chat-subtitle{font-size:12px;color:#667085;line-height:1.45;margin-top:3px;margin-left:43px;}
+.ai-chat-header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.ai-chat-header-btn{height:32px;padding:0 11px;border:0.5px solid #d0d5dd;border-radius:8px;background:#fff;color:#344054;font:inherit;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;}
+.ai-chat-header-btn:hover{border-color:#a7d8cd;background:#f7fcfa;color:#177564;}
+.ai-chat-header-btn.primary{border-color:#177564;background:#177564;color:#fff;}
+.ai-chat-header-btn.primary:hover{background:#126a5a;}
+.ai-chat-transcript{flex:1;min-height:320px;overflow-y:auto;padding:24px clamp(18px,5vw,72px);display:flex;flex-direction:column;gap:16px;background:#fff;}
+.ai-message-row{display:flex;align-items:flex-start;gap:10px;max-width:760px;width:100%;}
+.ai-message-row.user{align-self:flex-end;justify-content:flex-end;}
+.ai-message-avatar{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;background:#e0f6ef;color:#177564;font-size:14px;font-weight:800;border:0.5px solid #bfe3d8;}
+.ai-message-bundle{min-width:0;max-width:min(620px,86%);}
+.ai-message-bubble{padding:12px 14px;border:0.5px solid #e1e8e5;border-radius:13px;background:#f8faf9;color:#344054;font-size:13px;line-height:1.55;white-space:pre-wrap;box-shadow:0 1px 2px rgba(16,24,40,.025);}
+.ai-message-row.user .ai-message-bubble{background:#e5f6f0;border-color:#c8e8df;color:#245a50;border-bottom-right-radius:5px;}
+.ai-message-row.ai .ai-message-bubble{border-bottom-left-radius:5px;}
+.ai-message-meta{font-size:10px;color:#98a2b3;margin:5px 3px 0;}
+.ai-message-row.user .ai-message-meta{text-align:right;}
+.ai-suggestion-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;}
+.ai-suggestion-chip{border:0.5px solid #b8ded4;border-radius:999px;padding:7px 11px;background:#fff;color:#177564;font:inherit;font-size:12px;cursor:pointer;}
+.ai-suggestion-chip:hover{background:#eaf8f4;border-color:#177564;}
+.ai-typing{display:inline-flex;align-items:center;gap:4px;padding:10px 12px;border:0.5px solid #e1e8e5;border-radius:13px 13px 13px 5px;background:#fff;color:#667085;}
+.ai-typing span{width:5px;height:5px;border-radius:50%;background:#7db7aa;animation:aiTypingPulse 1.15s infinite ease-in-out;}
+.ai-typing span:nth-child(2){animation-delay:.14s}.ai-typing span:nth-child(3){animation-delay:.28s}
+@keyframes aiTypingPulse{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+.ai-chat-composer-wrap{border-top:0.5px solid #e8eeeb;background:#fff;padding:12px 16px 14px;flex-shrink:0;}
+.ai-chat-composer-hint{display:none;font-size:11px;color:#98a2b3;margin:0 2px 8px;}
+.ai-chat-composer{display:flex;align-items:center;gap:8px;}
+.ai-chat-input-wrap{position:relative;flex:1;min-width:0;}
+.ai-chat-input{display:block;width:100%;height:42px;border:0.5px solid #cfd8d4;border-radius:10px;padding:0 44px 0 12px;background:#fff;color:#1a1a1a;font:inherit;font-size:13px;outline:none;box-sizing:border-box;}
+.ai-chat-input:focus{border-color:#177564;box-shadow:0 0 0 3px rgba(23,117,100,.1);}
+.ai-chat-tool,.ai-chat-send{width:38px;height:38px;border-radius:9px;border:0.5px solid #d0d5dd;background:#fff;color:#667085;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 38px;}
+.ai-chat-tool:hover{border-color:#a7d8cd;color:#177564;background:#f7fcfa;}
+.ai-chat-input-wrap .ai-chat-tool{position:absolute;right:5px;top:50%;width:30px;height:30px;transform:translateY(-50%);border:none;border-radius:7px;background:transparent;flex:0 0 30px;}
+.ai-chat-input-wrap .ai-chat-tool:hover{background:#f0f8f5;}
+.ai-chat-send{width:40px;height:40px;flex:0 0 40px;border:none;border-radius:50%;background:#177564;color:#fff;}
+.ai-chat-send:hover{background:#126a5a;}
+.ai-chat-send:disabled{opacity:.45;cursor:not-allowed;}
+.ai-chat-draft-note{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 11px;border:0.5px solid #c8e8df;border-radius:9px;background:#f2fbf8;color:#42645d;font-size:12px;line-height:1.4;}
+.ai-chat-draft-note strong{color:#1a5c4f;}
+.ai-chat-draft-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.ai-chat-draft-actions button{height:34px;padding:0 12px;border-radius:8px;border:0.5px solid #177564;background:#fff;color:#177564;font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+.ai-chat-draft-actions button.primary{background:#177564;color:#fff;}
+.ai-draft-message-title{font-size:14px;font-weight:750;color:#1a1a1a;margin-bottom:5px;}
+.ai-draft-message-copy{font-size:13px;line-height:1.5;color:#344054;white-space:pre-wrap;}
+.ai-draft-includes{margin-top:12px;padding:12px 14px;border:0.5px solid #e1e8e5;border-radius:11px;background:#fff;color:#344054;}
+.ai-draft-includes-title{font-size:12px;font-weight:750;color:#1a1a1a;margin-bottom:8px;}
+.ai-draft-includes-row{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.4;margin-top:6px;}
+.ai-draft-includes-row i{color:#177564;font-size:14px;}
+.ai-credit-overlay{position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:12500;display:none;align-items:center;justify-content:center;padding:22px;}
+.ai-credit-dialog{width:min(430px,calc(100vw - 36px));background:#fff;border:0.5px solid #e4ebe8;border-radius:15px;box-shadow:0 22px 60px rgba(15,23,42,.22);padding:22px;}
+.ai-credit-dialog h3{font-size:17px;color:#1a1a1a;margin:0 0 7px;font-weight:750;}
+.ai-credit-dialog p{font-size:13px;line-height:1.5;color:#667085;margin:0 0 16px;}
+.ai-credit-rows{display:flex;flex-direction:column;gap:9px;border:0.5px solid #e8eeeb;border-radius:10px;padding:12px;margin-bottom:14px;background:#fbfdfc;}
+.ai-credit-row{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:12px;color:#667085;}
+.ai-credit-row strong{color:#1a1a1a;text-align:right;}
+.ai-credit-warning{padding:10px 11px;border-radius:9px;background:#fff7ed;border:0.5px solid #fed7aa;color:#9a3412;font-size:12px;line-height:1.4;margin-bottom:14px;}
+.ai-credit-dialog-actions{display:flex;justify-content:flex-end;gap:8px;}
+.ai-credit-dialog-actions button{height:36px;padding:0 13px;border-radius:8px;border:0.5px solid #d0d5dd;background:#fff;color:#344054;font:inherit;font-size:12px;font-weight:650;cursor:pointer;}
+.ai-credit-dialog-actions button.primary{border-color:#177564;background:#177564;color:#fff;}
+.ai-credit-dialog-actions button:disabled{opacity:.45;cursor:not-allowed;}
+.ai-preview-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 0 14px;}
+.ai-preview-actions button{height:34px;padding:0 12px;border-radius:8px;border:0.5px solid #d0d5dd;background:#fff;color:#344054;font:inherit;font-size:12px;font-weight:650;cursor:pointer;}
+.ai-preview-actions button:hover{border-color:#a7d8cd;color:#177564;background:#f7fcfa;}
+@media(max-width:700px){.ai-chat-shell{min-height:calc(100vh - 125px);border-radius:12px}.ai-chat-header{align-items:flex-start;padding:14px}.ai-chat-header-actions{flex-direction:column;align-items:stretch}.ai-chat-header-btn{width:100%}.ai-chat-transcript{padding:18px 12px}.ai-message-bundle{max-width:88%}.ai-chat-composer-wrap{padding:10px}.ai-chat-input{height:38px}.ai-chat-input-wrap .ai-chat-tool{width:28px;height:28px;flex-basis:28px}.ai-chat-send{width:38px;height:38px;flex-basis:38px}.ai-dev-tools-inner select,.ai-dev-select{width:100%;min-width:0;flex:1}.ai-credit-policy{margin-top:12px}}
 .ai-ready-panel{position:fixed;right:28px;bottom:28px;width:min(360px,calc(100vw - 40px));background:#fff;border:0.5px solid #dcebe6;border-radius:16px;padding:18px;box-shadow:0 18px 42px rgba(15,23,42,.18);z-index:9000;}
 .ai-ready-title{font-size:17px;font-weight:650;color:#1a1a1a;margin-bottom:6px;}
 .ai-ready-copy{font-size:13px;color:#667085;line-height:1.5;margin-bottom:14px;}
@@ -4512,11 +4612,13 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
               <button class="ai-back-btn" type="button" onclick="backToEventsFromCreator()" aria-label="Back to Events" title="Back to Events"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
               <div class="ai-page-title" style="margin-bottom:0;">Generate Event with AI</div>
             </div>
-            <div class="ai-page-copy">Answer a few quick questions and let PlanOut AI prepare your event draft.</div>
+            <div class="ai-page-copy">Set the basics, then shape the event with PlanOut AI.</div>
           </div>
         </div>
         <div class="ai-setup-grid">
-          <div class="card ai-setup-card">
+          <div class="ai-setup-stack">
+            <div id="ai-credit-policy" class="ai-credit-policy" aria-live="polite"></div>
+            <div class="card ai-setup-card">
             <div class="card-title">Quick Setup</div>
             <div class="card-sub">Keep it simple. These inputs are enough to generate a strong starting point.</div>
             <div class="form-row full">
@@ -4600,8 +4702,29 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
               <div class="ai-form-field"><div class="field-label">How many attendees are you expecting?</div><input class="field-input" id="ai-capacity" type="number" min="1" placeholder="e.g. 250"></div>
             </div>
             <label class="ai-free-row"><span class="toggle-sw"><input type="checkbox" id="ai-free-event" onchange="toggleAIFreeEvent(this.checked)"><span class="sw-sl"></span></span><span>This is a free event</span></label>
+            <details class="ai-dev-tools">
+              <summary>Developer test states</summary>
+              <div class="ai-dev-tools-inner">
+                <label for="ai-dev-credit-state">Billing state</label>
+                <div class="ai-dev-select" id="ai-dev-credit-state-select">
+                  <input type="hidden" id="ai-dev-credit-state" value="first-free">
+                  <button class="ai-dev-select-trigger" type="button" onclick="toggleAIDevSelect('ai-dev-credit-state',event)" aria-haspopup="listbox" aria-expanded="false"><span class="ai-dev-select-value">First generation — free</span><i class="ti ti-chevron-down ai-dev-select-chevron" aria-hidden="true"></i></button>
+                  <div class="ai-dev-select-menu" role="listbox">
+                    <button class="ai-dev-select-option active" type="button" role="option" data-value="first-free" onclick="selectAIDevOption('ai-dev-credit-state','first-free','First generation — free',event)">First generation — free</button>
+                    <button class="ai-dev-select-option" type="button" role="option" data-value="returning" onclick="selectAIDevOption('ai-dev-credit-state','returning','Returning user — credits required (sufficient balance)',event)">Returning user — credits required (sufficient balance)</button>
+                    <button class="ai-dev-select-option" type="button" role="option" data-value="insufficient" onclick="selectAIDevOption('ai-dev-credit-state','insufficient','Insufficient payout balance',event)">Insufficient payout balance</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+            </div>
           </div>
         </div>
+      </div>
+
+      <!-- ── AI CONVERSATION ── -->
+      <div id="view-ai-chat" class="ai-shell" style="display: none;">
+        <div id="ai-chat-root"></div>
       </div>
 
       <!-- ── AI GENERATION LOADING ── -->
@@ -4610,6 +4733,9 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
           <div class="card">
             <div class="form-row">
               <div>
+                <div class="ai-chat-kicker">PlanOut AI</div>
+                <div style="font-size:20px;font-weight:750;color:#1a1a1a;margin-bottom:6px;">Building your event draft</div>
+                <div id="ai-loading-status" style="font-size:13px;color:#667085;line-height:1.45;margin-bottom:18px;">Generating event overview</div>
                 <div class="skeleton" style="height:220px;border-radius:14px;margin-bottom:18px;"></div>
                 <div class="skeleton" style="height:22px;width:70%;margin-bottom:10px;"></div>
                 <div class="skeleton" style="height:14px;width:95%;margin-bottom:8px;"></div>
@@ -4631,6 +4757,23 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
       <!-- ── AI GENERATED PREVIEW ── -->
       <div id="view-ai-preview" class="ai-shell" style="display: none;">
         <div id="ai-generated-preview"></div>
+      </div>
+
+      <div id="ai-credit-confirmation" class="ai-credit-overlay" role="dialog" aria-modal="true" aria-labelledby="ai-credit-title">
+        <div class="ai-credit-dialog">
+          <h3 id="ai-credit-title">Confirm AI generation</h3>
+          <p>This is a new AI event generation. Review the billing details before you continue.</p>
+          <div class="ai-credit-rows">
+            <div class="ai-credit-row"><span>AI credit cost</span><strong id="ai-credit-cost">Configured billing amount</strong></div>
+            <div class="ai-credit-row"><span>Equivalent charge</span><strong id="ai-credit-charge">Configured payout charge</strong></div>
+            <div class="ai-credit-row"><span>Available payout balance</span><strong id="ai-credit-balance">Not configured</strong></div>
+          </div>
+          <div id="ai-credit-warning" class="ai-credit-warning" style="display:none;"></div>
+          <div class="ai-credit-dialog-actions">
+            <button type="button" onclick="closeAICreditModal()">Cancel</button>
+            <button id="ai-credit-confirm-btn" class="primary" type="button" onclick="confirmAICreditGeneration()">Confirm generation</button>
+          </div>
+        </div>
       </div>
 
 
@@ -5093,7 +5236,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
         </section>
         <label class="po-checkbox-row payout-default-row">
           <input type="checkbox" id="mpm-default" style="accent-color:#177564;width:15px;height:15px;cursor:pointer;">
-          <span><span style="font-size:13px;color:var(--color-text-primary);">Set as default payout method</span><span class="payout-default-note">Available once verified</span></span>
+          <span style="font-size:13px;color:var(--color-text-primary);">Set as default payout method</span>
         </label>
       </div>
       <div class="po-sheet-footer">
@@ -5439,7 +5582,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
         <select class="po-select ov-select" id="ov-organizerType" onchange="ovSelectField('organizerType',this.value)">
           <option value="">Select organizer type</option>
           <option>Individual</option>
-          <option>Private Entity / Business</option>
+          <option selected>Private Entity/Business</option>
           <option>Government Agency / LGU</option>
           <option>School / University</option>
           <option>Non-profit / NGO</option>
@@ -5453,7 +5596,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
         <div class="field-label">What is the primary purpose of this event?</div>
         <select class="po-select ov-select" id="ov-eventPurpose" onchange="ovSelectField('eventPurpose',this.value)">
           <option value="">Select event purpose</option>
-          <option>Personal/Hobby</option>
+          <option selected>Personal/Hobby</option>
           <option>Business / Commercial</option>
           <option>Educational</option>
           <option>Government Program</option>
@@ -5470,7 +5613,7 @@ svg.i{width:12px;height:12px;flex-shrink:0;}
         <div class="field-label">Does this event require permits, licenses, or approvals?</div>
         <select class="po-select ov-select" id="ov-permitsRequired" onchange="ovSelectPermitsField(this.value)">
           <option value="">Select an option</option>
-          <option value="yes">Yes</option>
+          <option value="yes" selected>Yes</option>
           <option value="no">No</option>
           <option value="unsure">I'm not sure</option>
         </select>
@@ -6721,7 +6864,7 @@ function renderManualReservationSuccess(r){
   document.getElementById('modalTitle').textContent='Reservation Created';
   document.getElementById('modalBody').innerHTML=`
     <div class="section-card">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><div style="width:36px;height:36px;border-radius:50%;background:#DEF2EE;color:#177564;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="font-size:18px"></i></div><div><div style="font-size:14px;font-weight:700;color:var(--color-text-primary)">Reservation Created</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:1px">Checkout details are ready for the buyer.</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><div style="width:36px;height:36px;border-radius:50%;background:#DEF2EE;color:#177564;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="font-size:18px"></i></div><div><div style="font-size:14px;font-weight:700;color:var(--color-text-primary)">Reservation Created</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:1px">Tickets are reserved and ready for checkout.</div></div></div>
       <div class="meta-grid"><div class="meta-item"><label>Reservation Code</label><div class="val">${esc(r.ref)}</div></div><div class="meta-item"><label>Status</label><div>${reservationBadgeHTML(r.status)}</div></div><div class="meta-item"><label>Tickets Reserved</label><div class="val">${r.qty} × ${esc(r.ticketType)}</div></div><div class="meta-item"><label>Total Amount</label><div class="val">${formatPeso(r.amount)}</div></div><div class="meta-item"><label>Reservation Expires</label><div class="val" style="color:#B54708">${esc(r.expiryDate||'—')}</div></div></div>
     </div>
     <div class="section-card"><div class="section-title" style="margin-bottom:10px">Checkout Link</div><div style="display:flex;align-items:center;gap:10px;padding:11px 13px;background:#EFF8FF;border:0.5px solid #B2DDFF;border-radius:8px"><span style="flex:1;font-size:12px;color:#1570EF;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.paymentLink)}</span><button onclick="copyReservationLink('${esc(r.ref)}')" title="Copy checkout link" style="border:none;background:transparent;color:#1570EF;cursor:pointer;font-size:15px;flex-shrink:0;padding:0"><i class="ti ti-copy"></i></button></div><div class="field-help" style="margin-top:8px">Sent to ${esc(r.email)}. The reservation remains held until checkout is completed or expires.</div></div>
@@ -6899,6 +7042,21 @@ function activatePageFallback(page){
 document.addEventListener('DOMContentLoaded',function(){
   var lastPage='dashboard';
   try{lastPage=localStorage.getItem('planout_last_page')||'dashboard';}catch(e){}
+  var creatorMode='';
+  var hasAISession=false;
+  try{
+    creatorMode=localStorage.getItem('planout_creator_mode')||'';
+    hasAISession=!!localStorage.getItem('planout_ai_session');
+  }catch(e){}
+  if(!creatorMode||!hasAISession){
+    try{
+      if(!creatorMode)creatorMode=sessionStorage.getItem('planout_creator_mode')||'';
+      if(!hasAISession)hasAISession=!!sessionStorage.getItem('planout_ai_session');
+    }catch(e){}
+  }
+  // AI creation is a separate flow from the manual stepper. Restore it
+  // before the generic step fallback can send the user to ticket types.
+  if(creatorMode==='ai'||hasAISession)lastPage='event-creator';
   lastPage=getRestorablePage(lastPage);
   try{
     const savedEventsState=localStorage.getItem('planout_events_state');
@@ -6925,7 +7083,13 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   try{
     if(lastPage==='orders')filterOrders();
-    if(lastPage==='event-creator'&&lastStep>1)switchStep(lastStep);
+    let restoredAI=false;
+    if(lastPage==='event-creator'&&(creatorMode==='ai'||hasAISession)&&typeof restoreAIEventCreatorSession==='function'){
+      restoredAI=restoreAIEventCreatorSession();
+    }
+    // Only use the manual stepper fallback when the last event-creator
+    // session was actually manual. Never send an AI session to step 2.
+    if(lastPage==='event-creator'&&!restoredAI&&creatorMode!=='ai'&&!hasAISession&&lastStep>1)switchStep(lastStep);
   }catch(e){console.warn('Saved page state could not be restored:',e);}
 });
 window.addEventListener('hashchange',function(){
@@ -7614,7 +7778,6 @@ function openConvertRequest(code){
       <select id="cvNewType" class="cv-convert-field" onchange="updateConvertPreview('${code}')">${allOpts}</select>
     </div>
     <div id="cvBalancePreview"></div>
-    <div id="cvReservationExpiryGroup" class="vss-field-group" style="display:none"></div>
     <div class="vss-field-group">
       <label class="vss-label">Reason <span style="color:#F04438">*</span></label>
       <select id="cvReasonSelect">
@@ -7630,12 +7793,15 @@ function openConvertRequest(code){
     <div class="vss-field-group">
       <label class="vss-label">Note <span style="color:var(--color-text-tertiary);font-weight:400">(optional)</span></label>
       <textarea id="cvNoteText" placeholder="Any additional notes for this conversion…"></textarea>
-    </div>`;
+    </div>
+    <div id="cvReservationExpiryGroup" class="vss-field-group" style="display:none"></div>`;
   const nextStep=document.createElement('div');
   nextStep.id='cvNextStep';
   nextStep.className='cvss-next-step';
   nextStep.innerHTML='<i class="ti ti-info-circle"></i><div><div style="font-weight:600;color:var(--color-text-primary);margin-bottom:3px">What happens next?</div><div>The original ticket will be voided and a voucher will be created for the conversion. The replacement ticket will be reserved with the selected ticket type and price breakdown.</div></div>';
-  document.getElementById('convertSheetBody').appendChild(nextStep);
+  const convertBody=document.getElementById('convertSheetBody');
+  // Keep the informational message after Reservation Expiry at the bottom.
+  convertBody.appendChild(nextStep);
   document.getElementById('convertSheetFooter').innerHTML=`
     <button class="btn" onclick="closeConvertSheet()">Cancel</button>
     <button class="btn btn-primary" id="convertGenBtn" onclick="applyConversion()" disabled style="opacity:.55;cursor:not-allowed;">Confirm Conversion</button>`;
@@ -7704,14 +7870,14 @@ function syncConvertFooterCta(code){
       btn.disabled=true;
       btn.style.opacity='.55';
       btn.style.cursor='not-allowed';
-      btn.innerHTML='Confirm Conversion';
+      btn.innerHTML='Continue';
       return;
     }
   }
   btn.disabled=false;
   btn.style.opacity='';
   btn.style.cursor='';
-  btn.innerHTML='Confirm Conversion';
+  btn.innerHTML=diff>0?'Continue':'Confirm Conversion';
 }
 function updateConvertPreview(code){
   const t=tickets.find(x=>x.code===code);
@@ -7723,6 +7889,15 @@ function updateConvertPreview(code){
   const newPrice=newType?.price||0;
   const paid=t.amount||0;
   const diff=newPrice-paid;
+  const reasonSelect=document.getElementById('cvReasonSelect');
+  const upgradeReason='Participant requested category upgrade';
+  const downgradeReason='Participant requested category downgrade';
+  // Keep the direction-specific reason in sync with Convert To while still
+  // allowing an organizer to choose a different reason explicitly.
+  if(reasonSelect&&(!reasonSelect.value||reasonSelect.value===upgradeReason||reasonSelect.value===downgradeReason)){
+    reasonSelect.value=diff>0?upgradeReason:diff<0?downgradeReason:'';
+    document.getElementById('cvReasonErr')?.classList.remove('show');
+  }
   const previewEl=document.getElementById('cvBalancePreview');
   if(!previewEl)return;
   const nextStepEl=document.getElementById('cvNextStep');
@@ -13916,6 +14091,8 @@ function showPage(page){ navigate(page); }
 // ── BACK FROM EVENT CREATOR ──
 function backToEventsFromCreator(){
   editingEventId=null;
+  _aiFlowActive=false;
+  _clearAISession();
   // Safely close previews without stopping navigation if they throw
   try{ var ps=document.getElementById('creator-preview-sheet'); if(ps)ps.classList.remove('open'); }catch(e){}
   try{ var dp=document.getElementById('creator-desktop-preview-page'); if(dp)dp.classList.remove('open'); }catch(e){}
@@ -14025,10 +14202,10 @@ function ccBackToMethod(){
   document.getElementById('cc-page-method').style.display='block';
 }
 function resetOrganizerVerification(){
-  ovState = {organizerType:'Individual', eventPurpose:'Personal/Hobby', permitsRequired:'yes'};
+  ovState = {organizerType:'Private Entity/Business', eventPurpose:'Personal/Hobby', permitsRequired:'yes'};
   ovPermitFiles = [];
   var organizerSelect=document.getElementById('ov-organizerType');
-  if(organizerSelect) organizerSelect.value='Individual';
+  if(organizerSelect) organizerSelect.value='Private Entity/Business';
   var purposeSelect=document.getElementById('ov-eventPurpose');
   if(purposeSelect) purposeSelect.value='Personal/Hobby';
   var permitsSelect=document.getElementById('ov-permitsRequired');
@@ -14202,6 +14379,8 @@ function _activateCreatorPage(){
 function startManualEventFlow(){
   // A normal manual flow creates a new event unless editEvent sets an id after this reset.
   editingEventId=null;
+  _aiFlowActive=false;
+  _clearAISession();
   // 1. Close modal and previews
   closeCreateChoiceModal();
   document.getElementById('page-event-creator') && document.getElementById('page-event-creator').classList.remove('preview-sheet-open');
@@ -14225,7 +14404,7 @@ function startManualEventFlow(){
   var pageFooter = document.querySelector('#page-event-creator .page-footer');
   if(pageFooter) pageFooter.style.display = 'flex';
   // 5. Hide AI views, show step 1
-  ['view-ai-setup','view-ai-loading','view-ai-preview','view-step2','view-step3','view-ticket-form','view-tnc','view-email','view-requirements','view-event-settings'].forEach(function(id){
+  ['view-ai-setup','view-ai-chat','view-ai-loading','view-ai-preview','view-step2','view-step3','view-ticket-form','view-tnc','view-email','view-requirements','view-event-settings'].forEach(function(id){
     var el = document.getElementById(id); if(el) el.style.display = 'none';
   });
   var step1 = document.getElementById('view-event-details');
@@ -14349,8 +14528,36 @@ function getDuplicateEventName(baseName){
   return baseName+' (Copy '+n+')';
 }
 var _aiFlowActive=false;
+function _showAIFloatingPreview(){
+  var floatBtn=document.getElementById('floating-preview-btn');
+  if(!floatBtn||!_aiFlowActive)return;
+  floatBtn.style.display='inline-flex';
+  floatBtn.onclick=function(){ _openAIPreviewSheet(); };
+}
+function _hideAIFloatingPreview(){
+  var floatBtn=document.getElementById('floating-preview-btn');
+  if(floatBtn)floatBtn.style.display='none';
+}
 function startAIEventFlow(){
   editingEventId=null;
+  // Mark the AI flow immediately so a refresh cannot fall back to the
+  // manual ticket-type step before the first conversation snapshot exists.
+  try{
+    localStorage.setItem('planout_last_page','event-creator');
+    localStorage.setItem('planout_last_step','1');
+    localStorage.setItem('planout_creator_mode','ai');
+    localStorage.setItem('planout_ai_view','setup');
+  }catch(e){}
+  try{
+    sessionStorage.setItem('planout_creator_mode','ai');
+    sessionStorage.setItem('planout_ai_view','setup');
+    sessionStorage.setItem('planout_last_page','event-creator');
+    sessionStorage.setItem('planout_last_step','1');
+  }catch(e){}
+  let firstGenerationUsed=false;
+  try{firstGenerationUsed=localStorage.getItem('planout_ai_first_generation_used')==='1';}catch(e){}
+  aiChatState={setup:null,messages:[],suggestions:[],turn:0,isTyping:false,draftReady:false,editingDraft:false,creditMode:firstGenerationUsed?'returning':'first-free',context:{}};
+  renderAICreditPolicy();
   // 1. Close modal and previews
   closeCreateChoiceModal();
   var previewSheet = document.getElementById('creator-preview-sheet');
@@ -14374,15 +14581,15 @@ function startAIEventFlow(){
   // 4. Show footer in AI setup mode
   _setAIFooterSetupMode();
   // 5. Hide manual views, show AI setup
-  ['view-event-details','view-step2','view-step3','view-ticket-form','view-tnc','view-email','view-requirements','view-event-settings','view-ai-loading','view-ai-preview'].forEach(function(id){
+  ['view-event-details','view-step2','view-step3','view-ticket-form','view-tnc','view-email','view-requirements','view-event-settings','view-ai-setup','view-ai-chat','view-ai-loading','view-ai-preview'].forEach(function(id){
     var el = document.getElementById(id); if(el) el.style.display = 'none';
   });
   var aiSetup = document.getElementById('view-ai-setup');
   if(aiSetup) aiSetup.style.display = 'block';
   wireAISetupControls();
-  // 6. Hide floating preview initially; it shows when title is filled
-  var floatBtn=document.getElementById('floating-preview-btn');
-  if(floatBtn) floatBtn.style.display='none';
+  // 6. Preview becomes available after Quick Setup, inside the AI conversation
+  _hideAIFloatingPreview();
+  _persistAISession('setup');
 }
 function _setAIFooterSetupMode(){
   var pageFooter = document.querySelector('#page-event-creator .page-footer');
@@ -14395,7 +14602,30 @@ function _setAIFooterSetupMode(){
   var draftBtn=document.getElementById('footer-draft-btn');
   if(draftBtn){ draftBtn.textContent='Save as Draft'; draftBtn.onclick=function(){ _aiSaveAsDraft(); }; }
   var continueBtn=document.getElementById('footer-continue-btn');
-  if(continueBtn){ continueBtn.innerHTML='Generate Event'; continueBtn.onclick=function(){ submitAIEvent(); }; }
+  if(continueBtn){ continueBtn.disabled=false; continueBtn.style.opacity='1'; continueBtn.style.display='inline-flex'; continueBtn.style.alignItems='center'; continueBtn.style.justifyContent='center'; continueBtn.style.gap='7px'; continueBtn.innerHTML='<i class="ti ti-sparkles" aria-hidden="true" style="font-size:14px;line-height:1;"></i><span>Continue with AI</span>'; continueBtn.onclick=function(){ continueFromAIQuickSetup(); }; }
+}
+function _setAIFooterChatMode(){
+  var pageFooter = document.querySelector('#page-event-creator .page-footer');
+  if(!pageFooter) return;
+  pageFooter.style.display='flex';
+  var backBtn=document.getElementById('footer-back-btn');
+  if(backBtn){
+    backBtn.style.display='inline-flex';
+    backBtn.textContent='Quick Setup';
+    backBtn.onclick=function(){ backToAIQuickSetup(); };
+  }
+  var stepLabel=document.getElementById('footer-step-label');
+  if(stepLabel) stepLabel.textContent='';
+  var draftBtn=document.getElementById('footer-draft-btn');
+  if(draftBtn){ draftBtn.textContent='Save as Draft'; draftBtn.onclick=function(){ _aiSaveAsDraft(); }; }
+  var continueBtn=document.getElementById('footer-continue-btn');
+  if(continueBtn){
+    var ready=!!aiChatState.draftReady;
+    continueBtn.disabled=!ready;
+    continueBtn.style.opacity=ready?'1':'.5';
+    continueBtn.innerHTML='Review & Publish';
+    continueBtn.onclick=function(){ startAIGeneration(); };
+  }
 }
 function _setAIFooterPreviewMode(){
   var pageFooter = document.querySelector('#page-event-creator .page-footer');
@@ -14404,8 +14634,8 @@ function _setAIFooterPreviewMode(){
   var backBtn=document.getElementById('footer-back-btn');
   if(backBtn){
     backBtn.style.display='inline-flex';
-    backBtn.textContent='Edit Event';
-    backBtn.onclick=function(){ editAIEvent(); };
+    backBtn.textContent='Back to Conversation';
+    backBtn.onclick=function(){ backToAIConversation(); };
   }
   var stepLabel=document.getElementById('footer-step-label');
   if(stepLabel) stepLabel.textContent='';
@@ -14459,24 +14689,19 @@ function showAIGeneratedReview(){
   if(floatBtn)floatBtn.style.display='none';
   _setAIFooterPreviewMode();
   renderAIEventPreview(generatedAIEvent);
+  _persistAISession('preview');
   _scrollContentToTop();
 }
 function _aiSaveAsDraft(){
-  var title=(document.getElementById('ai-event-title')?.value||'').trim()||'Untitled AI Event';
-  alert('Draft saved: "'+title+'"');
+  var title=(document.getElementById('ai-event-title')?.value||aiChatState.setup?.title||'').trim()||'Untitled AI Event';
+  try{ localStorage.setItem('planout_ai_draft',JSON.stringify({title:title,setup:aiChatState.setup||getAISetupData(),messages:aiChatState.messages||[],savedAt:new Date().toISOString()})); }catch(e){}
+  showToast('AI event draft saved.','success',3500,'top');
 }
 function _aiUpdatePreviewBtn(){
   if(!_aiFlowActive) return;
-  var title=(document.getElementById('ai-event-title')?.value||'').trim();
-  var floatBtn=document.getElementById('floating-preview-btn');
-  if(!floatBtn) return;
-  if(title){
-    floatBtn.style.display='inline-flex';
-    floatBtn.onclick=function(){ _openAIPreviewSheet(); };
-  } else {
-    floatBtn.style.display='none';
-    closeCreatorPreviewSheet();
-  }
+  var chat=document.getElementById('view-ai-chat');
+  if(chat?.style.display==='block')_showAIFloatingPreview();
+  else _hideAIFloatingPreview();
 }
 function _openAIGeneratedPreviewSheet(){
   // Sync generated event data into manual preview fields then open the sheet
@@ -14522,10 +14747,11 @@ function _openAIPreviewSheet(){
   if(typeof scheduleSupportWidgetClamp==='function')scheduleSupportWidgetClamp();
   refreshCreatorPreview('creator-preview-side-body','mobile');
   if(typeof syncCreatorPreviewFooterPosition==='function')syncCreatorPreviewFooterPosition();
+  _persistAISession('chat');
 }
-function _syncAIToPreviewData(){
+function _syncAIToPreviewData(sourceData){
   // Temporarily populate the manual form fields so getCreatorPreviewData() returns AI content
-  var data=getAISetupData();
+  var data=sourceData||getAISetupData();
   var titleInp=document.getElementById('event-name-input');
   if(titleInp) titleInp.value=data.title;
   var startInp=document.getElementById('event-start-date');
@@ -14533,12 +14759,19 @@ function _syncAIToPreviewData(){
   var endInp=document.getElementById('event-end-date');
   if(endInp) endInp.value=data.endDate==='To be scheduled'?'':data.endDate;
   var locInp=document.getElementById('location-address');
-  if(locInp) locInp.value=data.locationType==='To be announced'?'':data.place||'';
-  // If we have a generated event, also populate description
-  if(generatedAIEvent){
+  var aiPlace=data.locationType==='Venue'
+    ?(data.venueAddress||'')
+    :data.locationType==='Online event'
+      ?(data.onlineLink||'')
+      :'';
+  if(locInp) locInp.value=data.locationType==='To be announced'?'':aiPlace;
+  // Keep the shared description in the manual preview while the AI draft is
+  // still conversational, then prefer the final generated description later.
+  const sharedDescription=generatedAIEvent?.description||aiChatState.context?.description||data.description;
+  if(sharedDescription){
     try{
       var descEl=document.getElementById('event-description-body');
-      if(descEl) descEl.textContent=generatedAIEvent.description||'';
+      if(descEl) descEl.textContent=sharedDescription;
     }catch(e){}
   }
 }
@@ -14555,7 +14788,7 @@ function hideManualViews(){
   });
 }
 function hideAIViews(){
-  ['view-ai-setup','view-ai-loading','view-ai-preview'].forEach(id=>{
+  ['view-ai-setup','view-ai-chat','view-ai-loading','view-ai-preview'].forEach(id=>{
     const el=document.getElementById(id);if(el)el.style.display='none';
   });
 }
@@ -14806,7 +15039,7 @@ function renderMgmtTags(){
 function tt(text){return`<span class="tt-wrap"><span class="tt-icon">?</span><span class="tt-box">${text}</span></span>`;}
 let currentStep=1;
 let _pendingCreatorFlow='manual';
-let ovState={organizerType:null, eventPurpose:null, permitsRequired:null};
+let ovState={organizerType:'Private Entity/Business', eventPurpose:'Personal/Hobby', permitsRequired:'yes'};
 let ovPermitFiles=[];
 let currentSub='event-details';
 let creatorPreviewDevice='mobile';
@@ -14970,8 +15203,6 @@ function openCreatorPreviewSheet(){
   });
   document.getElementById('page-event-creator')?.classList.add('preview-sheet-open');
   document.getElementById('creator-preview-sheet')?.classList.add('open');
-  const floatBtn=document.getElementById('floating-preview-btn');
-  if(floatBtn)floatBtn.style.display='none';
   if(typeof scheduleSupportWidgetClamp==='function')scheduleSupportWidgetClamp();
   refreshCreatorPreview('creator-preview-side-body','mobile');
   if(typeof syncCreatorPreviewFooterPosition==='function')syncCreatorPreviewFooterPosition();
@@ -14980,9 +15211,15 @@ function openCreatorPreviewSheet(){
 function closeCreatorPreviewSheet(){
   document.getElementById('page-event-creator')?.classList.remove('preview-sheet-open');
   document.getElementById('creator-preview-sheet')?.classList.remove('open');
+  if(_aiFlowActive){
+    var aiChat=document.getElementById('view-ai-chat');
+    if(aiChat?.style.display==='block')_showAIFloatingPreview();
+    else _hideAIFloatingPreview();
+  }
   var footer=document.querySelector('#page-event-creator .page-footer');
   if(footer){footer.style.left='';footer.style.right='';footer.style.width='';}
   if(typeof scheduleSupportWidgetClamp==='function')scheduleSupportWidgetClamp();
+  _persistAISession(_aiSessionView());
 }
 function syncCreatorPreviewFooterPosition(){
   var page=document.getElementById('page-event-creator');
@@ -15438,6 +15675,166 @@ let aiCurrentCoords=[14.5995,120.9842];
 let aiAddressTimer=null;
 let generatedAIEvent=null;
 let aiProgressTimer=null;
+let aiChatState={setup:null,messages:[],suggestions:[],turn:0,isTyping:false,draftReady:false,editingDraft:false,creditMode:'first-free',context:{}};
+let aiVoiceRecognition=null;
+const AI_SESSION_STORAGE_KEY='planout_ai_session';
+function _aiSessionStorages(){
+  const stores=[];
+  try{stores.push(localStorage);}catch(e){}
+  try{stores.push(sessionStorage);}catch(e){}
+  return stores;
+}
+
+function _aiSessionView(){
+  if(document.getElementById('view-ai-preview')?.style.display==='block')return 'preview';
+  if(document.getElementById('view-ai-loading')?.style.display==='block')return 'loading';
+  if(document.getElementById('view-ai-chat')?.style.display==='block')return 'chat';
+  return 'setup';
+}
+function _persistAISession(view){
+  if(!_aiFlowActive)return;
+  const setup=aiChatState.setup||(
+    document.getElementById('view-ai-setup')?.style.display==='block' ? getAISetupData() : null
+  );
+  const snapshot={
+    view:view||_aiSessionView(),
+    setup,
+    messages:Array.isArray(aiChatState.messages)?aiChatState.messages:[],
+    turn:Number(aiChatState.turn||0),
+    draftReady:!!aiChatState.draftReady,
+    editingDraft:!!aiChatState.editingDraft,
+    creditMode:aiChatState.creditMode||'first-free',
+    context:aiChatState.context||{},
+    generatedAIEvent:generatedAIEvent||null,
+    previewSheetOpen:!!document.getElementById('creator-preview-sheet')?.classList.contains('open'),
+    savedAt:new Date().toISOString()
+  };
+  let serialized='';
+  try{serialized=JSON.stringify(snapshot);}catch(e){
+    // A failed preview object should never prevent the conversation state
+    // from being saved and restored.
+    serialized=JSON.stringify({...snapshot,generatedAIEvent:null});
+  }
+  const setupSerialized=JSON.stringify(setup||{});
+  _aiSessionStorages().forEach(function(storage){
+    try{
+      storage.setItem(AI_SESSION_STORAGE_KEY,serialized);
+      storage.setItem('planout_ai_setup',setupSerialized);
+      storage.setItem('planout_ai_view',snapshot.view);
+      storage.setItem('planout_creator_mode','ai');
+      storage.setItem('planout_last_page','event-creator');
+      storage.setItem('planout_last_step','1');
+    }catch(e){}
+  });
+}
+function _clearAISession(){
+  _aiSessionStorages().forEach(function(storage){
+    try{
+      storage.removeItem(AI_SESSION_STORAGE_KEY);
+      storage.removeItem('planout_ai_setup');
+      storage.removeItem('planout_ai_view');
+      storage.removeItem('planout_creator_mode');
+    }catch(e){}
+  });
+}
+function _restoreAISetupForm(data){
+  if(!data)return;
+  const setValue=(id,value)=>{const el=document.getElementById(id);if(el&&value!=null)el.value=String(value);};
+  setValue('ai-event-title',data.title&&data.title!=='Untitled Event'?data.title:'');
+  setValue('ai-start-date',data.startDate&&data.startDate!=='To be scheduled'?data.startDate:'');
+  setValue('ai-end-date',data.endDate&&data.endDate!=='To be scheduled'?data.endDate:'');
+  setValue('ai-venue-address',data.venueAddress||'');
+  setValue('ai-online-link',data.onlineLink||'');
+  setValue('ai-capacity',data.capacity||'');
+  const free=!!data.isFree;
+  const freeInput=document.getElementById('ai-free-event');
+  if(freeInput)freeInput.checked=free;
+  const price=document.getElementById('ai-ticket-price');
+  if(price)price.value=free?'0.00':Number(data.price||0).toFixed(2);
+  selectAILocationType(data.locationType||'To be announced');
+  toggleAIFreeEvent(free);
+}
+function restoreAIEventCreatorSession(){
+  let snapshot=null;
+  _aiSessionStorages().some(function(storage){
+    try{
+      const raw=storage.getItem(AI_SESSION_STORAGE_KEY);
+      if(raw){snapshot=JSON.parse(raw);return true;}
+    }catch(e){}
+    return false;
+  });
+  // Recover older/incomplete sessions from the lightweight setup backup. It
+  // is better to reopen AI Quick Setup than to drop the user into ticket types.
+  if(!snapshot){
+    let setup=null,view='setup',mode='';
+    _aiSessionStorages().some(function(storage){
+      try{
+        const setupRaw=storage.getItem('planout_ai_setup');
+        if(setupRaw)setup=JSON.parse(setupRaw);
+        view=storage.getItem('planout_ai_view')||view;
+        mode=storage.getItem('planout_creator_mode')||mode;
+        return !!setup;
+      }catch(e){return false;}
+    });
+    if(mode==='ai'||setup)snapshot={view,setup:setup||getAISetupData(),messages:[],turn:0,draftReady:false,editingDraft:false,creditMode:'first-free',context:{}};
+  }
+  if(snapshot&&typeof snapshot!=='object')snapshot=null;
+  if(snapshot&&!snapshot.setup)snapshot.setup=getAISetupData();
+  if(!snapshot)return false;
+  const validViews=['setup','chat','loading','preview'];
+  if(!validViews.includes(snapshot.view))snapshot.view='setup';
+  _aiFlowActive=true;
+  aiChatState={
+    setup:snapshot.setup,
+    messages:Array.isArray(snapshot.messages)?snapshot.messages:[],
+    suggestions:[],
+    turn:Number(snapshot.turn||0),
+    isTyping:false,
+    draftReady:!!snapshot.draftReady,
+    editingDraft:!!snapshot.editingDraft,
+    creditMode:['first-free','returning','insufficient'].includes(snapshot.creditMode)?snapshot.creditMode:'first-free',
+    context:snapshot.context&&typeof snapshot.context==='object'?snapshot.context:{}
+  };
+  generatedAIEvent=snapshot.generatedAIEvent||null;
+  _restoreAISetupForm(aiChatState.setup);
+  hideManualViews();
+  hideAIViews();
+  const creatorHeader=document.getElementById('creator-page-header');
+  if(creatorHeader)creatorHeader.style.display='none';
+  const heading=document.querySelector('#page-event-creator .page-heading');
+  if(heading)heading.style.display='none';
+  const subText=document.getElementById('page-sub-text');
+  if(subText)subText.style.display='none';
+  const leftNav=document.querySelector('#page-event-creator .left-nav');
+  if(leftNav)leftNav.style.display='none';
+  const ecDivider=document.getElementById('ec-divider');
+  if(ecDivider)ecDivider.style.display='none';
+  if(snapshot.view==='preview'&&generatedAIEvent){
+    showAIGeneratedReview();
+    return true;
+  }
+  if(snapshot.view==='chat'||snapshot.view==='loading'){
+    const chat=document.getElementById('view-ai-chat');
+    if(chat)chat.style.display='block';
+    _setAIFooterChatMode();
+    renderAIConversation();
+    _showAIFloatingPreview();
+    if(snapshot.previewSheetOpen)_openAIPreviewSheet();
+  }else{
+    const setup=document.getElementById('view-ai-setup');
+    if(setup)setup.style.display='block';
+    wireAISetupControls();
+    renderAICreditPolicy();
+    _setAIFooterSetupMode();
+    _hideAIFloatingPreview();
+  }
+  _persistAISession(snapshot.view==='loading'?'chat':snapshot.view);
+  _scrollContentToTop();
+  return true;
+}
+window.addEventListener('pagehide',function(){
+  if(_aiFlowActive)_persistAISession(_aiSessionView());
+});
 function wireAISetupControls(){
   const bindClick=(el,handler)=>{
     if(!el||el.dataset.aiControlWired==='1')return;
@@ -15465,6 +15862,13 @@ function wireAISetupControls(){
       handleAIMapClick(e);
     },true);
   }
+  document.querySelectorAll('#view-ai-setup input').forEach(function(input){
+    if(input.dataset.aiSessionWired==='1')return;
+    input.dataset.aiSessionWired='1';
+    ['input','change'].forEach(function(eventName){
+      input.addEventListener(eventName,function(){_persistAISession('setup');});
+    });
+  });
 }
 function selectAILocationType(type){
   aiLocationType=type;
@@ -15483,6 +15887,7 @@ function selectAILocationType(type){
     const map=document.getElementById('ai-map-container');
     if(map)map.style.display='none';
   }
+  _persistAISession('setup');
 }
 function handleAIAddressInput(val){
   if(aiLocationType!=='Venue'){
@@ -15550,28 +15955,402 @@ function getAISetupData(){
     capacity:parseInt(document.getElementById('ai-capacity')?.value)||100
   };
 }
-function submitAIEvent(){
+function _closeAIDevSelects(except){
+  document.querySelectorAll('.ai-dev-select.open').forEach(function(select){
+    if(select!==except){
+      select.classList.remove('open');
+      select.querySelector('.ai-dev-select-trigger')?.setAttribute('aria-expanded','false');
+    }
+  });
+}
+function toggleAIDevSelect(id,event){
+  if(event)event.stopPropagation();
+  const input=document.getElementById(id);
+  const wrapper=input?.closest('.ai-dev-select');
+  if(!wrapper)return;
+  _closeAIDevSelects(wrapper);
+  const open=!wrapper.classList.contains('open');
+  wrapper.classList.toggle('open',open);
+  wrapper.querySelector('.ai-dev-select-trigger')?.setAttribute('aria-expanded',open?'true':'false');
+  if(!window._aiDevSelectOutsideClickWired){
+    document.addEventListener('click',function(){_closeAIDevSelects();});
+    window._aiDevSelectOutsideClickWired=true;
+  }
+}
+function setAIDevSelectValue(id,value){
+  const input=document.getElementById(id);
+  if(!input)return;
+  input.value=value;
+  const wrapper=input.closest('.ai-dev-select');
+  if(!wrapper)return;
+  const option=[...wrapper.querySelectorAll('.ai-dev-select-option')].find(function(item){return item.dataset.value===String(value);});
+  const label=wrapper.querySelector('.ai-dev-select-value');
+  if(option&&label)label.textContent=option.textContent.trim();
+  wrapper.querySelectorAll('.ai-dev-select-option').forEach(function(item){
+    const active=item===option;
+    item.classList.toggle('active',active);
+    item.setAttribute('aria-selected',active?'true':'false');
+  });
+}
+function selectAIDevOption(id,value,label,event){
+  if(event)event.stopPropagation();
+  setAIDevSelectValue(id,value);
+  const input=document.getElementById(id);
+  const wrapper=input?.closest('.ai-dev-select');
+  if(wrapper){
+    wrapper.classList.remove('open');
+    wrapper.querySelector('.ai-dev-select-trigger')?.setAttribute('aria-expanded','false');
+  }
+  if(id==='ai-dev-credit-state')setAIDevCreditState(value);
+  if(id==='ai-dev-chat-state')setAIDevChatState(value);
+}
+function renderAICreditPolicy(){
+  const policy=document.getElementById('ai-credit-policy');
+  if(!policy)return;
+  const mode=aiChatState.creditMode||'first-free';
+  const isFree=mode==='first-free';
+  policy.innerHTML=`<span class="ai-credit-policy-icon" aria-hidden="true"><i class="ti ${isFree?'ti-sparkles':'ti-coins'}" style="font-size:13px;"></i></span>
+    <span class="ai-credit-policy-copy"><strong>${isFree?'Your first AI event is free':'AI credits apply'}</strong>${isFree?'Create your first event with AI for free. Future AI-generated events will use credits charged to your payout balance.':'Creating another event with AI will use credits charged to your payout balance.'}</span>`;
+  const select=document.getElementById('ai-dev-credit-state');
+  if(select&&select.value!==mode)select.value=mode;
+  setAIDevSelectValue('ai-dev-credit-state',mode);
+}
+function setAIDevCreditState(value){
+  aiChatState.creditMode=['first-free','returning','insufficient'].includes(value)?value:'first-free';
+  renderAICreditPolicy();
+  if(document.getElementById('view-ai-chat')?.style.display==='block')renderAIConversation();
+}
+function continueFromAIQuickSetup(){
   const data=getAISetupData();
   if(!data.title||data.title==='Untitled Event'){
     alert('Add an event title so AI has something to build from.');
     return;
   }
+  if(!data.capacity||data.capacity<1){
+    alert('Add an expected attendee count so AI can size the event draft.');
+    return;
+  }
+  aiChatState.setup=data;
+  aiChatState.messages=[];
+  aiChatState.suggestions=[];
+  aiChatState.turn=0;
+  aiChatState.isTyping=false;
+  aiChatState.draftReady=false;
+  aiChatState.editingDraft=false;
+  aiChatState.context={};
   hideManualViews();
   hideAIViews();
   document.getElementById('creator-page-header').style.display='none';
   document.querySelector('#page-event-creator .page-heading').style.display='none';
   document.getElementById('page-sub-text').style.display='none';
-  document.getElementById('view-ai-loading').style.display='block';
-  var floatBtn=document.getElementById('floating-preview-btn');
-  if(floatBtn) floatBtn.style.display='none';
+  const chat=document.getElementById('view-ai-chat');
+  if(chat)chat.style.display='block';
+  _hideAIFloatingPreview();
+  _setAIFooterChatMode();
+  renderAIConversation();
+  _persistAISession('chat');
+  _scrollContentToTop();
+}
+function backToAIQuickSetup(){
+  aiChatState.setup=getAISetupData();
+  hideAIViews();
+  const setup=document.getElementById('view-ai-setup');
+  if(setup)setup.style.display='block';
+  renderAICreditPolicy();
+  _setAIFooterSetupMode();
+  _hideAIFloatingPreview();
+  _persistAISession('setup');
+  _scrollContentToTop();
+}
+function backToAIConversation(){
+  hideAIViews();
+  const chat=document.getElementById('view-ai-chat');
+  if(chat)chat.style.display='block';
+  _setAIFooterChatMode();
+  renderAIConversation();
+  _showAIFloatingPreview();
+  _persistAISession('chat');
+  _scrollContentToTop();
+}
+function _aiConversationLocation(data){
+  if(data.locationType==='Venue')return data.venueAddress||'your selected venue';
+  if(data.locationType==='Online event')return 'an online event';
+  return 'a location to be announced';
+}
+function _aiOpeningMessage(data){
+  const title=data.title;
+  const capacity=Number(data.capacity||0).toLocaleString();
+  const location=_aiConversationLocation(data);
+  const schedule=(data.startDate&&data.startDate!=='To be scheduled')?` from ${data.startDate}${data.endDate&&data.endDate!=='To be scheduled'?` to ${data.endDate}`:''}`:'';
+  const ticketPrice=data.isFree?'a free event':`a ticket price of ₱${Number(data.price||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+  const isSports=/marathon|run|race|pickleball|basketball|badminton|tournament|league|sport|5k|10k|21k/i.test(data.title);
+  return `You’re planning ${title}${schedule} in ${location} for about ${capacity} attendees with ${ticketPrice}.\n\nLet’s build the rest of the details.\n\n${isSports?'Will this be a competitive tournament, a casual event, or a mix of both?':'What should the experience feel like for attendees?'}`;
+}
+function _aiOpeningSuggestions(data){
+  const isSports=/marathon|run|race|pickleball|basketball|badminton|tournament|league|sport|5k|10k|21k/i.test(data.title);
+  return isSports?['Competitive tournament','Casual event','A mix of both']:['Professional and structured','Community-focused','Relaxed and social'];
+}
+function parseAIOrganizerMessage(text){
+  const lower=String(text||'').toLowerCase();
+  const context=aiChatState.context||{};
+  if(/competitive|tournament|league|race|championship/.test(lower))context.format='Competitive tournament';
+  else if(/casual|social|relaxed|hobby/.test(lower))context.format='Casual event';
+  else if(/mix|both/.test(lower))context.format='A mix of both';
+  if(/two[- ]day|two days|2[- ]day|2 days/.test(lower))context.duration='Two-day event';
+  const divisions=[];
+  if(/beginner/.test(lower))divisions.push('Beginner');
+  if(/intermediate/.test(lower))divisions.push('Intermediate');
+  if(/advanced/.test(lower))divisions.push('Advanced');
+  if(/mixed doubles/.test(lower))divisions.push('Mixed Doubles');
+  if(divisions.length)context.divisions=[...(new Set([...(context.divisions||[]),...divisions]))];
+  if(/separate ticket|ticket type|division/.test(lower))context.separateTickets=true;
+  if(/skip|not yet|no additional|nothing else|that'?s all|all set|ready/.test(lower))context.optionalSkipped=true;
+  aiChatState.context=context;
+}
+function _aiContextSummary(){
+  const c=aiChatState.context||{};
+  const details=[];
+  if(c.format)details.push(c.format.toLowerCase());
+  if(c.duration)details.push(c.duration.toLowerCase());
+  if(c.divisions?.length)details.push(c.divisions.join(', ')+' divisions');
+  if(c.separateTickets)details.push('separate ticket types');
+  return details.join(' with ');
+}
+function _aiBuildReply(text){
+  parseAIOrganizerMessage(text);
+  const setup=aiChatState.setup||getAISetupData();
+  const summary=_aiContextSummary();
+  const normalizedText=String(text||'').trim().toLowerCase();
+  if(normalizedText==='add a simple event description'||normalizedText.includes('add a simple event description')){
+    const description=generateAIEventDescription(setup);
+    aiChatState.context={...(aiChatState.context||{}),description};
+    aiChatState.setup={...setup,description};
+    aiChatState.turn=Math.max(aiChatState.turn,2);
+    return {
+      text:`I drafted a simple event description using your event details:\n\n${description}\n\nYou can keep it or ask me to change it.`,
+      suggestions:['Keep this summary','Make changes']
+    };
+  }
+  if(normalizedText==='keep this summary'){
+    return {
+      text:`Great — I’ll keep that description for ${setup.title}. You can add more context or continue when you’re ready.`,
+      suggestions:['I’ll add more context','Skip for now']
+    };
+  }
+  if(aiChatState.editingDraft){
+    const updatedSummary=_aiContextSummary();
+    return {
+      text:`Got it — I’ve updated the event draft${updatedSummary?` with ${updatedSummary}`:''}. You can make more changes or review the updated event when you’re ready.`,
+      suggestions:['Review & Publish','Make Changes']
+    };
+  }
+  if(aiChatState.turn===0){
+    aiChatState.turn=1;
+    return {text:`Got it${summary?` — I’ll plan this as ${summary}.`:''} Will you have different player or attendee categories, such as Beginner, Intermediate, or Advanced?`,suggestions:['Yes, use those categories','I’ll specify my own','Not yet']};
+  }
+  if(aiChatState.turn===1){
+    aiChatState.turn=2;
+    return {text:`Thanks. I’ll carry that into the draft for ${setup.title}${summary?` (${summary})`:''}. What else should attendees know about the experience? You can describe multiple details at once, or skip optional details.`,suggestions:['Add a simple event description','I’ll add more context','Skip for now']};
+  }
+  aiChatState.draftReady=true;
+  return {text:`Your event draft is ready! I used the Quick Setup details${summary?` and added ${summary}`:''}. You can review it now or make more changes.`,suggestions:[],draft:true};
+}
+function renderAIConversation(){
+  const root=document.getElementById('ai-chat-root');
+  if(!root)return;
+  const setup=aiChatState.setup||getAISetupData();
+  if(!aiChatState.messages.length){
+    aiChatState.messages.push({role:'ai',text:_aiOpeningMessage(setup),suggestions:_aiOpeningSuggestions(setup)});
+  }
+  const lastAIIndex=aiChatState.messages.reduce((last,message,index)=>message.role==='ai'?index:last,-1);
+  const messages=aiChatState.messages.map((message,index)=>{
+    const isUser=message.role==='user';
+    const suggestions=(!isUser&&!message.draft&&index===lastAIIndex&&message.suggestions&&message.suggestions.length)?`<div class="ai-suggestion-row">${message.suggestions.map(s=>`<button class="ai-suggestion-chip" type="button" data-suggestion="${esc(s)}" onclick="selectAISuggestion(this.getAttribute('data-suggestion'))">${esc(s)}</button>`).join('')}</div>`:'';
+    const body=message.draft
+      ?`<div class="ai-draft-message-title">Your event draft is ready! 🎉</div><div class="ai-draft-message-copy">I've created the event details, description, ticket setup, and suggested tags based on our conversation.\n\nYou can review the draft now or make more changes.</div><div class="ai-draft-includes"><div class="ai-draft-includes-title">Event draft includes</div><div class="ai-draft-includes-row"><i class="ti ti-check" aria-hidden="true"></i><span>Event summary and description</span></div><div class="ai-draft-includes-row"><i class="ti ti-check" aria-hidden="true"></i><span>Category and tags</span></div><div class="ai-draft-includes-row"><i class="ti ti-check" aria-hidden="true"></i><span>Ticket type and pricing</span></div><div class="ai-draft-includes-row"><i class="ti ti-check" aria-hidden="true"></i><span>Event schedule and details</span></div></div><div class="ai-chat-draft-actions"><button class="primary" type="button" onclick="startAIGeneration()">Review &amp; Publish</button><button type="button" onclick="focusAIComposer()">Make Changes</button></div>`
+      :esc(message.text);
+    return `<div class="ai-message-row ${isUser?'user':'ai'}">
+      ${isUser?'':`<span class="ai-message-avatar" aria-hidden="true"><i class="ti ti-sparkles"></i></span>`}
+      <div class="ai-message-bundle"><div class="ai-message-bubble">${body}</div>${suggestions}<div class="ai-message-meta">${isUser?'You':'PlanOut AI'}</div></div>
+    </div>`;
+  }).join('');
+  const typing=aiChatState.isTyping?`<div class="ai-message-row ai"><span class="ai-message-avatar" aria-hidden="true"><i class="ti ti-sparkles"></i></span><div class="ai-message-bundle"><div class="ai-typing" aria-label="PlanOut AI is thinking"><span></span><span></span><span></span></div></div></div>`:'';
+  const mode=aiChatState.creditMode||'first-free';
+  root.innerHTML=`<div class="ai-chat-shell">
+    <div class="ai-chat-header">
+      <div class="ai-chat-header-copy"><div class="ai-chat-title-row"><button class="ai-chat-back-btn" type="button" onclick="backToAIQuickSetup()" aria-label="Back to Quick Setup" title="Back to Quick Setup"><i class="ti ti-chevron-left" aria-hidden="true"></i></button><div class="ai-chat-title">Generate Event with AI</div><span class="ai-chat-ai-badge"><i class="ti ti-sparkles" aria-hidden="true"></i> AI</span></div><div class="ai-chat-subtitle">Your Quick Setup details are already in context. Add or change anything in your own words.</div></div>
+      <div class="ai-chat-header-actions"><button class="ai-chat-header-btn" type="button" onclick="handleAIViewDraft()">Preview</button></div>
+    </div>
+    <div class="ai-chat-transcript" id="ai-chat-transcript" role="log" aria-live="polite">${messages}${typing}</div>
+    <div class="ai-chat-composer-wrap">
+      <div class="ai-chat-composer-hint">${mode==='first-free'?'First successful AI generation is free.':'Billing is reviewed before a new paid generation.'}</div>
+      <form class="ai-chat-composer" onsubmit="sendAIChatMessage();return false;">
+        <div class="ai-chat-input-wrap">
+          <input id="ai-chat-input" class="ai-chat-input" type="text" placeholder="Type a message..." onkeydown="handleAIChatKeydown(event)" ${aiChatState.isTyping?'disabled':''}>
+          <button class="ai-chat-tool" type="button" onclick="toggleAIVoiceInput()" aria-label="Use voice input" title="Use voice input"><i class="ti ti-microphone" aria-hidden="true"></i></button>
+        </div>
+        <button class="ai-chat-send" type="submit" aria-label="Send message" ${aiChatState.isTyping?'disabled':''}><i class="ti ti-send" aria-hidden="true"></i></button>
+      </form>
+      <details class="ai-dev-tools"><summary>Developer test states</summary><div class="ai-dev-tools-inner"><label for="ai-dev-chat-state">AI state</label><div class="ai-dev-select" id="ai-dev-chat-state-select"><input type="hidden" id="ai-dev-chat-state" value="idle"><button class="ai-dev-select-trigger" type="button" onclick="toggleAIDevSelect('ai-dev-chat-state',event)" aria-haspopup="listbox" aria-expanded="false"><span class="ai-dev-select-value">Conversation ready</span><i class="ti ti-chevron-down ai-dev-select-chevron" aria-hidden="true"></i></button><div class="ai-dev-select-menu" role="listbox"><button class="ai-dev-select-option active" type="button" role="option" data-value="idle" onclick="selectAIDevOption('ai-dev-chat-state','idle','Conversation ready',event)">Conversation ready</button><button class="ai-dev-select-option" type="button" role="option" data-value="responding" onclick="selectAIDevOption('ai-dev-chat-state','responding','AI responding',event)">AI responding</button><button class="ai-dev-select-option" type="button" role="option" data-value="generating" onclick="selectAIDevOption('ai-dev-chat-state','generating','AI generating draft',event)">AI generating draft</button><button class="ai-dev-select-option" type="button" role="option" data-value="failed" onclick="selectAIDevOption('ai-dev-chat-state','failed','Generation failed',event)">Generation failed</button><button class="ai-dev-select-option" type="button" role="option" data-value="completed" onclick="selectAIDevOption('ai-dev-chat-state','completed','Draft completed',event)">Draft completed</button></div></div></div></details>
+    </div>
+  </div>`;
+  const transcript=document.getElementById('ai-chat-transcript');
+  if(transcript)transcript.scrollTop=transcript.scrollHeight;
+  _setAIFooterChatMode();
+  _persistAISession('chat');
+}
+function handleAIViewDraft(){
+  // Keep the header Preview action consistent with the floating preview control.
+  _openAIPreviewSheet();
+}
+function selectAISuggestion(value){
+  const action=String(value||'').trim().toLowerCase();
+  if(action==='review event'||action==='review & publish'){
+    aiChatState.draftReady=true;
+    aiChatState.editingDraft=false;
+    startAIGeneration();
+    return;
+  }
+  if(action==='make changes'){focusAIComposer();return;}
+  if(action==='retry'){aiChatState.draftReady=true;aiChatState.editingDraft=false;startAIGeneration();return;}
+  sendAIChatMessage(value);
+}
+function focusAIComposer(){
+  const lastDraftIndex=aiChatState.messages?.map((message,index)=>message.draft?index:-1).filter(index=>index>=0).pop();
+  if(aiChatState.draftReady||lastDraftIndex!=null){
+    aiChatState.draftReady=false;
+    aiChatState.editingDraft=true;
+    if(lastDraftIndex!=null){
+      const draftMessage=aiChatState.messages[lastDraftIndex];
+      draftMessage.draft=false;
+      draftMessage.text='Your event draft is still editable. Tell me what you would like to change.';
+      draftMessage.suggestions=[];
+    }
+    if(document.getElementById('view-ai-chat')?.style.display==='block')renderAIConversation();
+  }
+  const input=document.getElementById('ai-chat-input');
+  if(input){input.focus();input.placeholder='Type a message...';}
+  _persistAISession('chat');
+}
+function handleAIChatKeydown(event){
+  if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAIChatMessage();}
+}
+function sendAIChatMessage(value){
+  if(aiChatState.isTyping)return;
+  const input=document.getElementById('ai-chat-input');
+  const text=String(value||input?.value||'').trim();
+  if(!text)return;
+  if(input)input.value='';
+  aiChatState.messages.push({role:'user',text});
+  aiChatState.isTyping=true;
+  renderAIConversation();
+  window.setTimeout(()=>{
+    const reply=_aiBuildReply(text);
+    aiChatState.messages.push({role:'ai',text:reply.text,suggestions:reply.suggestions||[],draft:!!reply.draft});
+    aiChatState.isTyping=false;
+    renderAIConversation();
+  },700);
+}
+function toggleAIVoiceInput(){
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){showToast('Voice input is not supported in this browser.','info',3500,'top');return;}
+  const input=document.getElementById('ai-chat-input');
+  if(aiVoiceRecognition){aiVoiceRecognition.stop();aiVoiceRecognition=null;return;}
+  const recognition=new SpeechRecognition();
+  aiVoiceRecognition=recognition;
+  recognition.lang='en-US';recognition.interimResults=true;recognition.continuous=false;
+  recognition.onresult=function(event){
+    let transcript='';
+    for(let i=event.resultIndex;i<event.results.length;i++)transcript+=event.results[i][0].transcript;
+    if(input)input.value=transcript;
+  };
+  recognition.onend=function(){aiVoiceRecognition=null;if(input)input.focus();};
+  recognition.onerror=function(){aiVoiceRecognition=null;showToast('We could not capture that voice message. Try again or type your message.','info',4000,'top');};
+  recognition.start();
+  showToast('Listening… review the transcription before sending.','info',2500,'top');
+}
+function setAIDevChatState(value){
+  if(value==='failed'){
+    aiChatState.isTyping=false;
+    aiChatState.editingDraft=false;
+    aiChatState.messages.push({role:'ai',text:'I couldn’t finish generating the draft. Your conversation is still here. Please retry when you’re ready.',suggestions:['Retry','Make Changes']});
+    renderAIConversation();
+  }else if(value==='completed'){
+    aiChatState.draftReady=true;
+    aiChatState.editingDraft=false;
+    aiChatState.messages.push({role:'ai',text:'Your event draft is ready! You can review it now or make more changes.',suggestions:[],draft:true});
+    renderAIConversation();
+  }else if(value==='generating'){
+    startAIGeneration();
+  }else if(value==='responding'){
+    aiChatState.isTyping=true;renderAIConversation();
+  }
+}
+function startAIGeneration(){
+  if(!aiChatState.draftReady){showToast('Continue the conversation until the draft is ready to review.','info',3500,'top');return;}
+  if(aiChatState.creditMode==='returning'||aiChatState.creditMode==='insufficient'){
+    showAICreditModal();
+    return;
+  }
+  runAIGenerationFromConversation();
+}
+function runAIGenerationFromConversation(){
+  const base=aiChatState.setup||getAISetupData();
+  const data={...base,aiContext:{...(aiChatState.context||{})}};
+  hideManualViews();hideAIViews();
+  document.getElementById('creator-page-header').style.display='none';
+  document.querySelector('#page-event-creator .page-heading').style.display='none';
+  document.getElementById('page-sub-text').style.display='none';
+  const loading=document.getElementById('view-ai-loading');
+  if(loading)loading.style.display='block';
+  const footer=document.querySelector('#page-event-creator .page-footer');
+  if(footer)footer.style.display='none';
+  const floatBtn=document.getElementById('floating-preview-btn');
+  if(floatBtn)floatBtn.style.display='none';
   _scrollContentToTop();
   runAIProgress(data);
+}
+function showAICreditModal(){
+  const overlay=document.getElementById('ai-credit-confirmation');
+  if(!overlay)return;
+  // Demo billing values keep the paid-generation state understandable in the prototype.
+  // A configured billing object can override these values when real billing is connected.
+  const cfg=Object.assign({
+    creditCost:'5 credits',
+    monetaryCharge:'₱50.00',
+    payoutBalance:'₱7,000.00'
+  },window.planoutAIBilling||{});
+  const cost=document.getElementById('ai-credit-cost');
+  const charge=document.getElementById('ai-credit-charge');
+  const balance=document.getElementById('ai-credit-balance');
+  const warning=document.getElementById('ai-credit-warning');
+  const confirm=document.getElementById('ai-credit-confirm-btn');
+  if(cost)cost.textContent=cfg.creditCost||'Configured billing amount';
+  if(charge)charge.textContent=cfg.monetaryCharge||'Configured payout charge';
+  if(balance)balance.textContent=cfg.payoutBalance||'Not configured';
+  const insufficient=aiChatState.creditMode==='insufficient';
+  if(warning){warning.style.display=insufficient?'block':'none';warning.textContent='Your payout balance is insufficient for this generation. Add funds or switch to the free first-generation test state.';}
+  if(confirm)confirm.disabled=insufficient;
+  overlay.style.display='flex';
+}
+function closeAICreditModal(){
+  const overlay=document.getElementById('ai-credit-confirmation');
+  if(overlay)overlay.style.display='none';
+}
+function confirmAICreditGeneration(){
+  if(aiChatState.creditMode==='insufficient')return;
+  closeAICreditModal();
+  runAIGenerationFromConversation();
+}
+function submitAIEvent(){
+  continueFromAIQuickSetup();
 }
 function runAIProgress(data){
   clearInterval(aiProgressTimer);
   const messages=['Generating event overview','Creating event highlights','Preparing event visuals','Finalizing event page'];
   let idx=0;
   updateAIProgress(idx,messages[idx]);
+  _persistAISession('loading');
   aiProgressTimer=setInterval(()=>{
     idx++;
     if(idx<messages.length){
@@ -15579,6 +16358,10 @@ function runAIProgress(data){
     }else{
       clearInterval(aiProgressTimer);
       generatedAIEvent=buildGeneratedAIEvent(data);
+      aiChatState.draftReady=true;
+      if(aiChatState.creditMode==='first-free'){
+        try{localStorage.setItem('planout_ai_first_generation_used','1');}catch(e){}
+      }
       showAIGeneratedReview();
     }
   },850);
@@ -15650,14 +16433,21 @@ function buildAITicketTypes(data,tags){
 }
 function buildGeneratedAIEvent(data){
   const isFree=data.price<=0;
+  const aiContext=data.aiContext||{};
   const place=data.locationType==='Venue'
     ?(data.venueAddress||'Venue details to be confirmed')
     :data.locationType==='Online event'
       ?data.onlineLink
       :data.locationType;
-  const tags=generateEventTags(data.title);
+  const contextTags=[aiContext.format,aiContext.duration,...(aiContext.divisions||[])].filter(Boolean);
+  const tags=[...(new Set([...generateEventTags(data.title),...contextTags]))].slice(0,6);
   const category=inferEventCategory(data.title,tags);
-  const summary=generateEventSummary(data.title,place);
+  const baseSummary=aiContext.description||generateEventSummary(data.title,place);
+  const summary=aiContext.description
+    ?aiContext.description
+    :aiContext.divisions?.length
+      ?`${baseSummary} The draft includes ${aiContext.divisions.join(', ')} categories${aiContext.duration?` for a ${aiContext.duration.toLowerCase()}`:''}.`
+      :baseSummary;
   const ticketTypes=buildAITicketTypes(data,tags);
   return {
     ...data,
@@ -15912,6 +16702,10 @@ function renderAIEventPreview(d){
   const tickets=(savedTickets&&savedTickets.length)?savedTickets:(d.ticketTypes||[]);
   el.innerHTML=`
     <div class="ai-event-shell" style="max-width:980px;margin:0 auto;">
+      <div class="ai-preview-actions">
+        <button type="button" onclick="editAIEvent()">Edit Details</button>
+        <button type="button" onclick="editAIEventToTickets()">Continue to Ticket Setup</button>
+      </div>
       <div id="ai-review-embedded-preview-wrap" style="margin-bottom:2px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
           <div style="font-size:20px;font-weight:750;color:#1a1a1a;">Event Page Preview</div>
@@ -21468,16 +22262,32 @@ function saveAdvancedLocation(){
   scheduleDraftSave();
 }
 
-function suggestEventSummary(){
-  const title=document.getElementById('event-name-input')?.value.trim()||'your event';
-  const start=document.getElementById('event-start-date')?.value.trim()||'the scheduled date';
-  const location=document.getElementById('location-address')?.value.trim()||'the selected location';
-  const summary=`Join us for ${title}, a thoughtfully organized event happening on ${start} at ${location}. Expect a welcoming experience with clear event details, smooth check-in, and everything attendees need to feel prepared before arriving.`;
+function buildEventDescriptionSummary(title,start,location){
+  return `Join us for ${title}, a thoughtfully organized event happening on ${start} at ${location}. Expect a welcoming experience with clear event details, smooth check-in, and everything attendees need to feel prepared before arriving.`;
+}
+
+function setEventDescriptionSummary(summary){
   const desc=document.getElementById('event-description-body');
   if(desc){
     desc.textContent=summary;
     desc.dispatchEvent(new Event('input',{bubbles:true}));
   }
+  return summary;
+}
+
+function suggestEventSummary(){
+  const title=document.getElementById('event-name-input')?.value.trim()||'your event';
+  const start=document.getElementById('event-start-date')?.value.trim()||'the scheduled date';
+  const location=document.getElementById('location-address')?.value.trim()||'the selected location';
+  return setEventDescriptionSummary(buildEventDescriptionSummary(title,start,location));
+}
+
+function generateAIEventDescription(setup){
+  const data=setup||aiChatState.setup||getAISetupData();
+  // Reuse the manual event fields and summary action so AI-generated copy
+  // stays consistent with the regular event-creation experience.
+  _syncAIToPreviewData(data);
+  return suggestEventSummary();
 }
 
 function handleMapClick(e){
@@ -24104,7 +24914,7 @@ function generateManualReservation(){
 }
 function renderManualReservationSuccess(r){
   document.getElementById('modalTitle').textContent='Reservation Created';
-  document.getElementById('modalBody').innerHTML='<div class="reservation-builder-scroll reservation-builder-success"><div style="display:flex;align-items:center;gap:10px;margin-bottom:18px"><div style="width:38px;height:38px;border-radius:50%;background:#DEF2EE;color:#177564;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="font-size:19px"></i></div><div><div style="font-size:16px;font-weight:700;color:var(--color-text-primary)">Checkout link ready</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">The selected tickets are reserved in the attendee cart.</div></div></div><div class="reservation-builder-card" style="padding:14px;margin-bottom:14px"><div class="reservation-detail-grid"><div class="reservation-detail-item"><label>Reservation Code</label><strong>'+esc(r.ref)+'</strong></div><div class="reservation-detail-item"><label>Status</label><strong style="color:#B54708">Pending Payment</strong></div><div class="reservation-detail-item"><label>Tickets</label><strong>'+esc(r.tickets)+'</strong></div><div class="reservation-detail-item"><label>Expires</label><strong style="color:#B54708">'+esc(r.expiryDate)+'</strong></div></div></div><div class="reservation-builder-card" style="padding:14px"><div class="reservation-builder-section-title">Checkout Link</div><div class="reservation-builder-link"><span>'+esc(r.paymentLink)+'</span><button onclick="copyReservationLink(\''+jsArg(r.ref)+'\')" aria-label="Copy checkout link" title="Copy checkout link"><i class="ti ti-copy"></i></button></div><div class="reservation-builder-note">Share this link with the attendee. Their cart is pre-populated, but the reservation is not paid until checkout is completed.</div></div></div><div class="reservation-builder-footer reservation-builder-success-footer"><button class="btn" onclick="closeModal()">Done</button><button class="btn btn-primary" onclick="closeModal();openReservation(\''+jsArg(r.ref)+'\')">View Reservation</button></div>';
+  document.getElementById('modalBody').innerHTML='<div class="reservation-builder-scroll reservation-builder-success"><div style="display:flex;align-items:center;gap:10px;margin-bottom:18px"><div style="width:38px;height:38px;border-radius:50%;background:#DEF2EE;color:#177564;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-circle-check" style="font-size:19px"></i></div><div><div style="font-size:16px;font-weight:700;color:var(--color-text-primary)">Checkout link ready</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Tickets are reserved and ready for checkout.</div></div></div><div class="reservation-builder-card" style="padding:14px;margin-bottom:14px"><div class="reservation-detail-grid"><div class="reservation-detail-item"><label>Reservation Code</label><strong>'+esc(r.ref)+'</strong></div><div class="reservation-detail-item"><label>Status</label><span class="badge badge-pending">Pending</span></div><div class="reservation-detail-item"><label>Tickets</label><strong>'+esc(r.tickets)+'</strong></div><div class="reservation-detail-item"><label>Expiry Date</label><strong style="color:#B54708">'+esc(r.expiryDate)+'</strong></div></div></div><div class="reservation-builder-card" style="padding:14px"><div class="reservation-builder-section-title">Checkout Link</div><div class="reservation-builder-link"><span>'+esc(r.paymentLink)+'</span><button onclick="copyReservationLink(\''+jsArg(r.ref)+'\')" aria-label="Copy checkout link" title="Copy checkout link"><i class="ti ti-copy"></i></button></div><div class="reservation-builder-note">Share this link with the attendee. Their cart is pre-populated, but the reservation is not paid until checkout is completed.</div></div></div><div class="reservation-builder-footer reservation-builder-success-footer"><button class="btn" onclick="closeModal()">Done</button><button class="btn btn-primary" onclick="closeModal();openReservation(\''+jsArg(r.ref)+'\')">View Reservation</button></div>';
 }
 const _reservationLegacyCloseModal=closeModal;
 closeModal=function(){
